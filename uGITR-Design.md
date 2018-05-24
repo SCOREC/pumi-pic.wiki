@@ -1,0 +1,45 @@
+
+***
+
+### How GITR works
+**Particle Initialization**
+
+Tracer particles initialized to each point in a grid of connection length intervals. The connection length values are pre-computed and used in the core calculation.
+
+**Pre-computing Connection Length**
+
+In order to trace the field lines (and the length along them), this algorithm launches two particles from each grid point. One going along the field in the positive direction, one going along the field in the negative direction. This allows us to sum the two paths in order to get the total Bfield connection length. The variable noIntersection nodes is an array which stores information (0 or 1) that says if the tracer particle launched from a particular node or grid point has intersected a **surface**. This field line trace iteration for particles is a pre-computation of magnetic connection length that will be used in the core calculation. It does make use of the particles and Boundary classes and is therefore very similar to the impurity particle tracking calculation.
+
+**Particle Move (Boris Move)**
+
+This is done by the integration of the Lorentz equation of motion. 
+
+
+**Boundary Crossing**
+
+For either a 2D or 3D geometry the last particle step is examined to see if a boundary was crossed. If a boundary is crossed, the position of intersection is calculated. If a boundary is not crossed, the position is then updated.
+
+Boundary_init uses the background plasma profiles and B-field to generate some values that can later be utilized to move particles. For example if a particle is near a boundary, it can use the debyLength to approximate a local E field force. Surfaces is a structure that should be update during the main loop. It is a new idea/implementation that is not complete. These objects should be responsible for storing data on the flux to specified surfaces.
+
+**Presheath Efield**
+
+This can be either an input profile, or an analytic calculation
+
+
+***
+
+### Fields
+These are the fields used in GITR
+* Background Plasma profile
+* E field
+* B field
+* Flow Velocity
+* Temperature
+* Density
+* Diffusion Coefficient
+
+
+
+
+
+

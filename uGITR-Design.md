@@ -1,3 +1,32 @@
+Questions to Tim
+
+Many questions are overlapping.
+
+Are imputrities initialized uniformly along the boundary (on or close to wall) of plasma ?.
+
+Do the simulation life of a particle starts as neutral (created at or near the walls) and eventually getting ionized and finally coming to stop (by adhering to surface ) or some of them continue moving (considering number of time steps handled in a typical simulation) ?.
+
+Do the impurities  move randomly toward (1) the core plasma radially inwards, (2) parallel to magnetic field, as well as (3) walls ?. Is there any preferred direction due to various forces ?.
+
+Is there any preferred direction for ionized particles ?.
+
+How far (fraction of radial distance from wall to the core axis) the neutrals move, on the average, towards core plasma ?.  
+
+What is the mean free path of neutrals ?. Is (typical) maximum free path too large compared to mean ?.
+
+Do the ionized particles move towards wall in any prefered way ?. Is flux surface important ?.
+
+On the average how far a particle move in toroidal (angle or distance) and poloidal directions in a simulation course ?. 
+
+Considering the above entire course, which is the most probable total direction of motion of the impurities ?. Toroidal (along net magnetic field) or poloidal ?. Is there shift in it after ionization ?.
+
+Are neutrals and ions treated in different time steps ?. I assume it is the case for distance.
+
+Are different species treated in different time steps ?.
+
+Do we need to track them within material wall ?.  
+
+Do we need to track the electrons (produced by neutrals upon ionization) ?.
 
 ***
 

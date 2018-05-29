@@ -22,6 +22,15 @@ The fusion GITR web site : https://github.com/ORNL-Fusion/GITR
 * If boundary is crossed, this location is to be calculated stored ( in particle data). If crossed, tracking this particle is stopped (to be checked).
 * Any other steps (to be checked).
 
+***
+**Input**
+* Impurity Particles (ionization, recombination data)
+* Surface Model
+* Flux surfaces (?)
+* Background Plasma Profiles
+* Connection Length
+* Time step 
+( dt = 1E-7;  nPtsPerGyroOrbit = 10000.0; ionization_nDtPerApply = 1; collision_nDtPerApply = 5; nT = 1000000;)
 
 ***
 

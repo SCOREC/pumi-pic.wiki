@@ -1,5 +1,6 @@
-**NOTE**: Content is based on my understanding, which is evolving.
-fusion GITR web site : https://github.com/ORNL-Fusion/GITR
+NOTE: Content is based on my understanding, which is evolving.
+
+The fusion GITR web site : https://github.com/ORNL-Fusion/GITR
 
 ## Structure of uGITR
 **Mesh** 

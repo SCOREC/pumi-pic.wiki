@@ -7,17 +7,18 @@ The fusion GITR web site : https://github.com/ORNL-Fusion/GITR
 * Mesh loaded serially for distributing.
 * Not the entire 360 degree needed, a portion (angular) may work. This depends on the particle movement.
 * Mesh distributed based on overall particle path. The distribution may be done starting from boundary (highest concentration of impurities). The division (need not be equal) can be done based on the impurity profile towards core plasma, but considering the number of particle steps to be contained in a rank. Since neutrals may move large distance (to other ranks) in a push, reducing communication means more volume of mesh within a rank. 
+* Need a 3D mesh to start (?). 
 
 **Fields and Plasma Profile**
 * Load Fields (listed below) into the mesh. Some calculations done to enable checking surface crossing.  
 * Initialize impurity species along the surface of wall. In GITR they are done at intervals of connection length. Need to check if this is for convenience or any localization to limiter structure is assumed. In 3D it can be done over 2D wall surface.
-* Fields are available in GITR website. These can be used by interpolating to mesh points, to start with. ( Need to look into the details, and ask Tim).  
+* Fields are available in GITR website. These can be used by interpolating to mesh points, to start with. ( Need to look into the details and ask Tim (later)).  
 
 **Particle Push**
 * By Boris move. Tim's reply: "This is done by the integration of the Lorentz equation of motion".
 
 **Boundary Crossing**
-* Need to develop method to check if boundary is crossed. This is to be done for each particle step, after push.
+* Need to develop method to check if boundary is crossed, using adjacency search method. Fine steps needed for regions where fields vary rapidly. This can be done using geometric information of the mesh. This method is to be called for each particle step, after push.
 * If boundary is crossed, this location is to be calculated stored ( in particle data). If crossed, tracking this particle is stopped (to be checked).
 * Any other steps (to be checked).
 

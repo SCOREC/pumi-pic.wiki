@@ -32,6 +32,18 @@ The fusion GITR web site : https://github.com/ORNL-Fusion/GITR
 * Time step 
 ( dt = 1E-7;  nPtsPerGyroOrbit = 10000.0; ionization_nDtPerApply = 1; collision_nDtPerApply = 5; nT = 1000000;)
 
+
+### Fields
+These are the fields used in GITR
+* Background Plasma profile (atomic number, mass, density, temp. etc)
+* E field
+* B field
+* Flow Velocity
+* Temperature
+* Density
+* Diffusion Coefficient
+
+
 ***
 
 Questions to Tim
@@ -93,22 +105,6 @@ This can be either an input profile, or an analytic calculation
 
 ***
 
-### Fields
-These are the fields used in GITR
-* Background Plasma profile (atomic number, mass)
-* E field
-* B field
-* Flow Velocity
-* Temperature
-* Density
-* Diffusion Coefficient
-
-### Particles
-* Background species
-
-
 #### My understanding 
 Neutrals are assumed to move randomly ( don't know if thermal or pressure gradient favors any direction). Assuming neutrals get ionized fast, most of the time particles will be charged. Charged particles move toroidally, with a small outward drift motion towards the wall. Actual location may not be wall. There are scrape off layer (SOL) and limitters, but may not be relevant now.
-
-
 

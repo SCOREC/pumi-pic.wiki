@@ -1,3 +1,28 @@
+**NOTE**: Content is based on my understanding, which is evolving.
+fusion GITR web site : https://github.com/ORNL-Fusion/GITR
+
+## Structure of uGITR
+**Mesh** 
+* Mesh loaded serially for distributing.
+* Not the entire 360 degree needed, a portion (angular) may work. This depends on the particle movement.
+* Mesh distributed based on overall particle path. The distribution may be done starting from boundary (highest concentration of impurities). The division (need not be equal) can be done based on the impurity profile towards core plasma, but considering the number of particle steps to be contained in a rank. Since neutrals may move large distance (to other ranks) in a push, reducing communication means more volume of mesh within a rank. 
+
+**Fields and Plasma Profile**
+* Load Fields (listed below) into the mesh. Some calculations done to enable checking surface crossing.  
+* Initialize impurity species along the surface of wall. In GITR they are done at intervals of connection length. Need to check if this is for convenience or any localization to limiter structure is assumed. In 3D it can be done over 2D wall surface.
+* Fields are available in GITR website. These can be used by interpolating to mesh points, to start with. ( Need to look into the details, and ask Tim).  
+
+**Particle Push**
+* By Boris move. Tim's reply: "This is done by the integration of the Lorentz equation of motion".
+
+**Boundary Crossing**
+* Need to develop method to check if boundary is crossed. This is to be done for each particle step, after push.
+* If boundary is crossed, this location is to be calculated stored ( in particle data). If crossed, tracking this particle is stopped (to be checked).
+* Any other steps (to be checked).
+
+
+***
+
 Questions to Tim
 
 Many questions are overlapping.
@@ -59,7 +84,7 @@ This can be either an input profile, or an analytic calculation
 
 ### Fields
 These are the fields used in GITR
-* Background Plasma profile
+* Background Plasma profile (atomic number, mass)
 * E field
 * B field
 * Flow Velocity
@@ -67,8 +92,12 @@ These are the fields used in GITR
 * Density
 * Diffusion Coefficient
 
+### Particles
+* Background species
 
 
+#### My understanding 
+Neutrals are assumed to move randomly ( don't know if thermal or pressure gradient favors any direction). Assuming neutrals get ionized fast, most of the time particles will be charged. Charged particles move toroidally, with a small outward drift motion towards the wall. Actual location may not be wall. There are scrape off layer (SOL) and limitters, but may not be relevant now.
 
 
 

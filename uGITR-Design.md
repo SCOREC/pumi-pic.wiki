@@ -1,8 +1,29 @@
-NOTE: Content is based on my understanding, which is evolving.
-
-The fusion GITR web site : https://github.com/ORNL-Fusion/GITR
-
 ## Structure of uGITR
+**Input**
+* Fields
+  * 2D axisymmetric currently (e.g, SOLPS) (and 3D in future based on LLNL codes). Interpolated on 2D structured, cartesian ?. (We may not need to interpolate this on 3D mesh).
+  * Keep this field data copy on each core ?. 
+* Geometry
+  * Source of full 3D geometry (assuming it has asymmetry about the azimuthal direction).
+  * Any inconsistencies in 2D axisymmetric and full 3D geometries. (Separate issue on inconsistency due to mesh approximation used in 2D axisymmetric field solve and 3D mesh for particle tracking).
+* Physics inputs ?
+* Particle Initialization ?
+
+**Major Operation**
+* Particle Push
+  * Requires fields at particle location 
+  * Requires check with geometry to detect intersection/deposition.
+  * Requires "normal" distance for special physics (near the walls).
+
+**Outputs**
+* Flux of impurity particles through boundary surfaces and may also through "material" surfaces (e.g, magnetic flux surfaces as in XGC).
+
+
+***
+Details
+***
+NOTE: The following is based on my understanding, which is evolving.
+
 **Mesh** 
 * Mesh loaded serially for distributing.
 * Not the entire 360 degree needed, a portion (angular) may work. This depends on the particle movement.
@@ -108,3 +129,4 @@ This can be either an input profile, or an analytic calculation
 #### My understanding 
 Neutrals are assumed to move randomly ( don't know if thermal or pressure gradient favors any direction). Assuming neutrals get ionized fast, most of the time particles will be charged. Charged particles move toroidally, with a small outward drift motion towards the wall. Actual location may not be wall. There are scrape off layer (SOL) and limitters, but may not be relevant now.
 
+The fusion GITR web site : https://github.com/ORNL-Fusion/GITR

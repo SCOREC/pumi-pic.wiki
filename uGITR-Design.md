@@ -26,16 +26,15 @@ NOTE: The following is based on my understanding, which is evolving.
 
 **Mesh** 
 * Domain extended into material wall ?.
-* Pre-compute tags on surface elements for boundary cross checking.
-* Mesh loaded serially for distributing.
-* Not the entire 360 degree needed, a portion (angular) may work. This depends on the particle movement.
-* Mesh distributed based on overall particle path. The distribution may be done starting from boundary (highest concentration of impurities). The division (need not be equal) can be done based on the impurity profile towards core plasma, but considering the number of particle steps to be contained in a rank. Since neutrals may move large distance (to other ranks) in a push, reducing communication means more volume of mesh within a rank. 
+* Do the entire 360 degree mesh needed ?
+* Mesh distributed based on overall particle path. The distribution may be done starting from boundary (highest concentration of impurities). The division (need not be equal) can be done based on the impurity profile towards core plasma. How far a single push can move particle ?.
 * Need a 3D mesh to start (?). 
+* Pre-compute tags on surface elements for boundary cross checking.
 
 **Fields and Plasma Profile**
-* Load Fields (listed below) into the mesh. Some calculations done to enable checking surface crossing.  
-* Initialize impurity species along the surface of wall. In GITR they are done at intervals of connection length. Need to check if this is for convenience or any localization to limiter structure is assumed. In 3D it can be done over 2D wall surface.
-* Fields are available in GITR website. These can be used by interpolating to mesh points, to start with. ( Need to look into the details and ask Tim (later)).  
+* Load Fields (listed below) into the mesh.
+* Initialize impurity species along the surface of wall ?. In GITR they are done at intervals of connection length. Need to check if this is for convenience or any localization to diverter/limiter structure is assumed. 
+* 3D fields from hPIC needed. Other fields (SOLPS) should be available in GITR website. These can be used by interpolating to mesh points.
 
 **Particle Push**
 * By Boris move. Integration of the Lorentz equation of motion (ODE), part of impurity transport equation. (Impurity particles follow helical path).
@@ -80,23 +79,11 @@ Many questions are overlapping.
 
 Are imputrities initialized uniformly along the boundary (on or close to wall) of plasma ?.
 
-Do the simulation life of a particle starts as neutral (created at or near the walls) and eventually getting ionized and finally coming to stop (by adhering to surface ) or some of them continue moving (considering number of time steps handled in a typical simulation) ?.
+Do the impurities  move randomly toward (1) the core plasma radially inwards, (2) parallel to magnetic field, as well as (3) walls ?. Is there any preferred direction at any stage of particles ?.
 
-Do the impurities  move randomly toward (1) the core plasma radially inwards, (2) parallel to magnetic field, as well as (3) walls ?. Is there any preferred direction due to various forces ?.
-
-Is there any preferred direction for ionized particles ?.
-
-How far (fraction of radial distance from wall to the core axis) the neutrals move, on the average, towards core plasma ?.  
-
-What is the mean free path of neutrals ?. Is (typical) maximum free path too large compared to mean ?.
+How far the particles move in a single push, on the average (and maximum)?.
 
 Do the ionized particles move towards wall in any prefered way ?. Is flux surface important ?.
-
-On the average how far a particle move in toroidal (angle or distance) and poloidal directions in a simulation course ?. 
-
-Considering the above entire course, which is the most probable total direction of motion of the impurities ?. Toroidal (along net magnetic field) or poloidal ?. Is there shift in it after ionization ?.
-
-Are neutrals and ions treated in different time steps ?. I assume it is the case for distance.
 
 Are different species treated in different time steps ?.
 
@@ -131,10 +118,6 @@ Boundary_init uses the background plasma profiles and B-field to generate some v
 This can be either an input profile, or an analytic calculation. 3D representation of the background
 fields on a uniform grid while resolving the short spatial scales near the wall would preclude single node simulation (> 100 GB). An analytic form used for the sheath based on **distance-to-surface**.
 
-
 ***
-
-#### My understanding 
-Neutrals are assumed to move randomly ( don't know if thermal or pressure gradient favors any direction). Assuming neutrals get ionized fast, most of the time particles will be charged. Charged particles move toroidally, with a small outward drift motion towards the wall. Actual location may not be wall. There are scrape off layer (SOL) and limitters, but may not be relevant now.
 
 The fusion GITR web site : https://github.com/ORNL-Fusion/GITR

@@ -69,6 +69,8 @@ These are the fields used in GITR
 * Density
 * Diffusion Coefficient
 
+[impurity tracks](https://github.com/SCOREC/uGITR/blob/master/impurity.png)
+
 
 ***
 

@@ -25,6 +25,8 @@ Details
 NOTE: The following is based on my understanding, which is evolving.
 
 **Mesh** 
+* Domain extended into material wall ?.
+* Pre-compute tags on surface elements for boundary cross checking.
 * Mesh loaded serially for distributing.
 * Not the entire 360 degree needed, a portion (angular) may work. This depends on the particle movement.
 * Mesh distributed based on overall particle path. The distribution may be done starting from boundary (highest concentration of impurities). The division (need not be equal) can be done based on the impurity profile towards core plasma, but considering the number of particle steps to be contained in a rank. Since neutrals may move large distance (to other ranks) in a push, reducing communication means more volume of mesh within a rank. 
@@ -36,19 +38,22 @@ NOTE: The following is based on my understanding, which is evolving.
 * Fields are available in GITR website. These can be used by interpolating to mesh points, to start with. ( Need to look into the details and ask Tim (later)).  
 
 **Particle Push**
-* By Boris move. Tim's reply: "This is done by the integration of the Lorentz equation of motion".
+* By Boris move. Integration of the Lorentz equation of motion (ODE), part of impurity transport equation. (Impurity particles follow helical path).
 
 **Boundary Crossing**
 * Need to develop method to check if boundary is crossed, using adjacency search method. Fine steps needed for regions where fields vary rapidly. This can be done using geometric information of the mesh. This method is to be called for each particle step, after push.
-* If boundary is crossed, this location is to be calculated stored ( in particle data). If crossed, tracking this particle is stopped (to be checked).
+* If boundary is crossed, this location is to be calculated stored ( in particle data). If crossed, tracking this particle is stopped (to be checked). Output : impact energy, angle, flux
 * Any other steps (to be checked).
 
+**Impurity source**
+Sputtering model (F-TRIDYN) for energy and angle of impurity particles.
+
 ***
-**Input**
+**Input (from SOLPS, hPIC)**
 * Impurity Particles (ionization, recombination data)
 * Surface Model
 * Flux surfaces (?)
-* Background Plasma Profiles
+* Background Plasma Profiles (temp, density, flow, flux)
 * Connection Length
 * Time step 
 ( dt = 1E-7;  nPtsPerGyroOrbit = 10000.0; ionization_nDtPerApply = 1; collision_nDtPerApply = 5; nT = 1000000;)
@@ -121,7 +126,8 @@ Boundary_init uses the background plasma profiles and B-field to generate some v
 
 **Presheath Efield**
 
-This can be either an input profile, or an analytic calculation
+This can be either an input profile, or an analytic calculation. 3D representation of the background
+fields on a uniform grid while resolving the short spatial scales near the wall would preclude single node simulation (> 100 GB). An analytic form used for the sheath based on **distance-to-surface**.
 
 
 ***

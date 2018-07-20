@@ -51,8 +51,9 @@ Sputtering model (F-TRIDYN) for energy and angle of impurity particles.
 **Input (from SOLPS, hPIC)**
 * Impurity Particles (ionization, recombination data)
 * Surface Model
-* Flux surfaces (?)
+* Flux surfaces (?). Neutrals->charged, follow fields (confined to flux surfaces) ?
 * Background Plasma Profiles (temp, density, flow, flux)
+  Boundary.h: Z, amu, flux are stored in boundary elements, and used to calculate debyeLength, Larmour radius and flux, upon boundary init (boundaryInit.h). Also used in coulombCollisions. Surface Parallel and normal also calculated here.
 * Connection Length
 * Time step 
 ( dt = 1E-7;  nPtsPerGyroOrbit = 10000.0; ionization_nDtPerApply = 1; collision_nDtPerApply = 5; nT = 1000000;)

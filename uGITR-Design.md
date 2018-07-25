@@ -71,6 +71,22 @@ These are the fields used in GITR
 
 [impurity tracks](https://github.com/SCOREC/uGITR/blob/master/impurity.png)
 
+### Input
+* Bfield
+* EField (in 3D distance to surface not useful)
+* Geometry:
+  gitr and sheath
+* connection Length:
+  positions, nTraceSteps, radial step.
+* background Plasma Profiles: 
+      Temperature, Density, FlowVelocity
+* Background species: Z, amu, nSpecies
+
+### Output
+Surface model: Energies, angles, gross Deposition, gross Erosion (of surface), Sputtering Yield, surface Numbers, sumParticlesStrike, sumWeightStrike
+Particle tracks: x, y, z; vx, vy, vz; charge, weight; hitWall, weight, histories 
+Spectroscopy: store and write energy in bins gridX_bins, gridZ_bins
+
 
 ***
 

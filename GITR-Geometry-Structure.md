@@ -58,7 +58,6 @@ data:
 </pre>
 
 ### Particle Initialization
-Using magnetic Connection Length Grid
 
 <pre>
 dimensions:
@@ -75,6 +74,7 @@ variables:
         double gridZ(nZ) ;
 data:
 
+# Magnetic connection length values on grid
  Lc = 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 
 --
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ;

@@ -5,7 +5,8 @@ This is an ordered list of the sidebar =>>.
 
 
 **GITR**
-* [More Details](https://github.com/SCOREC/uGITR/wiki/GITR-Details)
+* [Details](https://github.com/SCOREC/uGITR/wiki/GITR-Details)
+* [Working]()
 * [BField](https://github.com/SCOREC/uGITR/wiki/GITR-BField-structure)
 * [Fields (profile)](https://github.com/SCOREC/uGITR/wiki/GITR-Fields-(profile)-structure)
 * [Geometry](https://github.com/SCOREC/uGITR/wiki/GITR-Geometry-Structure)

@@ -1,5 +1,5 @@
 Magnetic Field is read from file (eg. ar2Input.nc) given in section Bfield of gitrInput.cfg.
-This is stored in 3D [grids](https://github.com/ORNL-Fusion/GITR/blob/master/src/gitr.cpp#L243).
+There are 3 values at each 2D/3D grid point, br, bt, bz [grids](https://github.com/ORNL-Fusion/GITR/blob/master/src/gitr.cpp#L243).
 
 
 <pre>
@@ -51,12 +51,10 @@ data:
  zMax = 1.4 ;
 
  r = 0.8, 0.8082915, 0.8165829, 0.8248744, 0.8331658, 0.8414573, 0.8497487, 
-    0.8580402, 0.8663317, 0.8746231, 0.8829146, 0.891206, 0.8994975, 
 --
     2.400251, 2.408543, 2.416834, 2.425126, 2.433417, 2.441709, 2.45 ;
 
  z = -1.5, -1.485427, -1.470854, -1.456281, -1.441709, -1.427136, -1.412563, 
-    -1.39799, -1.383417, -1.368844, -1.354271, -1.339698, -1.325126, 
 --
     1.356282, 1.370854, 1.385427, 1.4 ;
 

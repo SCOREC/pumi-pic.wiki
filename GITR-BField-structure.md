@@ -1,3 +1,7 @@
+Magnetic Field is read from file (eg. ar2Input.nc) given in section Bfield of gitrInput.cfg.
+This is stored in 3D [grids](https://github.com/ORNL-Fusion/GITR/blob/master/src/gitr.cpp#L243).
+
+
 <pre>
 dimensions:
 	nR = 200 ;

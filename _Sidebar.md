@@ -1,4 +1,4 @@
-https://github.com/SCOREC/uGITR/wiki/GITR-BField-structure
+[GITR-BField-structure](https://github.com/SCOREC/uGITR/wiki/GITR-BField-structure)
 
 later
 

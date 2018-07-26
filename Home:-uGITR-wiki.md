@@ -1,3 +1,5 @@
+This is an ordered list of the sidebar =>>.
+
 **uGITR**
 * [uGITR Design](https://github.com/SCOREC/uGITR/wiki/uGITR-Design)
 

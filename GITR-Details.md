@@ -77,6 +77,11 @@ Do we need to track the electrons (produced by neutrals upon ionization) ?.
 ***
 
 ### How GITR works
+
+[InputConfiguration File](https://github.com/ORNL-Fusion/GITR/blob/master/examples/hackathonBenchmark/gitrInput.cfg)
+
+[Geometry configuration](https://github.com/ORNL-Fusion/GITR/blob/master/examples/hackathonBenchmark/gitrGeometry.cfg)
+
 **Particle Initialization**
 
 Tracer particles initialized to each point in a grid of connection length intervals. The connection length values are pre-computed and used in the core calculation.

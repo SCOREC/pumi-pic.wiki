@@ -24,17 +24,6 @@
 Sputtering model (F-TRIDYN) for energy and angle of impurity particles.
 
 ***
-**Input (from SOLPS, hPIC)**
-* Impurity Particles (ionization, recombination data)
-* Surface Model
-* Flux surfaces (?). Neutrals->charged, follow fields (confined to flux surfaces) ?
-* Background Plasma Profiles (temp, density, flow, flux)
-  Boundary.h: Z, amu, flux are stored in boundary elements, and used to calculate debyeLength, Larmour radius and flux, upon boundary init (boundaryInit.h). Also used in coulombCollisions. Surface Parallel and normal also calculated here.
-* Connection Length
-* Time step 
-( dt = 1E-7;  nPtsPerGyroOrbit = 10000.0; ionization_nDtPerApply = 1; collision_nDtPerApply = 5; nT = 1000000;)
-
-
 ### Fields
 These are the fields used in GITR
 * Background Plasma profile (atomic number, mass, density, temp. etc)
@@ -47,23 +36,24 @@ These are the fields used in GITR
 
 [impurity tracks](https://github.com/SCOREC/uGITR/blob/master/impurity.png)
 
-### Input
+### Input 
+(from SOLPS, hPIC)
+* Impurity Particles (Z, amu, nSpecies, ionization, recombination data)
 * Bfield
 * EField (in 3D distance to surface not useful)
 * Geometry:
   gitr and sheath
 * connection Length:
   positions, nTraceSteps, radial step.
-* background Plasma Profiles: 
-      Temperature, Density, FlowVelocity
-* Background species: Z, amu, nSpecies
+* Background Plasma Profiles (temperature, density, flow velocity)
+  Boundary.h: Z, amu, flux are stored in boundary elements, and used to calculate debyeLength, Larmour radius and flux, upon boundary init (boundaryInit.h). Also used in coulombCollisions. Surface Parallel and normal also calculated here.
 
 ### Output
-Surface model: Energies, angles, gross Deposition, gross Erosion (of surface), Sputtering Yield, surface Numbers, sumParticlesStrike, sumWeightStrike
-Particle tracks: x, y, z; vx, vy, vz; charge, weight; hitWall, weight, histories 
-Spectroscopy: store and write energy in bins gridX_bins, gridZ_bins
+* Surface model: Energies, angles, gross Deposition, gross Erosion (of surface), Sputtering Yield, surface Numbers, sumParticlesStrike, sumWeightStrike
+* Particle tracks: x, y, z; vx, vy, vz; charge, weight; hitWall, weight, histories 
+* Spectroscopy: store and write energy in bins gridX_bins, gridZ_bins
 
-
+[Output Processing Script](https://github.com/ORNL-Fusion/GITR/blob/master/python/gitr.py)
 ***
 
 Questions to Tim
@@ -95,12 +85,12 @@ Tracer particles initialized to each point in a grid of connection length interv
 
 In order to trace the field lines (and the length along them), this algorithm launches two particles from each grid point. One going along the field in the positive direction, one going along the field in the negative direction. This allows us to sum the two paths in order to get the total Bfield connection length. The variable noIntersection nodes is an array which stores information (0 or 1) that says if the tracer particle launched from a particular node or grid point has intersected a **surface**. This field line trace iteration for particles is a pre-computation of magnetic connection length that will be used in the core calculation. It does make use of the particles and Boundary classes and is therefore very similar to the impurity particle tracking calculation.
 
-**Particle Move (Boris Move)**
+**Particle Move (Boris Move) [here](https://github.com/ORNL-Fusion/GITR/blob/master/include/boris.h#L735)**
 
 This is done by the integration of the Lorentz equation of motion. 
 
 
-**Boundary Crossing**
+**Boundary Crossing [here](https://github.com/ORNL-Fusion/GITR/blob/master/include/geometryCheck.h#L57)**
 
 For either a 2D or 3D geometry the last particle step is examined to see if a boundary was crossed. If a boundary is crossed, the position of intersection is calculated. If a boundary is not crossed, the position is then updated.
 

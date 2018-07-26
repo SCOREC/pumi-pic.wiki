@@ -1,4 +1,10 @@
 ### Geometry
+In gitrInput.cfg file, the geometry part specifies the filename to search for.
+geometry = 
+{
+    fileString = "gitrGeometry.cfg";
+}
+
 <pre>
 geom = 
    x1 = [5.266749e+00,5.284369e+00,5.266746e+00, ..

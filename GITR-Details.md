@@ -1,29 +1,3 @@
-### Moved from uGITR Design
-
-**Mesh** 
-* Domain extended into material wall ?.
-* Do the entire 360 degree mesh needed ?
-* Mesh distributed based on overall particle path. The distribution may be done starting from boundary (highest concentration of impurities). The division (need not be equal) can be done based on the impurity profile towards core plasma. How far a single push can move particle ?.
-* Need a 3D mesh to start (?). 
-* Pre-compute tags on surface elements for boundary cross checking.
-
-**Fields and Plasma Profile**
-* Load Fields (listed below) into the mesh.
-* Initialize impurity species along the surface of wall ?. In GITR they are done at intervals of connection length. Need to check if this is for convenience or any localization to diverter/limiter structure is assumed. 
-* 3D fields from hPIC needed. Other fields (SOLPS) should be available in GITR website. These can be used by interpolating to mesh points.
-
-**Particle Push**
-* By Boris move. Integration of the Lorentz equation of motion (ODE), part of impurity transport equation. (Impurity particles follow helical path).
-
-**Boundary Crossing**
-* Need to develop method to check if boundary is crossed, using adjacency search method. Fine steps needed for regions where fields vary rapidly. This can be done using geometric information of the mesh. This method is to be called for each particle step, after push.
-* If boundary is crossed, this location is to be calculated stored ( in particle data). If crossed, tracking this particle is stopped (to be checked). Output : impact energy, angle, flux
-* Any other steps (to be checked).
-
-**Impurity source**
-Sputtering model (F-TRIDYN) for energy and angle of impurity particles.
-
-***
 ### Fields
 These are the fields used in GITR
 * Background Plasma profile (atomic number, mass, density, temp. etc)
@@ -56,26 +30,6 @@ These are the fields used in GITR
 [Output Processing Script](https://github.com/ORNL-Fusion/GITR/blob/master/python/gitr.py)
 ***
 
-Questions to Tim
-
-Many questions are overlapping.
-
-Are imputrities initialized uniformly along the boundary (on or close to wall) of plasma ?.
-
-Do the impurities  move randomly toward (1) the core plasma radially inwards, (2) parallel to magnetic field, as well as (3) walls ?. Is there any preferred direction at any stage of particles ?.
-
-How far the particles move in a single push, on the average (and maximum)?.
-
-Do the ionized particles move towards wall in any prefered way ?. Is flux surface important ?.
-
-Are different species treated in different time steps ?.
-
-Do we need to track them within material wall ?.  
-
-Do we need to track the electrons (produced by neutrals upon ionization) ?.
-
-***
-
 ### How GITR works
 
 [InputConfiguration File](https://github.com/ORNL-Fusion/GITR/blob/master/examples/hackathonBenchmark/gitrInput.cfg)
@@ -92,8 +46,7 @@ In order to trace the field lines (and the length along them), this algorithm la
 
 **Particle Move (Boris Move) [here](https://github.com/ORNL-Fusion/GITR/blob/master/include/boris.h#L735)**
 
-This is done by the integration of the Lorentz equation of motion. 
-
+* This is done by the integration of the Lorentz equation of motion (ODE), part of impurity transport equation. (Impurity particles follow helical path).
 
 **Boundary Crossing [here](https://github.com/ORNL-Fusion/GITR/blob/master/include/geometryCheck.h#L57)**
 
@@ -105,6 +58,9 @@ Boundary_init uses the background plasma profiles and B-field to generate some v
 
 This can be either an input profile, or an analytic calculation. 3D representation of the background
 fields on a uniform grid while resolving the short spatial scales near the wall would preclude single node simulation (> 100 GB). An analytic form used for the sheath based on **distance-to-surface**.
+
+**Impurity source**
+Sputtering model (F-TRIDYN) for energy and angle of impurity particles.
 
 ***
 

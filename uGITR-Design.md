@@ -3,7 +3,7 @@
 * Geometry (3D), and sheath geometry. [This used in GITR](https://github.com/SCOREC/uGITR/wiki/GITR-Geometry-Structure) may be pre-processed for a grid. (Need to understand the hash values).
 * Background Plasma Profiles: Temperature, Density, FlowVelocity, #ions, #electrons. [Ref: GITR](https://github.com/SCOREC/uGITR/wiki/GITR-Fields-(profile)-structure)
 * Background species: Z, amu, nSpecies
-* E Field (not used in GITR). (In 3D, distance to surface is not useful, as per Tim's slide)
+* E Field (not used in GITR). (In 3D, distance to surface is not useful, as per [Tim's slide](https://github.com/SCOREC/uGITR/blob/master/dist_surface.png))
 *  \# GITR uses: connection Length: positions, nTraceSteps, radial step. (Need to understand more to decide).
 
 **Output**
@@ -25,16 +25,16 @@ Interpolate fields to align with the mesh. Store 3D fields on the mesh, if the s
 
 Need to understand the purpose of [particles initialized in GITR](https://github.com/SCOREC/uGITR/wiki/GITR-Tracer-Particle-Initialization) as a grid. If this is needed, then a pre-calculation will be needed. May start with uniform sampling, which may be changed later if needed.
 
-**Particle Move Algorithm** (to use GITR [Boris Move](https://github.com/ORNL-Fusion/GITR/blob/master/include/boris.h#L735)
+**Particle Move Algorithm** (to use GITR [Boris Move](https://github.com/ORNL-Fusion/GITR/blob/master/include/boris.h#L735) )
 
 **Background Grid**
 
-If the particle is moved more than a few elements in one step, adjacency search cannot be used alone. 3D rectangular background grid of suitable resolution may be used. The containing elements handles need to be stored in the corresponding grid by preprocessing. Signed distance to surface (in, on, out) can be stored in the grid to help searching. If 3D fields are used, distance to surface is not useful for calculating E(above).
+If the particle is moved more than a few elements in one step, adjacency search cannot be used alone. 3D rectangular background grid of suitable resolution may be used. The containing elements handles need to be stored in the corresponding grid by preprocessing. Signed distance to surface (in, on, out) can be stored in the grid to help searching. An example [here](https://github.com/SCOREC/uGITR/blob/master/signed_distance.png). If 3D fields are used, distance to surface is not useful for calculating E(above).
 
 
 **Boundary Crossing** (ref: GITR [geometry check](https://github.com/ORNL-Fusion/GITR/blob/master/include/geometryCheck.h#L57) )
 
-Combined with the above background grid approach, adjacency search may be used to support the search on the boundary.
+Combined with the above background grid approach, a 3D adjacency search may be used to support the search on the boundary.
 
 ***
 Previous Version

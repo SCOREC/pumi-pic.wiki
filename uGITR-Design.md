@@ -15,7 +15,7 @@
 **Mesh**
 
 Generate 3D graded mesh, and refine it towards the wall. Is it possible to do it based on input field gradient ?.
-Need to understand particle motion in order to partition the mesh. It seems to be more of axial except at divertor, where radial direction is picked up.
+Need to understand particle motion in order to partition the mesh. It seems to be more of axial except at divertor (which leads the outgoing particles to a 'target' surface), where radial direction is picked up.
 
 **Fields**
 

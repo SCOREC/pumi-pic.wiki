@@ -37,9 +37,9 @@ If the particle is moved more than a few elements in one step, adjacency search 
 Combined with the above background grid approach, a 3D adjacency search may be used to support the search on the boundary.
 
 ***
-Previous Version
 ***
 ### Structure of uGITR
+
 **Input**
 * Fields
   * 2D axisymmetric currently (e.g, SOLPS) (and 3D in future based on LLNL codes). Interpolated on 2D structured, cartesian ?. (We may not need to interpolate this on 3D mesh).
@@ -59,4 +59,23 @@ Previous Version
 **Outputs**
 * Flux of impurity particles through boundary surfaces and may also through "material" surfaces (e.g, magnetic flux surfaces as in XGC).
 
-[Previous Details on a new page](https://github.com/SCOREC/uGITR/wiki/Previous-Notes)
+
+***
+
+Future Questions to Tim
+
+Many questions are overlapping.
+
+Are imputrities initialized uniformly along the boundary (on or close to wall) of plasma ?.
+
+Do the impurities  move randomly toward (1) the core plasma radially inwards, (2) parallel to magnetic field, as well as (3) walls ?. Is there any preferred direction at any stage of particles ?.
+
+How far the particles move in a single push, on the average (and maximum)?.
+
+Do the ionized particles move towards wall in any prefered way ?. Is flux surface important ?.
+
+Are different species treated in different time steps ?.
+
+Do we need to track the electrons (produced by neutrals upon ionization) ?.
+
+***

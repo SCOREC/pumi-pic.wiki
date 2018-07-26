@@ -1,11 +1,12 @@
 ### Geometry
 In gitrInput.cfg file, the geometry part specifies the filename to search for.
+<pre>
 geometry = 
 {
     fileString = "gitrGeometry.cfg";
 }
 
-<pre>
+# data
 geom = 
    x1 = [5.266749e+00,5.284369e+00,5.266746e+00, ..
    y1 = [4.997250e-04,5.016330e-04, ..

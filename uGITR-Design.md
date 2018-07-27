@@ -1,6 +1,6 @@
 **Input**
 * B Field
-* Geometry (3D), and sheath geometry. [This used in GITR](https://github.com/SCOREC/uGITR/wiki/GITR-Geometry-Structure) may be pre-processed for a grid. (Need to understand the hash values).
+* Geometry (3D), and sheath geometry. This, [used in GITR,](https://github.com/SCOREC/uGITR/wiki/GITR-Geometry-Structure) may be pre-processed for a grid. (Need to understand the hash values).
 * Background Plasma Profiles: Temperature, Density, FlowVelocity, #ions, #electrons. [Ref: GITR](https://github.com/SCOREC/uGITR/wiki/GITR-Fields-(profile)-structure)
 * Background species: Z, amu, nSpecies
 * E Field (not used in GITR). (In 3D, distance to surface is not useful, as per [Tim's slide](https://github.com/SCOREC/uGITR/blob/master/dist_surface.png))
@@ -23,7 +23,7 @@ Interpolate fields to align with the mesh. Store 3D fields on the mesh, if the s
 
 **Particle Initialization**
 
-Need to understand the purpose of [particles initialized in GITR](https://github.com/SCOREC/uGITR/wiki/GITR-Tracer-Particle-Initialization) as a grid. If this is needed, then a pre-calculation will be needed. May start with uniform sampling, which may be changed later if needed.
+Need to understand the purpose of [particles initialized in GITR](https://github.com/SCOREC/uGITR/wiki/GITR-Particle-Initialization) as a grid. If this is needed, then a pre-calculation will be needed. May start with uniform sampling, which may be changed later if needed.
 
 **Particle Move Algorithm** (to use GITR [Boris Move](https://github.com/ORNL-Fusion/GITR/blob/master/include/boris.h#L735) )
 

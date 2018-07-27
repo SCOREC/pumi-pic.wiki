@@ -114,6 +114,9 @@ geometry_hash =
         closeGeomString = "hash";
 }
 
+NOTE:  No "nR" found as string name, but there is as value in config w.r.t fieldCfgString+"nR" in importHashNs(..)
+
+
 The hash file (profiles.nc in the first example) has data:
 
 dimensions:

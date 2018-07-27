@@ -39,5 +39,7 @@ surfaces =
     sim::Array<int> nHashPoints(nHashes,0);
     sim::Array<int> n_closeGeomElements(nHashes,0);
 
+Get these values from file for each (1 or 2) of the hashes in the array. 
+Example(nR = 600; nZ = 900; n = 10;)
 
 </pre>

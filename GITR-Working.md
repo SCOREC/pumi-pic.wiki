@@ -31,20 +31,13 @@ surfaces =
 }
 </pre>
 
-* Geometry hash information from the configuration file is used to create the hash [arrays](https://github.com/ORNL-Fusion/GITR/blob/master/src/gitr.cpp#L406)
-
 <pre>
-#/examples/operatorTests/singleParticleMotion/gyroMotion/input/gitrInput.cfg
-geometry_hash = 
-{
-        fileString = "profiles.nc";
-        gridNrString = "nX_hash";
-        gridNyString = "nY_hash";
-        gridNzString = "nZ_hash";
-        nearestNelementsString = "nN_hash";
-        gridRString = "gridx_hash";
-        gridYString = "gridy_hash";
-        gridZString = "gridz_hash";
-        closeGeomString = "geomHash3d";
+* Geometry hash [as given [here](https://github.com/SCOREC/uGITR/wiki/GITR-Geometry-Structure) information from the configuration file is used to create the hash [arrays](https://github.com/ORNL-Fusion/GITR/blob/master/src/gitr.cpp#L406)
+    sim::Array<int> nR_closeGeom(nHashes,0);
+    sim::Array<int> nY_closeGeom(nHashes,0);
+    sim::Array<int> nZ_closeGeom(nHashes,0);
+    sim::Array<int> nHashPoints(nHashes,0);
+    sim::Array<int> n_closeGeomElements(nHashes,0);
+
 
 </pre>

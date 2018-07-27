@@ -29,7 +29,7 @@ Need to understand the purpose of [particles initialized in GITR](https://github
 
 **Background Grid**
 
-If the particle is moved more than a few elements in one step, adjacency search cannot be used alone. 3D rectangular background grid of suitable resolution may be used. The containing elements handles need to be stored in the corresponding grid by preprocessing. Signed distance to surface (in, on, out) can be stored in the grid to help searching. An example [here](https://github.com/SCOREC/uGITR/blob/master/signed_distance.png). If 3D fields are used, distance to surface is not useful for calculating E(above).
+If the particle is moved more than a few elements in one step, adjacency search cannot be used alone. 3D rectangular background grid of suitable resolution may be used. The containing elements handles need to be stored in the corresponding grid by preprocessing. Signed distance to surface (in, on, out) can be stored in the grid to help searching. An example in 2D is [here](https://github.com/SCOREC/uGITR/blob/master/signed_distance.png) extracted from [here](https://www.sciencedirect.com/science/article/pii/S1738573317303145?via%3Dihub). If 3D fields are used, distance to surface is not useful for calculating E(above).
 
 
 **Boundary Crossing** (ref: GITR [geometry check](https://github.com/ORNL-Fusion/GITR/blob/master/include/geometryCheck.h#L57) )

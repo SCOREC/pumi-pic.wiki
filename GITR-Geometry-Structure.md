@@ -1,12 +1,14 @@
 ### Geometry
-In gitrInput.cfg file, the geometry part specifies the filename to search for.
+In [gitrInput.cfg](https://github.com/ORNL-Fusion/GITR/blob/master/examples/operatorTests/straightLine/3Dgeom/input/gitrInput.cfg) file, the geometry part specifies the filename to search for.
 <pre>
 geometry = 
 {
     fileString = "gitrGeometry.cfg";
 }
+</pre>
 
-#/examples/operatorTests/straightLine/3Dgeom/input/gitrGeometry.cfg
+The [geometry file](https://github.com/ORNL-Fusion/GITR/blob/master/examples/operatorTests/straightLine/3Dgeom/input/gitrGeometry.cfg) contains:
+<pre>
 geom = 
 { 
    x1 = [1.0,1.0,1.0,1.0,2.0,2.0,1.0,1.0,1.0,1.0,1.0,1.0 ] 
@@ -33,8 +35,8 @@ geom =
    periodic=0;
 }
 
+Another example data from /iter/iter_milestone/3d/input/iterRefinedTest.cfg
 
-# data /iter/iter_milestone/3d/input/iterRefinedTest.cfg
 geom = 
    x1 = [5.266749e+00,5.284369e+00,5.266746e+00, ..
    y1 = [4.997250e-04,5.016330e-04, ..
@@ -61,6 +63,58 @@ geom =
 ***
 ### Geometry Hash
 <pre>
+From [config file](https://github.com/ORNL-Fusion/GITR/blob/master/examples/operatorTests/straightLine/3DgeomVertex/input/gitrInput.cfg)
+geometry_hash = 
+{
+        nHashes = 2;
+        hashX0 = [0.75, 0.5];
+        hashX1 = [2.25, 2.5];
+        hashY0 = [-0.11, -0.11];
+        hashY1 = [0.11, 0.11];
+        hashZ0 = [0.5, -0.1];
+        hashZ1 = [1.2, 0.5];
+        nR_closeGeom = [5,12];
+        nY_closeGeom = [10,10];
+        nZ_closeGeom = [7,14] ;
+        n_closeGeomElements = [5,10];
+        fileString = "profiles.nc";
+        gridNrString = "nX_hash";
+        gridNyString = "nY_hash";
+        gridNzString = "nZ_hash";
+        nearestNelementsString = "nN_hash";
+        gridRString = "gridx_hash";
+        gridYString = "gridy_hash";
+        gridZString = "gridz_hash";
+        closeGeomString = "geomHash3d";
+}
+
+Another from [this](https://github.com/ORNL-Fusion/GITR/blob/master/examples/operatorTests/straightLine/3DgeomHash/input/gitrInput.cfg)
+
+geometry_hash = 
+{
+        nHashes = 1;
+        hashX0 = 0.8;
+        hashX1 = 2.2;
+        hashY0 = -1.2;
+        hashY1 = 1.2;
+        hashZ0 = -0.2;
+        hashZ1 = 1.2;
+        nR_closeGeom = 20;
+        nY_closeGeom = 30;
+        nZ_closeGeom = 20;
+        n_closeGeomElements = 6;
+        fileString = "geomHash0.nc";
+        gridNrString = "nR";
+        gridNyString = "nY";
+        gridNzString = "nZ";
+        nearestNelementsString = "n";
+        gridRString = "gridR";
+        gridYString = "gridY";
+        gridZString = "gridZ";
+        closeGeomString = "hash";
+}
+
+The hash file (profiles.nc in the first example) has data:
 
 dimensions:
         nR = 600 ;

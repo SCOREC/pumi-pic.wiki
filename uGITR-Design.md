@@ -1,3 +1,19 @@
+### Adjacency Search 
+[code here](https://github.com/kumargp/uGITR/blob/dev/pumipic/pumipic.cc#L260)
+1. Start with current element, either by a mesh iteration, or looping on stored element handles
+2. Retrieve coordinates of the vertices of the current element, unless it is stored
+3. Use destination location and the coordinates from (2) to calculate volume of 3 sub-tetrahedrons. [code here](https://github.com/kumargp/uGITR/blob/dev/pumipic/pumipic.cc#L19)
+
+4. If any of them in (3) is negative, break out. This replaces finding the most negative one. (optimization to be done). Repeat (2) to (4) using the next element ID from stored adjacency data[calculated](https://github.com/kumargp/uGITR/blob/dev/pumipic/pumipic.cc#L177) using [mesh storage](https://github.com/kumargp/uGITR/blob/dev/pumipic/pumipic.cc#L155) in the order defined in apf::tet_tri_verts. 
+5. If all in (3) are positive, divide them by total volume to get barycentric coordinates. Get the last one from the rest of 3. 
+6. Store the element ID, and barycentric coordinates from (5) as weights for use in 'mesh to particle' field interpolation. [code here](https://github.com/kumargp/uGITR/blob/dev/pumipic/pumipic.cc#L19)
+
+7. Use the above element ID for updating the particle handle.
+
+**For Triangle mesh, the pre-calculated co-factors are used to speed up. For Tetrahedron it is useful to search for any such ways**.
+
+***
+
 **Input**
 * B Field
 * Geometry (3D), and sheath geometry. This, [used in GITR,](https://github.com/SCOREC/uGITR/wiki/GITR-Geometry-Structure) may be pre-processed for a grid. (Need to understand the hash values).

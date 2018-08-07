@@ -32,6 +32,13 @@ These are the fields used in GITR
 
 ### How GITR works
 
+#### Geometry check
+* Access particle pointer, and calculate 
+    dpath = sqrt((x-xprev)*(x-xprev) + (y-yprev)*(y-yprev) + (z-zprev)*(z-zprev));
+* ..
+
+
+
 InputConfiguration files: [File1](https://github.com/ORNL-Fusion/GITR/blob/master/examples/operatorTests/singleParticleMotion/gyroMotion/input/gitrInput.cfg), [File2](https://github.com/ORNL-Fusion/GITR/blob/master/examples/hackathonBenchmark/gitrInput.cfg)
 
 [Geometry configuration](https://github.com/ORNL-Fusion/GITR/blob/master/examples/hackathonBenchmark/gitrGeometry.cfg)

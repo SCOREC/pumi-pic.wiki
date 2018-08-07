@@ -1,3 +1,6 @@
+Particle data structure contains:
+     Contains: position, velocity, hitWall, transitTime, wallIndex, perpDistanceToSurface; 
+
 Tracer particles initialized on a grid uniformly (?)
 
 #### 2D Grid dimensions

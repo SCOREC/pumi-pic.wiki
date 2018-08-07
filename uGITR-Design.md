@@ -20,7 +20,7 @@
 * Background Plasma Profiles: Temperature, Density, FlowVelocity, #ions, #electrons. [Ref: GITR](https://github.com/SCOREC/uGITR/wiki/GITR-Fields-(profile)-structure)
 * Background species: Z, amu, nSpecies
 * E Field (not used in GITR). (In 3D, distance to surface is not useful, as per [Tim's slide](https://github.com/SCOREC/uGITR/blob/master/dist_surface.png))
-*  \# GITR uses: connection Length: positions, nTraceSteps, radial step. (Need to understand more to decide).
+*  \# GITR uses: [connection Length](http://fusionwiki.ciemat.es/wiki/Connection_length) (example, used 50 meter; higher toward [core](http://cdn.iopscience.com/images/0741-3335/59/2/025018/Full/ppcfaa5396f2_lr.jpg)): positions, nTraceSteps, radial step. (Need to understand more to decide).
 
 **Output**
 * Surface model: Energies, angles, gross Deposition, gross Erosion (of surface), Sputtering Yield, surface Numbers, Particles Crossing.

@@ -23,3 +23,9 @@ Arrays of: index, Position, previous position, velocity, Z, amu, charge, newVelo
 #### [Sheath Geometry](https://github.com/ORNL-Fusion/GITR/blob/master/include/hashGeomSheath.h) 
     nLines, Boundary* boundary, x,y,z, n_closeGeomElements, closeGeom, nR, nY, nZ;
 
+#### [geometry_check](https://github.com/ORNL-Fusion/GITR/blob/master/include/geometryCheck.h#L22)
+    Particles *particlesPointer;
+    Boundary  *boundaryVector;
+    Surfaces *surfaces;
+    nLines, dt, nHashes, n[R,Y,Z]_closeGeom, n_closeGeomElements,closeGeomGrid[r,y,z],closeGeom;
+    nEdist, E0dist, Edist,nAdist, A0dist, Adist;

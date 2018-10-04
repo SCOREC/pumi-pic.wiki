@@ -1,12 +1,12 @@
 ### Adjacency Search 
-[code here](https://github.com/kumargp/uGITR/blob/dev/pumipic/pumipic.cc#L260)
+[code here](https://github.com/kumargp/GITRm/blob/dev/pumipic/pumipic.cc#L260)
 1. Start with current element, either by a mesh iteration, or looping on stored element handles
 2. Retrieve coordinates of the vertices of the current element, unless it is stored
-3. Use destination location and the coordinates from (2) to calculate volume of 3 sub-tetrahedrons. [code here](https://github.com/kumargp/uGITR/blob/dev/pumipic/pumipic.cc#L19)
+3. Use destination location and the coordinates from (2) to calculate volume of 3 sub-tetrahedrons. [code here](https://github.com/kumargp/GITRm/blob/dev/pumipic/pumipic.cc#L19)
 
-4. If any of them in (3) is negative, break out. This replaces finding the most negative one. (optimization to be done). Repeat (2) to (4) using the next element ID from stored adjacency data[calculated](https://github.com/kumargp/uGITR/blob/dev/pumipic/pumipic.cc#L177) using [mesh storage](https://github.com/kumargp/uGITR/blob/dev/pumipic/pumipic.cc#L155) in the order defined in apf::tet_tri_verts. 
+4. If any of them in (3) is negative, break out. This replaces finding the most negative one. (optimization to be done). Repeat (2) to (4) using the next element ID from stored adjacency data [calculated](https://github.com/kumargp/GITRm/blob/dev/pumipic/pumipic.cc#L177) using [mesh storage](https://github.com/kumargp/GITRm/blob/dev/pumipic/pumipic.cc#L155) in the order defined in apf::tet_tri_verts. 
 5. If all in (3) are positive, divide them by total volume to get barycentric coordinates. Get the last one from the rest of 3. 
-6. Store the element ID, and barycentric coordinates from (5) as weights for use in 'mesh to particle' field interpolation. [code here](https://github.com/kumargp/uGITR/blob/dev/pumipic/pumipic.cc#L19)
+6. Store the element ID, and barycentric coordinates from (5) as weights for use in 'mesh to particle' field interpolation. [code here](https://github.com/kumargp/GITRm/blob/dev/pumipic/pumipic.cc#L19)
 
 7. Use the above element ID for updating the particle handle.
 
@@ -16,10 +16,10 @@
 
 **Input**
 * B Field
-* Geometry (3D), and sheath geometry. This, [used in GITR,](https://github.com/SCOREC/uGITR/wiki/GITR-Geometry-Structure) may be pre-processed for a grid. (Need to understand the hash values).
-* Background Plasma Profiles: Temperature, Density, FlowVelocity, #ions, #electrons. [Ref: GITR](https://github.com/SCOREC/uGITR/wiki/GITR-Fields-(profile)-structure)
+* Geometry (3D), and sheath geometry. This, [used in GITR,](https://github.com/SCOREC/GITRm/wiki/GITR-Geometry-Structure) may be pre-processed for a grid. (Need to understand the hash values).
+* Background Plasma Profiles: Temperature, Density, FlowVelocity, #ions, #electrons. [Ref: GITR](https://github.com/SCOREC/GITRm/wiki/GITR-Fields-(profile)-structure)
 * Background species: Z, amu, nSpecies
-* E Field (not used in GITR). (In 3D, distance to surface is not useful, as per [Tim's slide](https://github.com/SCOREC/uGITR/blob/master/dist_surface.png))
+* E Field (not used in GITR). (In 3D, distance to surface is not useful, as per [Tim's slide](https://github.com/SCOREC/GITRm/blob/master/dist_surface.png))
 *  \# GITR uses: [connection Length](http://fusionwiki.ciemat.es/wiki/Connection_length) (example, used 50 meter; higher toward [core](http://cdn.iopscience.com/images/0741-3335/59/2/025018/Full/ppcfaa5396f2_lr.jpg)): positions, nTraceSteps, radial step. (Need to understand more to decide).
 
 **Output**
@@ -39,13 +39,13 @@ Interpolate fields to align with the mesh. Store 3D fields on the mesh, if the s
 
 **Particle Initialization**
 
-Need to understand the purpose of [particles initialized in GITR](https://github.com/SCOREC/uGITR/wiki/GITR-Particle-Initialization) as a grid. If this is needed, then a pre-calculation will be needed. May start with uniform sampling, which may be changed later if needed.
+Need to understand the purpose of [particles initialized in GITR](https://github.com/SCOREC/GITRm/wiki/GITR-Particle-Initialization) as a grid. If this is needed, then a pre-calculation will be needed. May start with uniform sampling, which may be changed later if needed.
 
 **Particle Move Algorithm** (to use GITR [Boris Move](https://github.com/ORNL-Fusion/GITR/blob/master/include/boris.h#L735) )
 
 **Background Grid**
 
-If the particle is moved more than a few elements in one step, adjacency search cannot be used alone. 3D rectangular background grid of suitable resolution may be used. The containing elements handles need to be stored in the corresponding grid by preprocessing. Signed distance to surface (in, on, out) can be stored in the grid to help searching. An example in 2D is [here](https://github.com/SCOREC/uGITR/blob/master/signed_distance.png) extracted from [here](https://www.sciencedirect.com/science/article/pii/S1738573317303145?via%3Dihub). If 3D fields are used, distance to surface is not useful for calculating E(above).
+If the particle is moved more than a few elements in one step, adjacency search cannot be used alone. 3D rectangular background grid of suitable resolution may be used. The containing elements handles need to be stored in the corresponding grid by preprocessing. Signed distance to surface (in, on, out) can be stored in the grid to help searching. An example in 2D is [here](https://github.com/SCOREC/GITRm/blob/master/signed_distance.png) extracted from [here](https://www.sciencedirect.com/science/article/pii/S1738573317303145?via%3Dihub). If 3D fields are used, distance to surface is not useful for calculating E(above).
 
 
 **Boundary Crossing** (ref: GITR [geometry check](https://github.com/ORNL-Fusion/GITR/blob/master/include/geometryCheck.h#L57) )
@@ -54,7 +54,7 @@ Combined with the above background grid approach, a 3D adjacency search may be u
 
 ***
 ***
-### Structure of uGITR
+### Structure of GITRm
 
 **Input**
 * Fields

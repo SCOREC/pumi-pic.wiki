@@ -14,6 +14,8 @@ But all the faces in pumi have counter-clockwise vertex ordering when viewed fro
 
 The above figure is god for Omega_h.
 Not sure if the opposite_template use is right.
+
+Face vertices are in counter-clockwise order.
 ![Omega_h element ordering](https://github.com/SCOREC/GITRm-docs/blob/master/images/omega_h_simplex.png)
 
 

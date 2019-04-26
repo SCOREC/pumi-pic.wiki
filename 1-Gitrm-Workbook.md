@@ -12,6 +12,9 @@
 * Sub-Function call from LAMBDA causes the passed arguments to be const. How to have common functions for data update ?
 
 * Omega_h parallel_reduce not working ! Used kokkos for now
+The error is: Return type error . Return type of Lamdba function @
+https://github.com/SNLComputation/omega_h/blob/9efc0edb1c1d8c54313880aa7c24956d10b95e8d/src/Omega_h_reduce.hpp#L26
+
 
 ### Next
 * Test calculating dist2bdry for particles

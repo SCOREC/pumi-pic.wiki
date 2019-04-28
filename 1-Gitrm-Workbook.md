@@ -3,12 +3,12 @@
 * Dist2Bdry pre-processing tested by visualizing in paraview, for selected elements.
 
 DONE: 
-* Testing conversion to CSR started.
+* Testing conversion to CSR
 
 
 ### Issues
 * https://github.com/SCOREC/pumi-pic/issues/22
-* FIXED :search_mesh and print functions in pumipic_adjacency.hpp cause error: multiple definition.
+* FIXED :search_mesh and print functions in pumipic_adjacency.hpp cause error: multiple definition. Fixed by adding inline.
 
 * Sub-Function call from LAMBDA causes the passed arguments to be const. How to have common functions for data update ?
 

@@ -1,23 +1,24 @@
 ### Current
+* Testing distance calculation per particle.
 * Dist2Bdry pre-processing tested by visualizing in paraview, for selected elements.
+
+DONE: 
 * Testing conversion to CSR started.
 
 ### NOTE
 * Commented out search_mesh and print functions and calls all over pumipic, due to error: multiple definition.
-
+*Fixed*: add right inline
 
 ### Issues
-* search_mesh and print functions in pumipic_adjacency.hpp cause error: multiple definition.
+* search_mesh and print functions in pumipic_adjacency.hpp cause error: multiple definition. FIXed.
 
 * Sub-Function call from LAMBDA causes the passed arguments to be const. How to have common functions for data update ?
 
-* Omega_h parallel_reduce not working ! Used kokkos for now
+* Omega_h parallel_reduce not working ! Used kokkos for now.
 The error is: Return type error . Return type of Lamdba function @
 https://github.com/SNLComputation/omega_h/blob/9efc0edb1c1d8c54313880aa7c24956d10b95e8d/src/Omega_h_reduce.hpp#L26
 
 
-### Next
-* Test calculating dist2bdry for particles
 
 ### TODO
 * Troubleshoot items in the above 'issues' and post 'issue' in github.

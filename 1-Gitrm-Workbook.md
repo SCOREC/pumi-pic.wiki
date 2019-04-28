@@ -5,12 +5,10 @@
 DONE: 
 * Testing conversion to CSR started.
 
-### NOTE
-* Commented out search_mesh and print functions and calls all over pumipic, due to error: multiple definition.
-*Fixed*: add right inline
 
 ### Issues
-* search_mesh and print functions in pumipic_adjacency.hpp cause error: multiple definition. FIXed.
+* https://github.com/SCOREC/pumi-pic/issues/22
+* FIXED :search_mesh and print functions in pumipic_adjacency.hpp cause error: multiple definition.
 
 * Sub-Function call from LAMBDA causes the passed arguments to be const. How to have common functions for data update ?
 

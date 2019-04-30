@@ -1,5 +1,5 @@
 ### Current
-* Testing distance calculation per particle.
+* Testing distance calculation per particle. Seems to be working.
 * Dist2Bdry pre-processing tested by visualizing in paraview, for selected elements.
 
 DONE: 

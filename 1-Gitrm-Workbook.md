@@ -14,7 +14,9 @@ Using trilinos/develop-debug-openmp-me4zjkw with omega-h/9.27.0-mpi-trilinosDebu
         update += bdryFlags[i];  //()
    }, "BdryFillCheck");
 
-no matching function for call to ‘parallel_reduce
+no matching function for call to ‘parallel_reduce'. 
+Actual error is: **error: no type named ‘value_type’**.
+This seems to be the problem in getting return type of the lambda function from T, which is auto.
 
 
 Omega_h parallel_reduce error with **previous build** of omega_h:

@@ -1,22 +1,30 @@
 ### Current
-* Writing test routine for dist2Bdry.
-* Cleaning up existing routines, and fixing test failures
-
-
-DONE: 
-* Dist2Bdry is using SCS.
+* Implementing Boris move
 
 ### Issues
+
+Kokkos::atomic_exchange is used, since I couldn't find omega_h equivalent.
+This will be a problem if CUDA is used without Kokkos.
+
+Using trilinos/develop-debug-openmp-me4zjkw with omega-h/9.27.0-mpi-trilinosDebug-cqcs3zy
+//parallel_Reduce in omega_h is not working:
+// GitrmMEsh.cpp line:396
+    total = o::parallel_reduce(nel, OMEGA_H_LAMBDA(
+     const int& i, o::LO& update){
+        update += bdryFlags[i];  //()
+   }, "BdryFillCheck");
+
+no matching function for call to ‘parallel_reduce
+
+
+Omega_h parallel_reduce error with **previous build** of omega_h:
+The error is: Return type error . Return type of Lamdba function @
+https://github.com/SNLComputation/omega_h/blob/9efc0edb1c1d8c54313880aa7c24956d10b95e8d/src/Omega_h_reduce.hpp#L26
+
 * https://github.com/SCOREC/pumi-pic/issues/22
 
 * Sub-Function call from LAMBDA causes the passed arguments to be const. How to have common functions for data update ?
 
-* Omega_h parallel_reduce not working ! Used kokkos for now.
-The error is: Return type error . Return type of Lamdba function @
-https://github.com/SNLComputation/omega_h/blob/9efc0edb1c1d8c54313880aa7c24956d10b95e8d/src/Omega_h_reduce.hpp#L26
-
-
 ### TODO
-* Troubleshoot items in the above 'issues' and post 'issue' in github.
 * pisces mesh elem id 9 is exposed, but not as per side_is_exposed.
    Check if the mesh created matches with the mesh data

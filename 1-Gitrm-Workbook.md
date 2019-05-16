@@ -1,4 +1,6 @@
 ### Current
+
+* Working on Fields and Parameters
 * Implementing Boris move
 
 ### Issues
@@ -30,3 +32,4 @@ https://github.com/SNLComputation/omega_h/blob/9efc0edb1c1d8c54313880aa7c24956d1
 ### TODO
 * pisces mesh elem id 9 is exposed, but not as per side_is_exposed.
    Check if the mesh created matches with the mesh data
+

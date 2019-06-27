@@ -1,3 +1,6 @@
+### Questions:
+* 3D and 2D LcS files of sizes: 39 MB and 7 MB. IS 3D created from 2D ? How ?
+
 ### TODO
 * Pisces mesh and fields
 * Particle source has different type of files: 3D and 2D with cyl_symm

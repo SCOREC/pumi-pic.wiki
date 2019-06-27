@@ -1,7 +1,11 @@
-### Current
+### TODO
+* Pisces mesh and fields
+* Particle source has different type of files: 3D and 2D with cyl_symm
+* LCs input file
+* Surface model input files
 
-* Working on Fields and Parameters
-* Implementing Boris move
+* pisces mesh elem id 9 is exposed, but not as per side_is_exposed.
+   Check if the mesh created matches with the mesh data
 
 ### Issues
 
@@ -29,7 +33,5 @@ https://github.com/SNLComputation/omega_h/blob/9efc0edb1c1d8c54313880aa7c24956d1
 
 * Sub-Function call from LAMBDA causes the passed arguments to be const. How to have common functions for data update ?
 
-### TODO
-* pisces mesh elem id 9 is exposed, but not as per side_is_exposed.
-   Check if the mesh created matches with the mesh data
+
 

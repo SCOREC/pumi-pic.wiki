@@ -5,7 +5,10 @@
 * Pisces mesh and fields
 * Particle source has different type of files: 3D and 2D with cyl_symm
 * LCs input file
-* Surface model input files
+* Surface model input files, 
+
+        ftridyn.nc
+       /pisces/piscesLowFlux/updated/input/cumulativeEA.txt
 
 * pisces mesh elem id 9 is exposed, but not as per side_is_exposed.
    Check if the mesh created matches with the mesh data

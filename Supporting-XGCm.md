@@ -9,6 +9,7 @@ In XGCm the parent element (a triangle) for a given particle is determined based
 
 In PUMIPic the following sequence of operations will be used to support the 'push' cycle:
 
-- particle displacement(V_i-1)
-- store(V_i) in particle structure with particle
-- 
+- get_particle_displacement(V_i-1)
+- store_virtual_position(V_i) // in particle structure with particle
+- R_i+1,-1 <- project_particle(V_i+1,-1)
+- adjacency_search(V_i+1,R_i+1)

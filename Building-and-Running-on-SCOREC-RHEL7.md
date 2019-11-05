@@ -1,7 +1,5 @@
 See https://github.com/SCOREC/particle_structures/wiki/Building-and-Running-on-SCOREC-RHEL7 for building the PUMIPic dependencies.
 
-The following instructions apply to the SCOREC RedHat 7 systems with NVIDIA Pascal GPUs (`blockade` and `pachisi`).
-
 Setup the environment
 
 ```

@@ -16,6 +16,8 @@ export CMAKE_PREFIX_PATH=${kk}/lib/CMake/Kokkos/:$oh:$ps:$CMAKE_PREFIX_PATH
 export MPICH_CXX=/path/to/kokkos/bin/nvcc_wrapper
 ```
 
+Clone the repo, run cmake, then build.
+
 ```
 git clone git@github.com:SCOREC/pumi-pic.git
 cd pumi-pic
@@ -26,5 +28,5 @@ mkdir build-pumipic-cuda-rhel7
 cd !$
 cmake ../pumi-pic/ -DCMAKE_CXX_COMPILER=mpicxx -DIS_TESTING=ON -DTEST_DATA_DIR=../pumi-pic/pumipic-data
 make install -j8
-ctest
+ctest  # all tests should pass
 ```

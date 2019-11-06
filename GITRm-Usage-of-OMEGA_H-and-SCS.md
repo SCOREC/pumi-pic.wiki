@@ -18,8 +18,9 @@
   before starting the main loop. But in the main loop, if the data is prepared on the fly, then 
   converting o::Write<> to o::Reals may or may not be useful, depending on how many times the 
   same data is used. Profiling is needed to decide this level of optimization.
-  If only one or a few times the data is used, then converting o::Write<> to o::Reals is found to be
-  not efficient compared to using o::Write<>. This is the case especially in summit.
+  If only one or a few times the data is used, then converting o::Write<> to o::Reals may not be
+  efficient compared to using o::Write<>. This is the case especially in summit.  (TODO verify this)
+
   
   Most of the functions should be used in device only. Due to this reason, most of the code using 
   those functions should be run on GPU. Don't use [] in host on device data such as 

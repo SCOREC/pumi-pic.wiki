@@ -49,7 +49,8 @@ mkdir output
 
 ```
 # file: makeGITRblockade.sh
-
+GEOM_HASH =1 for creating hash files and using it. if 2, then file is searched in input dir.
+If 3, then no hashing is used ?
 
 #!/bin/bash
 

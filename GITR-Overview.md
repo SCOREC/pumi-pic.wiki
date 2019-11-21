@@ -1,5 +1,7 @@
 ## GITR References
 
+The fusion GITR web site : https://github.com/ORNL-Fusion/GITR
+
 ### 2017 
 
 [Impurity Migration Simulation of PISCES-A He Exposed Tungsten With GITR - Tim Younkin APS-DPP 2017, Milwaukee, Wisconsin.](https://collab.cels.anl.gov/display/PSIscidac2/Publications+and+Presentations?preview=/40571592/40573866/APSDPP2017_Younkin0.pdf)
@@ -77,10 +79,6 @@ fields on a uniform grid while resolving the short spatial scales near the wall 
 
 **Impurity source**
 Sputtering model (F-TRIDYN) for energy and angle of impurity particles.
-
-***
-
-The fusion GITR web site : https://github.com/ORNL-Fusion/GITR
 
 ***
 
@@ -212,3 +210,11 @@ H3 = .14275
 Edges of cylinder/divisions in z coordinates for insulating piece and 13 beads (15 values including top and bottom )    
 z=0, 0.01275, 0.02275, 0.03275, 0.04275, 0.05275, 0.06275, 0.07275, 0.08275, 0.09275, 0.10275, 0.11275, 0.12275, 0.13275, 0.14275  
 
+***
+
+## Force evaluation
+In DCS, GITR doesn't compile with this option.
+If it is not done, does it affect simulation ? Is it only for debugging and plotting ?
+
+Sets properties of first nR_force x nZ_force particles here https://github.com/ORNL-Fusion/GITR/blob/master/src/gitr.cpp#L3453. Ion temperature is set as E field by this https://github.com/ORNL-Fusion/GITR/blob/master/include/Particles.h#L97. So, particle velocities of these first few (many) particles are 
+changed before initializing Boris move, and all physics. At the end of force evaluation and initialization of physics functions, particle properties are reset to be that from file.

@@ -22,28 +22,26 @@ export LD_LIBRARY_PATH=$cuda/lib64:$LD_LIBRARY_PATH
 ### Compile
 
 ```
+mkdir buildGitr (1st time)
+cd buildGitr
 source env_gitr_blockade.sh
-
-Edit makeGITRblockade.sh file to select configuration settings
-
+# Edit makeGITRblockade.sh file to select configuration settings
 make -j 8
-
 # This will create executable named GITR in the current directory
 ```
 
 ### Steps to Run
 ```
-Copy input directory containing GITR input files that TIm sent us, to the current directory.
+# Copy input directory containing GITR input files that TIm sent us, to the current directory.
 
-Edit gitrInput.cfg within ./input folder to match with that in makeGITRblockade.sh
+# Edit gitrInput.cfg within ./input folder to match with that in makeGITRblockade.sh
 
 mkdir output
 
-#Then, to run it:
+# Then, to run it:
 
 ./GITR  &> log
 
-#if there is any error messages, let me know. I may have made changes.
 ```
 
 ***

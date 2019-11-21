@@ -26,13 +26,14 @@ mkdir buildGitr (1st time)
 cd buildGitr
 source env_gitr_blockade.sh
 # Edit makeGITRblockade.sh file to select configuration settings
+./makeGITRblockade.sh
 make -j 8
 # This will create executable named GITR in the current directory
 ```
 
 ### Steps to Run
 ```
-# Copy input directory containing GITR input files that TIm sent us, to the current directory.
+# Copy input directory containing GITR input files that Tim sent us, to the current directory.
 
 # Edit gitrInput.cfg within ./input folder to match with that in makeGITRblockade.sh
 

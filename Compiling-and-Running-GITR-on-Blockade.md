@@ -26,7 +26,7 @@ mkdir buildGitr (1st time)
 cd buildGitr
 source env_gitr_blockade.sh
 # Edit makeGITRblockade.sh file to select configuration settings
-./makeGITRblockade.sh
+./makeGITRblockade.sh  ../GITR   # github clone directory
 make -j 8
 # This will create executable named GITR in the current directory
 ```
@@ -54,7 +54,6 @@ mkdir output
 #!/bin/bash
 
 src=$1
-source ./env_gitr_blockade.sh
 
 export  NETCDFLIB=netcdf
 export  NETCDFLIB_CPP=libnetcdf-cxx4.so

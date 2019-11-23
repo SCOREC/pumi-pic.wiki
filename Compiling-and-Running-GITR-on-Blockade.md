@@ -1,4 +1,4 @@
-https://github.com/kumargp/GITR.git
+https://github.com/SCOREC/GITR.git
 
 after cloning it, checkout branch: gopan-blockade
 

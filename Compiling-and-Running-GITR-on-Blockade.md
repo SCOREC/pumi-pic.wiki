@@ -1,6 +1,6 @@
 https://github.com/SCOREC/GITR.git
 
-after cloning it, checkout branch: gopan-blockade
+after cloning it, checkout branch: gopan-gpu
 
 *env_gitr_blockade.sh*
 

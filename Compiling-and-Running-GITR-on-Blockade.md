@@ -108,12 +108,11 @@ cmake \
 ***
 
 ### Steps to Run
+Copy input directory containing GITR input files that Tim sent us, to the current directory.
+
+Edit gitrInput.cfg within ./input folder to match with that in makeGITRblockade.sh.
+
 ```
-# Copy input directory containing GITR input files that Tim sent us, to the current directory.
-
-# Edit gitrInput.cfg within ./input folder to match with that in makeGITRblockade.sh.
-Sample is given below.
-
 mkdir output
 
 # Then, to run it:
@@ -131,6 +130,7 @@ For hash values, use 2 and use the previous hash files.
         GEOM_HASH=2;
         GEOM_HASH_SHEATH=2;
 ```
+
 Previous hash files, to be put in input directory:
 ```
  /lore/gopan/gitrINPUT/pisces_input_Tim_highFlux_oct10-2019/geomHash_sheath.nc
@@ -140,7 +140,7 @@ Previous hash files, to be put in input directory:
 There is a problem with the netcdf file creation for the hashes. 
 
 
-gitrInput.cfg file
+#### gitrInput.cfg file
 
 ```
 geometry = 

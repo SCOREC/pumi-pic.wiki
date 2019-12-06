@@ -129,6 +129,20 @@ gitrInput.cfg
 For all time step histories, use:
 trackSubSampleFactor=1 in diagnostics 
 
+For hash values, use 2 and use the previous hash files.
+
+```
+        GEOM_HASH=2;
+        GEOM_HASH_SHEATH=2;
+```
+Previous hash files, to be put in input directory:
+```
+ /lore/gopan/gitrINPUT/pisces_input_Tim_highFlux_oct10-2019/geomHash_sheath.nc
+ /lore/gopan/gitrINPUT/pisces_input_Tim_highFlux_oct10-2019/geomHash0.nc
+
+```
+There is a problem with the netcdf file creation for the hashes. 
+
 
 ```
 geometry = 

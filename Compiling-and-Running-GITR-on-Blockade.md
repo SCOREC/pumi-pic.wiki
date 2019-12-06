@@ -31,21 +31,6 @@ make -j 8
 # This will create executable named GITR in the current directory
 ```
 
-### Steps to Run
-```
-# Copy input directory containing GITR input files that Tim sent us, to the current directory.
-
-# Edit gitrInput.cfg within ./input folder to match with that in makeGITRblockade.sh.
-Sample if given at the bottom.
-
-mkdir output
-
-# Then, to run it:
-
-./GITR  &> log
-
-```
-
 ***
 
 ```
@@ -122,9 +107,20 @@ cmake \
 
 ***
 
-### Running
+### Steps to Run
+```
+# Copy input directory containing GITR input files that Tim sent us, to the current directory.
 
-gitrInput.cfg
+# Edit gitrInput.cfg within ./input folder to match with that in makeGITRblockade.sh.
+Sample is given below.
+
+mkdir output
+
+# Then, to run it:
+
+./GITR  &> log
+
+```
 
 For all time step histories, use:
 trackSubSampleFactor=1 in diagnostics 
@@ -143,6 +139,8 @@ Previous hash files, to be put in input directory:
 ```
 There is a problem with the netcdf file creation for the hashes. 
 
+
+gitrInput.cfg file
 
 ```
 geometry = 

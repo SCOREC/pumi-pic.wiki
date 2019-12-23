@@ -108,16 +108,19 @@ cmake \
 ***
 
 ### Steps to Run
-Copy input directory containing GITR input files that Tim sent us, to the current directory.
-
-Edit gitrInput.cfg within ./input folder to match with that in makeGITRblockade.sh.
-
+* Copy input directory containing GITR input files that Tim sent us, to the current directory.
+* Copy geometry.cfg file that was created by GITRm.
+* Edit gitrInput.cfg within ./input folder to match with that in makeGITRblockade.sh.
+* Edit the geometry file name in gitrInput.cfg to use the one created by GITRm.
+ 
 ```
 mkdir output
 
 # Then, to run it:
 
 ./GITR  &> log
+
+* Look for the geometry NC file in output directory, in order to create legacy VTK GITR mesh. 
 
 ```
 
@@ -137,7 +140,9 @@ Previous hash files, to be put in input directory:
  /lore/gopan/gitrINPUT/pisces_input_Tim_highFlux_oct10-2019/geomHash0.nc
 
 ```
-There is a problem with the netcdf file creation for the hashes. 
+There is a problem with the netcdf file creation for the hashes. Until it is fixed, when a new 
+geometry is used, the above hash values to be 0, which is to use run-time brute-force. 
+It will take hours to run.
 
 
 #### gitrInput.cfg file
@@ -145,7 +150,8 @@ There is a problem with the netcdf file creation for the hashes.
 ```
 geometry = 
 {
-    fileString = "gitrGeometryPiscesAFinal.cfg";
+   # fileString = "gitrGeometryPiscesAFinal.cfg";
+   fileString = "gitrGeometryPiscesFromGITRm.cfg";
 }
 particleSource = 
 {

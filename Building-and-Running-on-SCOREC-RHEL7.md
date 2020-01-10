@@ -1,19 +1,60 @@
-See https://github.com/SCOREC/particle_structures/wiki/Building-and-Running-on-SCOREC-RHEL7 for building the PUMIPic dependencies.
+The following instructions apply to the SCOREC RedHat 7 systems with NVIDIA GPUs.  Specific instructions are given for cards with the Turing (e.g., in the `blockade` system), Pascal (e.g., `pachisi`) and Maxwell architectures.
 
-Setup the environment
-
+## Setup the environment
 ```
 module load gcc mpich cmake
-export kk=/path/to/kokkos/install
-export oh=/path/to/omega_h/install
-export ps=/path/to/particle_structures/install
+export kk=/path/to/kokkos/install   # This is where kokkos will be (or is) installed
+export oh=/path/to/omega_h/install  # This is where omega_h will be (or is) installed
 cuda=/usr/local/cuda-10.1
 export PATH=$cuda/bin:$PATH
 export LD_LIBRARY_PATH=$cuda/lib64:$LD_LIBRARY_PATH
-export CMAKE_PREFIX_PATH=${kk}/lib/CMake/Kokkos/:$oh:$ps:$CMAKE_PREFIX_PATH
+export CMAKE_PREFIX_PATH=${kk}/lib/CMake/Kokkos/:$oh:$CMAKE_PREFIX_PATH
 export MPICH_CXX=/path/to/kokkos/bin/nvcc_wrapper
 ```
 
+## Kokkos
+Build Kokkos with the serial and CUDA backends with debugging (bounds checking) and profiling (integration with kokkos-tools) enabled.
+
+Clone the repo, run cmake, then build and install.
+
+```
+git clone git@github.com:kokkos/kokkos.git
+cd kokkos
+git checkout 2.9.00
+cd -
+mkdir build-kokkos-cuda-debug-profile-rhel7
+cd !$
+cmake ../kokkos -DCMAKE_CXX_COMPILER=$root/kokkos/bin/nvcc_wrapper -DCMAKE_CXX_FLAGS= -DKOKKOS_ARCH=Turing75 -DKOKKOS_ENABLE_SERIAL=ON -DKOKKOS_ENABLE_OPENMP=off -DKOKKOS_ENABLE_CUDA=on -DKOKKOS_ENABLE_CUDA_LAMBDA=on -DKOKKOS_ENABLE_DEBUG=on -DKOKKOS_ENABLE_PROFILING=on -DCMAKE_INSTALL_PREFIX=$kk
+make install -j8
+```
+
+### Note:
+For desktop with other types of GPU, the `cmake` flag, `-DKOKKOS_ARCH=Turing75`, could be changed to accommodate the specific GPU architecture.
+* Check the GPU type, using `nvidia-smi` command; the output contains the GPU type. 
+* Find the corresponding GPU architecture according to this [nvidia web page](https://developer.nvidia.com/cuda-gpus#compute), or the article [`Matching SM architectures (CUDA arch and CUDA gencode) for various NVIDIA cards`](https://arnon.dk/matching-sm-architectures-arch-and-gencode-for-various-nvidia-cards/).
+* Refer to kokkos [CMakelist.txt](https://github.com/kokkos/kokkos/blob/2983b80d9aeafabb81f2c8c1c5a49b40cc0856cb/Makefile.kokkos#L6-L13) file, to set the corresponding `cmake` flag. For example, GTX970 has a Maxwell architecture with compute capability `5.2`, the cmake flag is set as `-DKOKKOS_ARCH=Maxwell52`. Likewise, Quadro P4000 and the GTX1080ti (Pascal) should be set to `Pascal61`.
+
+## Omega_h
+
+Setup the environment - the following assumes that the kokkos build environment was setup
+
+Clone the repo, run cmake, then build and install.
+
+```
+git clone git@github.com:SNLComputation/omega_h.git
+cd omega_h
+git checkout v9.29.2
+cd -
+mkdir build-omegah-cuda-rhel7
+cd !$
+cmake ../omega_h/ -DCMAKE_INSTALL_PREFIX=$oh -DBUILD_SHARED_LIBS=OFF -DOmega_h_USE_CUDA=on -DOmega_h_CUDA_ARCH=sm_75 -DOmega_h_USE_MPI=on -DCMAKE_CXX_COMPILER=`which mpicxx` -DOmega_h_USE_Kokkos=ON -DKokkos_PREFIX=$kk/lib/CMake/
+make install -j8 # this takes a few minutes
+```
+
+### Note:
+As explained in `Kokkos` build section, change the `SM` cmake flag, `-DOmega_h_CUDA_ARCH=sm_75`, according to the GPU type if different from above build instruction. You should be able to find the `sm` flag for the specific GPU in this [nvidia web page](https://developer.nvidia.com/cuda-gpus#compute) , where the `sm` number is the same as `compute capability`. For example, GTX970 (Maxwell) has a `compute capability` of `5.2`, hence the cmake flag should be set as `-DOmega_h_CUDA_ARCH=sm_52`.  Likewise, Quadro P4000 and the GTX1080ti (Pascal) should be set to `sm_61`.
+
+## PUMIPic
 Clone the repo, run cmake, then build.
 
 ```
@@ -24,7 +65,10 @@ git submodule update # download test data
 cd -
 mkdir build-pumipic-cuda-rhel7
 cd !$
-cmake ../pumi-pic/ -DCMAKE_CXX_COMPILER=mpicxx -DIS_TESTING=ON -DTEST_DATA_DIR=../pumi-pic/pumipic-data
+cmake ../pumi-pic/ -DCMAKE_CXX_COMPILER=mpicxx -DIS_TESTING=ON -DPS_IS_TESTING=ON -DTEST_DATA_DIR=../pumi-pic/pumipic-data
 make install -j8
 ctest  # all tests should pass
 ```
+
+### Note:
+After initial testing shows that all tests pass, switching PS_IS_TESTING to OFF is suggested if developing for pumipic, but not for particle structures as this will greatly decrease build and test times.

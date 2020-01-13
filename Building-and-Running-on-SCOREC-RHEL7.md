@@ -8,7 +8,7 @@ export oh=/path/to/omega_h/install  # This is where omega_h will be (or is) inst
 cuda=/usr/local/cuda-10.1
 export PATH=$cuda/bin:$PATH
 export LD_LIBRARY_PATH=$cuda/lib64:$LD_LIBRARY_PATH
-export CMAKE_PREFIX_PATH=${kk}/lib/CMake/Kokkos/:$oh:$CMAKE_PREFIX_PATH
+export CMAKE_PREFIX_PATH=$kk:$oh:$CMAKE_PREFIX_PATH
 export MPICH_CXX=/path/to/kokkos/bin/nvcc_wrapper
 ```
 

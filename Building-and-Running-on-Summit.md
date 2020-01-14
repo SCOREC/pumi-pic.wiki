@@ -30,16 +30,14 @@ Create a file named `doConfigSummit.sh` with the following contents:
 
 ```
 #!/bin/bash
-[ $# -ne 2 ] && echo "Usage: $0 <path to source> <path to particle structures install >" && exit 1
+[ $# -ne 1 ] && echo "Usage: $0 <path to source>" && exit 1
 src=$1
-ps=$2
-
-export CMAKE_PREFIX_PATH=$CMAKE_PREFIX_PATH:$ps
 
 cmake $src \
       -DCMAKE_CXX_COMPILER=mpiCC \
       -DCMAKE_BUILD_TYPE=Release \
       -DIS_TESTING=ON \
+      -DPS_IS_TESTING=ON \
       -DTEST_DATA_DIR=$src/pumipic-data
 ```
 

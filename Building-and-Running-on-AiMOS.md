@@ -1,27 +1,37 @@
-## slurm job script
+## slurm submission script
 
-THIS IS INCOMPLETE
+Create a script `submitAimos.sh` with the following contents.
 
 ```
 #!/bin/bash
-#SBATCH -t MAX_JOB_TIME_IN_MINUTES
-#SBATCH --partition dcs
-#SBATCH --gres=gpu:6
+nodes=$1
+sbatch -N $nodes -n $((nodes*6)) -t 10 --gres=gpu:6 ./runAr.sh
+```
 
-module load gcc/7.4.0-1 spectrum-mpi cuda/10.2
+## slurm job script
 
-srun hostname -s > hosts.$SLURM_JOB_ID
+Create a script `runAimos.sh` with the following contents, then make it executable `chmod +x runAimos.sh`.
+
+```
+#!/bin/bash -x 
+srun hostname -s > /tmp/hosts.$SLURM_JOB_ID
 if [ "x$SLURM_NPROCS" = "x" ] 
 then
   if [ "x$SLURM_NTASKS_PER_NODE" = "x" ] 
   then
     SLURM_NTASKS_PER_NODE=1
-  fi  
+  fi
   SLURM_NPROCS=`expr $SLURM_JOB_NUM_NODES \* $SLURM_NTASKS_PER_NODE`
 fi
 
 bin=/path/to/your/executable
+mpirun -hostfile /tmp/hosts.$SLURM_JOB_ID -np $SLURM_NPROCS $bin
 
-mpirun -hostfile hosts.$SLURM_JOB_ID -np $SLURM_NPROCS \
-    $bin/exEngparSplitp
+rm /tmp/hosts.$SLURM_JOB_ID
+```
+
+## submit a job on N nodes running 6 processes per node
+
+```
+./submitAimos.sh N
 ```

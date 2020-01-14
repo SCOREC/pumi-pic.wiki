@@ -52,7 +52,7 @@ Create a build directory and run CMake and Make:
 ```
 mkdir build-pumipic-gcc74
 cd !$
-/path/to/doConfigSummit.sh /path/to/pumi-pic/source /path/to/particle-structures/install
+/path/to/doConfigSummit.sh /path/to/pumi-pic/source
 make -j 16
 ```
 

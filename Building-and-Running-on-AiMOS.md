@@ -30,7 +30,9 @@ mpirun -hostfile /tmp/hosts.$SLURM_JOB_ID -np $SLURM_NPROCS $bin
 rm /tmp/hosts.$SLURM_JOB_ID
 ```
 
-## submit a job on N nodes running 6 processes per node
+## submit a job 
+
+Run on N nodes with 6 processes per node.
 
 ```
 ./submitAimos.sh N

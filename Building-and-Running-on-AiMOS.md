@@ -1,3 +1,5 @@
+# slurm job using Spectrum MPI
+
 ## slurm submission script
 
 Create a script `submitAimos.sh` with the following contents.
@@ -23,6 +25,8 @@ then
   fi
   SLURM_NPROCS=`expr $SLURM_JOB_NUM_NODES \* $SLURM_NTASKS_PER_NODE`
 fi
+
+module load spectrum-mpi
 
 bin=/path/to/your/executable
 mpirun -hostfile /tmp/hosts.$SLURM_JOB_ID -np $SLURM_NPROCS $bin

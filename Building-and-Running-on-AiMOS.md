@@ -1,6 +1,6 @@
-## run using Spectrum MPI
+## Run using Spectrum MPI
 
-### slurm submission script
+### Slurm submission script
 
 Create a script `submitAimos.sh` with the following contents.
 
@@ -10,7 +10,7 @@ nodes=$1
 sbatch -N $nodes -n $((nodes*6)) -t 10 --gres=gpu:6 ./runAimos.sh
 ```
 
-### slurm job script
+### Slurm job script
 
 Create a script `runAimos.sh` with the following contents, then make it executable `chmod +x runAimos.sh`.
 
@@ -42,7 +42,7 @@ mpirun -hostfile /tmp/hosts.$SLURM_JOB_ID -np $SLURM_NPROCS $bin
 rm /tmp/hosts.$SLURM_JOB_ID
 ```
 
-### submit a job 
+### Submit a job 
 
 Run on N nodes with 6 processes per node.
 

@@ -7,7 +7,7 @@ Create a script `submitAimos.sh` with the following contents.
 ```
 #!/bin/bash
 nodes=$1
-sbatch -N $nodes -n $((nodes*6)) -t 10 --gres=gpu:6 ./runAr.sh
+sbatch -N $nodes -n $((nodes*6)) -t 10 --gres=gpu:6 ./runAimos.sh
 ```
 
 ## slurm job script

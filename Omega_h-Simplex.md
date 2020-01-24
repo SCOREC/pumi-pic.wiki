@@ -12,7 +12,7 @@ compatibilities, we will remember to flip the triangle here to get the right ori
 But all the faces in pumi have counter-clockwise vertex ordering when viewed from outside the tet, means outward orientation !
 
 ### Ref: PUMI ordering
-![Pumi element ordering](https://github.com/SCOREC/GITRm-docs/blob/master/images/ordering_pumi.png)
+![Pumi element ordering]()
 
 The above figure is god for Omega_h.
 Not sure if the opposite_template use is right.

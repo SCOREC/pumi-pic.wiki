@@ -2,10 +2,12 @@
 
 Omega_h_refine_topology.hpp says
 
+```
     The triangle-of-tet-to-vertices template specifies all triangles curling outward (such that implicit face 
     derivation orients all surface aces outward), while the tet-to-vertices convention as the bottom face 
     curling inward for consistency ith Gmsh, PUMI, Simmetrix, etc. rather than break either of those two 
     compatibilities, we will remember to flip the triangle here to get the right orientation for new tets.
+```
 
 But all the faces in pumi have counter-clockwise vertex ordering when viewed from outside the tet, means outward orientation !
 

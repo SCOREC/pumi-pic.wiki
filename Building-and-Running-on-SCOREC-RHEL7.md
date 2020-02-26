@@ -72,3 +72,18 @@ ctest  # all tests should pass
 
 ### Note:
 After initial testing shows that all tests pass, switching PS_IS_TESTING to OFF is suggested if developing for pumipic, but not for particle structures as this will greatly decrease build and test times.
+
+
+## Building Omega_h in serial for debugging
+
+
+```
+git clone git@github.com:SNLComputation/omega_h.git
+cd omega_h
+git checkout v9.29.2
+cd -
+mkdir build-omegah-serial-rhel7
+cd !$
+cmake ../omega_h/ -DCMAKE_INSTALL_PREFIX=$oh -DBUILD_SHARED_LIBS=OFF -DOmega_h_USE_CUDA=OFF -DCMAKE_CXX_COMPILER=g++ -DOmega_h_USE_Kokkos=OFF
+make install -j8 # this takes a few minutes
+```

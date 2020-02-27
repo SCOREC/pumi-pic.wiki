@@ -2,6 +2,7 @@ The following instructions apply to the SCOREC RedHat 7 systems with NVIDIA GPUs
 
 ## Setup the environment
 ```
+export root=$PWD # This is the directory containing the kokkos and omega_h repos as subdirs
 module load gcc mpich cmake
 export kk=/path/to/kokkos/install   # This is where kokkos will be (or is) installed
 export oh=/path/to/omega_h/install  # This is where omega_h will be (or is) installed

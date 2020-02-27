@@ -1,4 +1,4 @@
-The following instructions apply to the CCI AiMOS 7 system with NVIDIA V100 GPUs.
+The following instructions apply to the CCI AiMOS system with NVIDIA V100 GPUs.
 
 ## Setup the environment
 

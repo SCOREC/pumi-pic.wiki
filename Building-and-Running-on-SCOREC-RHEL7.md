@@ -85,6 +85,6 @@ git checkout v9.29.2
 cd -
 mkdir build-omegah-serial-rhel7
 cd !$
-cmake ../omega_h/ -DCMAKE_INSTALL_PREFIX=$oh -DBUILD_SHARED_LIBS=OFF -DOmega_h_USE_CUDA=OFF -DCMAKE_CXX_COMPILER=g++ -DOmega_h_USE_Kokkos=OFF
+cmake ../omega_h/ -DCMAKE_INSTALL_PREFIX=$oh -DBUILD_SHARED_LIBS=OFF -DOmega_h_USE_CUDA=OFF -DCMAKE_CXX_COMPILER=g++ -DOmega_h_USE_Kokkos=OFF -DOmega_h_CXX_OPTIMIZE=OFF
 make install -j8 # this takes a few minutes
 ```

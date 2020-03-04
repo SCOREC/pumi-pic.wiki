@@ -30,7 +30,7 @@ git checkout 2.9.00
 cd -
 mkdir -p $kk
 cd !$/..
-cmake3 ../kokkos -DCMAKE_CXX_COMPILER=$1/bin/nvcc_wrapper \
+cmake3 ../kokkos -DCMAKE_CXX_COMPILER=$root/kokkos/bin/nvcc_wrapper \
 -DKOKKOS_ARCH=Volta70 -DKOKKOS_ENABLE_SERIAL=ON \
 -DKOKKOS_ENABLE_OPENMP=off -DKOKKOS_ENABLE_CUDA=on \
 -DKOKKOS_ENABLE_CUDA_LAMBDA=on -DKOKKOS_ENABLE_DEBUG=on \

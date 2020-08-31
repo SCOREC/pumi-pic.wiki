@@ -7,7 +7,7 @@ are in your `~/barn` directory.  Change the setting of `root` below if you prefe
 use a different directory.
 
 ```
-export root=~/barn/testPumipicBuild
+export root=~/barn
 module load gcc/7.4.0/1 spectrum-mpi/10.3 cmake
 build=build-dcs-gcc74
 export kk=$root/${build}-kokkos/install

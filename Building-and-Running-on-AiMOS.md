@@ -74,4 +74,6 @@ cmake3 ../pumi-pic -DCMAKE_CXX_COMPILER=mpicxx -DIS_TESTING=ON \
 -DPS_IS_TESTING=ON -DTEST_DATA_DIR=../pumi-pic/pumipic-data \
 -DOmega_h_PREFIX=$oh -DCMAKE_INSTALL_PREFIX=$pp
 make install -j8
+# test the install
+ctest3 # all tests should pass
 ```

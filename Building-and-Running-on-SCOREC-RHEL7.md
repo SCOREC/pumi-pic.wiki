@@ -3,13 +3,14 @@ The following instructions apply to the SCOREC RedHat 7 systems with NVIDIA GPUs
 ## Setup the environment
 ```
 export root=$PWD # This is the directory containing the kokkos and omega_h repos as subdirs
-module load gcc mpich cmake
+module load gcc mpich cmake pumi
+export engpar=/path/to/engpar/install # This is where engpar will be (or is) installed
 export kk=/path/to/kokkos/install   # This is where kokkos will be (or is) installed
 export oh=/path/to/omega_h/install  # This is where omega_h will be (or is) installed
 cuda=/usr/local/cuda-10.1
 export PATH=$cuda/bin:$PATH
 export LD_LIBRARY_PATH=$cuda/lib64:$LD_LIBRARY_PATH
-export CMAKE_PREFIX_PATH=$kk:$oh:$CMAKE_PREFIX_PATH
+export CMAKE_PREFIX_PATH=$engpar:$kk:$oh:$CMAKE_PREFIX_PATH
 export MPICH_CXX=/path/to/kokkos/bin/nvcc_wrapper
 ```
 
@@ -34,6 +35,19 @@ For desktop with other types of GPU, the `cmake` flag, `-DKOKKOS_ARCH=Turing75`,
 * Check the GPU type, using `nvidia-smi` command; the output contains the GPU type. 
 * Find the corresponding GPU architecture according to this [nvidia web page](https://developer.nvidia.com/cuda-gpus#compute), or the article [`Matching SM architectures (CUDA arch and CUDA gencode) for various NVIDIA cards`](https://arnon.dk/matching-sm-architectures-arch-and-gencode-for-various-nvidia-cards/).
 * Refer to kokkos [CMakelist.txt](https://github.com/kokkos/kokkos/blob/2983b80d9aeafabb81f2c8c1c5a49b40cc0856cb/Makefile.kokkos#L6-L13) file, to set the corresponding `cmake` flag. For example, GTX970 has a Maxwell architecture with compute capability `5.2`, the cmake flag is set as `-DKOKKOS_ARCH=Maxwell52`. Likewise, Quadro P4000 and the GTX1080ti (Pascal) should be set to `Pascal61`.
+
+## EnGPar
+
+```
+git clone git@github.com:SCOREC/EnGPar.git
+cd EnGPar
+cd -
+mkdir build-engpar-rhel7
+cd !$
+cmake ../EnGPar -DCMAKE_INSTALL_PREFIX=$engpar -DCMAKE_C_COMPILER="mpicc" -DCMAKE_CXX_COMPILER="mpicxx" -DCMAKE_CXX_FLAGS="-std=c++11" -DENABLE_PARMETIS=ON -DENABLE_PUMI=OFF -DSCOREC_PREFIX=$PUMI_ROOT -DIS_TESTING=OFF
+make install -j8
+```
+Note: Loading the `pumi` module in step one provides all of the dependencies of EnGPar
 
 ## Omega_h
 

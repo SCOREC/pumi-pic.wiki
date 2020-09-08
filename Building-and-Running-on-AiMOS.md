@@ -46,9 +46,9 @@ make install -j8
 
 ```
 cd $root
-git clone git@github.com:SCOREC/core.git
+git clone https://github.com/SCOREC/core.git
 mkdir -p $pumi
-cd !$
+cd !$/..
 cmake ../core -DCMAKE_C_COMPILER="mpicc" -DCMAKE_CXX_COMPILER="mpicxx" -DENABLE_ZOLTAN=OFF -DCMAKE_INSTALL_PREFIX=$pumi
 make install -j8
 ```
@@ -56,9 +56,9 @@ make install -j8
 
 ```
 cd $root
-git clone git@github.com:SCOREC/EnGPar.git
+git clone https://github.com/SCOREC/EnGPar.git
 mkdir -p $engpar
-cd !$
+cd !$/..
 cmake ../EnGPar -DCMAKE_INSTALL_PREFIX=$engpar -DCMAKE_C_COMPILER="mpicc" -DCMAKE_CXX_COMPILER="mpicxx" -DCMAKE_CXX_FLAGS="-std=c++11" -DENABLE_PARMETIS=OFF -DENABLE_PUMI=OFF -DSCOREC_PREFIX=$pumi -DIS_TESTING=OFF
 make install -j8
 ```

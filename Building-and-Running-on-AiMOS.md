@@ -48,6 +48,7 @@ make install -j8
 cd $root
 git clone git@github.com:SCOREC/core.git
 mkdir -p $pumi
+cd !$
 cmake ../core -DCMAKE_C_COMPILER="mpicc" -DCMAKE_CXX_COMPILER="mpicxx" -DENABLE_ZOLTAN=OFF -DCMAKE_INSTALL_PREFIX=$pumi
 make install -j8
 ```

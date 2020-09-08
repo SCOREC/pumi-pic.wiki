@@ -11,14 +11,13 @@ export root=~/barn
 module load gcc/7.4.0/1 spectrum-mpi/10.3 cmake
 build=build-dcs-gcc74
 export kk=$root/${build}-kokkos/install
-export pumi=$root/${build}-pumi/install
 export engpar=$root/${build}-engpar/install
 export oh=$root/${build}-omegah/install
 export pp=$root/${build}-pumipic/install
 cuda=/usr/local/cuda-10.1
 export PATH=$cuda/bin:$PATH
 export LD_LIBRARY_PATH=$cuda/lib64:$LD_LIBRARY_PATH
-export CMAKE_PREFIX_PATH=$kk:$oh:$pp:$CMAKE_PREFIX_PATH
+export CMAKE_PREFIX_PATH=$kk:$oh:$engpar:$pp:$CMAKE_PREFIX_PATH
 export OMPI_CXX=$root/kokkos/bin/nvcc_wrapper
 ```
 
@@ -42,16 +41,6 @@ cmake3 ../kokkos -DCMAKE_CXX_COMPILER=$root/kokkos/bin/nvcc_wrapper \
 make install -j8
 ```
 
-## PUMI
-
-```
-cd $root
-git clone https://github.com/SCOREC/core.git
-mkdir -p $pumi
-cd !$/..
-cmake ../core -DCMAKE_C_COMPILER="mpicc" -DCMAKE_CXX_COMPILER="mpicxx" -DENABLE_ZOLTAN=OFF -DCMAKE_INSTALL_PREFIX=$pumi
-make install -j8
-```
 ## EnGPar
 
 ```
@@ -59,7 +48,7 @@ cd $root
 git clone https://github.com/SCOREC/EnGPar.git
 mkdir -p $engpar
 cd !$/..
-cmake ../EnGPar -DCMAKE_INSTALL_PREFIX=$engpar -DCMAKE_C_COMPILER="mpicc" -DCMAKE_CXX_COMPILER="mpicxx" -DCMAKE_CXX_FLAGS="-std=c++11" -DENABLE_PARMETIS=OFF -DENABLE_PUMI=OFF -DSCOREC_PREFIX=$pumi -DIS_TESTING=OFF
+cmake ../EnGPar -DCMAKE_INSTALL_PREFIX=$engpar -DCMAKE_C_COMPILER="mpicc" -DCMAKE_CXX_COMPILER="mpicxx" -DCMAKE_CXX_FLAGS="-std=c++11" -DENABLE_PARMETIS=OFF -DENABLE_PUMI=OFF -DIS_TESTING=OFF
 make install -j8
 ```
 

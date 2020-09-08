@@ -3,7 +3,7 @@ The following instructions apply to the SCOREC RedHat 7 systems with NVIDIA GPUs
 ## Setup the environment
 ```
 export root=$PWD # This is the directory containing the kokkos and omega_h repos as subdirs
-module load gcc mpich cmake pumi
+module load gcc mpich cmake
 export engpar=/path/to/engpar/install # This is where engpar will be (or is) installed
 export kk=/path/to/kokkos/install   # This is where kokkos will be (or is) installed
 export oh=/path/to/omega_h/install  # This is where omega_h will be (or is) installed
@@ -44,7 +44,7 @@ cd EnGPar
 cd -
 mkdir build-engpar-rhel7
 cd !$
-cmake ../EnGPar -DCMAKE_INSTALL_PREFIX=$engpar -DCMAKE_C_COMPILER="mpicc" -DCMAKE_CXX_COMPILER="mpicxx" -DCMAKE_CXX_FLAGS="-std=c++11" -DENABLE_PARMETIS=OFF -DENABLE_PUMI=OFF -DSCOREC_PREFIX=$PUMI_ROOT -DIS_TESTING=OFF
+cmake ../EnGPar -DCMAKE_INSTALL_PREFIX=$engpar -DCMAKE_C_COMPILER="mpicc" -DCMAKE_CXX_COMPILER="mpicxx" -DCMAKE_CXX_FLAGS="-std=c++11" -DENABLE_PARMETIS=OFF -DENABLE_PUMI=OFF -DIS_TESTING=OFF
 make install -j8
 ```
 Note: Loading the `pumi` module in step one provides all of the dependencies of EnGPar

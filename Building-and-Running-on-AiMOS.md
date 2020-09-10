@@ -19,6 +19,7 @@ export PATH=$cuda/bin:$PATH
 export LD_LIBRARY_PATH=$cuda/lib64:$LD_LIBRARY_PATH
 export CMAKE_PREFIX_PATH=$kk:$oh:$engpar:$pp:$CMAKE_PREFIX_PATH
 export OMPI_CXX=$root/kokkos/bin/nvcc_wrapper
+export OMPI_CC=gcc
 ```
 
 ## Kokkos

@@ -48,11 +48,12 @@ For desktop with other types of GPU, the `cmake` flag, `-DKOKKOS_ARCH=Turing75`,
 ## EnGPar
 
 ```
+cd $root
 git clone git@github.com:SCOREC/EnGPar.git
 cd EnGPar
 cd -
-mkdir build-engpar-rhel7
-cd !$
+mkdir -p $engpar
+cd !$/..
 cmake ../EnGPar -DCMAKE_INSTALL_PREFIX=$engpar -DCMAKE_C_COMPILER="mpicc" -DCMAKE_CXX_COMPILER="mpicxx" -DCMAKE_CXX_FLAGS="-std=c++11" -DENABLE_PARMETIS=OFF -DENABLE_PUMI=OFF -DIS_TESTING=OFF
 make install -j8
 ```

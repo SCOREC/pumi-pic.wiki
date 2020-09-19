@@ -12,6 +12,7 @@ function getname() {
 export engpar=$root/`getname engpar`/install # This is where engpar will be (or is) installed
 export kk=$root/`getname kokkos`/install   # This is where kokkos will be (or is) installed
 export oh=$root/`getname omegah`/install  # This is where omega_h will be (or is) installed
+export pumipic=$root/`getname omegah`/install # This is where PumiPIC will be (or is) installed
 module load cuda/10.1
 export LD_LIBRARY_PATH=$cuda/lib64:$LD_LIBRARY_PATH
 export CMAKE_PREFIX_PATH=$engpar:$kk:$oh:$CMAKE_PREFIX_PATH
@@ -84,13 +85,14 @@ As explained in `Kokkos` build section, change the `SM` cmake flag, `-DOmega_h_C
 Clone the repo, run cmake, then build.
 
 ```
+cd $root
 git clone git@github.com:SCOREC/pumi-pic.git
 cd pumi-pic
 git submodule init 
 git submodule update # download test data
 cd -
-mkdir build-pumipic-cuda-rhel7
-cd !$
+mkdir -p $pumipic
+cd !$/..
 cmake ../pumi-pic/ -DCMAKE_CXX_COMPILER=mpicxx -DIS_TESTING=ON -DPS_IS_TESTING=ON -DTEST_DATA_DIR=../pumi-pic/pumipic-data -DOmega_h_PREFIX=$oh -DCMAKE_INSTALL_PREFIX=$PWD/install
 make install -j8
 ctest  # all tests should pass

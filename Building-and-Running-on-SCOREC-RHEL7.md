@@ -25,6 +25,7 @@ Build Kokkos with the serial and CUDA backends with debugging (bounds checking) 
 Clone the repo, run cmake, then build and install.
 
 ```
+cd $root
 git clone git@github.com:kokkos/kokkos.git
 cd kokkos
 git checkout 2.9.00

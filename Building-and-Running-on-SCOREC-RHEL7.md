@@ -12,11 +12,11 @@ function getname() {
 export engpar=$root/`getname engpar`/install # This is where engpar will be (or is) installed
 export kk=$root/`getname kokkos`/install   # This is where kokkos will be (or is) installed
 export oh=$root/`getname omegah`/install  # This is where omega_h will be (or is) installed
-cuda=/usr/local/cuda-10.1
+module load cuda/10.1
 export PATH=$cuda/bin:$PATH
 export LD_LIBRARY_PATH=$cuda/lib64:$LD_LIBRARY_PATH
 export CMAKE_PREFIX_PATH=$engpar:$kk:$oh:$CMAKE_PREFIX_PATH
-export MPICH_CXX=$kk/bin/nvcc_wrapper
+export MPICH_CXX=$root/kokkos/bin/nvcc_wrapper
 ```
 
 ## Kokkos

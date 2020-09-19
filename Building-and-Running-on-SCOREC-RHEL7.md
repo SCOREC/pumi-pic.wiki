@@ -1,4 +1,4 @@
-The following instructions apply to the SCOREC RedHat 7 systems with NVIDIA GPUs.  Specific instructions are given for cards with the Turing (e.g., in the `blockade` system), Pascal (e.g., `pachisi`) and Maxwell architectures.
+The following instructions apply to the SCOREC RedHat 7 systems with NVIDIA Turing GPUs.  Specific instructions are given for cards with the Turing (e.g., in the `blockade` system), Pascal (e.g., `pachisi`) and Maxwell architectures.
 
 ## Setup the environment
 ```

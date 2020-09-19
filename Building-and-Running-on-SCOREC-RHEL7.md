@@ -4,14 +4,19 @@ The following instructions apply to the SCOREC RedHat 7 systems with NVIDIA GPUs
 ```
 export root=$PWD # This is the directory containing the kokkos and omega_h repos as subdirs
 module load gcc mpich cmake
-export engpar=/path/to/engpar/install # This is where engpar will be (or is) installed
-export kk=/path/to/kokkos/install   # This is where kokkos will be (or is) installed
-export oh=/path/to/omega_h/install  # This is where omega_h will be (or is) installed
+function getname() {
+  name=$1
+  buildSuffix=blockade-cuda
+  echo "build-${name}-${buildSuffix}"
+}
+export engpar=$root/`getname engpar`/install # This is where engpar will be (or is) installed
+export kk=$root/`getname kokkos`/install   # This is where kokkos will be (or is) installed
+export oh=$root/`getname omegah`/install  # This is where omega_h will be (or is) installed
 cuda=/usr/local/cuda-10.1
 export PATH=$cuda/bin:$PATH
 export LD_LIBRARY_PATH=$cuda/lib64:$LD_LIBRARY_PATH
 export CMAKE_PREFIX_PATH=$engpar:$kk:$oh:$CMAKE_PREFIX_PATH
-export MPICH_CXX=/path/to/kokkos/bin/nvcc_wrapper
+export MPICH_CXX=$kk/bin/nvcc_wrapper
 ```
 
 ## Kokkos
@@ -24,9 +29,13 @@ git clone git@github.com:kokkos/kokkos.git
 cd kokkos
 git checkout 2.9.00
 cd -
-mkdir build-kokkos-cuda-debug-profile-rhel7
-cd !$
-cmake ../kokkos -DCMAKE_CXX_COMPILER=$root/kokkos/bin/nvcc_wrapper -DCMAKE_CXX_FLAGS= -DKOKKOS_ARCH=Turing75 -DKOKKOS_ENABLE_SERIAL=ON -DKOKKOS_ENABLE_OPENMP=off -DKOKKOS_ENABLE_CUDA=on -DKOKKOS_ENABLE_CUDA_LAMBDA=on -DKOKKOS_ENABLE_DEBUG=on -DKOKKOS_ENABLE_PROFILING=on -DCMAKE_INSTALL_PREFIX=$kk
+mkdir -p $kk
+cd !$/..
+cmake ../kokkos -DCMAKE_CXX_COMPILER=$root/kokkos/bin/nvcc_wrapper \
+-DCMAKE_CXX_FLAGS= -DKOKKOS_ARCH=Turing75 \
+-DKOKKOS_ENABLE_SERIAL=ON -DKOKKOS_ENABLE_OPENMP=off -DKOKKOS_ENABLE_CUDA=on \
+-DKOKKOS_ENABLE_CUDA_LAMBDA=on -DKOKKOS_ENABLE_DEBUG=on \
+-DKOKKOS_ENABLE_PROFILING=on -DCMAKE_INSTALL_PREFIX=$kk
 make install -j8
 ```
 

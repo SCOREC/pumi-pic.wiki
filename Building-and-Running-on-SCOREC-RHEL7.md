@@ -93,7 +93,7 @@ git submodule update # download test data
 cd -
 mkdir -p $pumipic
 cd !$/..
-cmake ../pumi-pic/ -DCMAKE_CXX_COMPILER=mpicxx -DIS_TESTING=ON -DPS_IS_TESTING=ON -DTEST_DATA_DIR=../pumi-pic/pumipic-data -DOmega_h_PREFIX=$oh -DCMAKE_INSTALL_PREFIX=$PWD/install
+cmake ../pumi-pic/ -DCMAKE_CXX_COMPILER=mpicxx -DIS_TESTING=ON -DPS_IS_TESTING=ON -DTEST_DATA_DIR=../pumi-pic/pumipic-data -DOmega_h_PREFIX=$oh -DEnGPar_PREFIX=$engpar -DCMAKE_INSTALL_PREFIX=$PWD/install
 make install -j8
 ctest  # all tests should pass
 ```

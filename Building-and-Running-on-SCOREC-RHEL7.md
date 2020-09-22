@@ -31,7 +31,7 @@ cd kokkos
 git checkout 2.9.00
 cd -
 mkdir -p $kk
-cd !$/..
+cd $_/..
 cmake ../kokkos -DCMAKE_CXX_COMPILER=$root/kokkos/bin/nvcc_wrapper \
 -DCMAKE_CXX_FLAGS= -DKOKKOS_ARCH=Turing75 \
 -DKOKKOS_ENABLE_SERIAL=ON -DKOKKOS_ENABLE_OPENMP=off -DKOKKOS_ENABLE_CUDA=on \
@@ -54,7 +54,7 @@ git clone git@github.com:SCOREC/EnGPar.git
 cd EnGPar
 cd -
 mkdir -p $engpar
-cd !$/..
+cd $_/..
 cmake ../EnGPar -DCMAKE_INSTALL_PREFIX=$engpar -DCMAKE_C_COMPILER="mpicc" -DCMAKE_CXX_COMPILER="mpicxx" -DCMAKE_CXX_FLAGS="-std=c++11" -DENABLE_PARMETIS=OFF -DENABLE_PUMI=OFF -DIS_TESTING=OFF
 make install -j8
 ```
@@ -73,7 +73,7 @@ cd omega_h
 git checkout v9.29.2
 cd -
 mkdir -p $oh
-cd !$/..
+cd $_/..
 cmake ../omega_h/ -DCMAKE_INSTALL_PREFIX=$oh -DBUILD_SHARED_LIBS=OFF -DOmega_h_USE_CUDA=on -DOmega_h_CUDA_ARCH=sm_75 -DOmega_h_USE_MPI=on -DCMAKE_CXX_COMPILER=`which mpicxx` -DOmega_h_USE_Kokkos=ON -DKokkos_PREFIX=$kk/lib/CMake/
 make install -j8 # this takes a few minutes
 ```
@@ -92,7 +92,7 @@ git submodule init
 git submodule update # download test data
 cd -
 mkdir -p $pumipic
-cd !$/..
+cd $_/..
 cmake ../pumi-pic/ -DCMAKE_CXX_COMPILER=mpicxx -DIS_TESTING=ON -DPS_IS_TESTING=ON -DTEST_DATA_DIR=../pumi-pic/pumipic-data -DOmega_h_PREFIX=$oh -DEnGPar_PREFIX=$engpar -DCMAKE_INSTALL_PREFIX=$PWD/install
 make install -j8
 ctest  # all tests should pass
@@ -111,7 +111,7 @@ cd omega_h
 git checkout v9.29.2
 cd -
 mkdir build-omegah-serial-rhel7
-cd !$
+cd $_/..
 cmake ../omega_h/ -DCMAKE_INSTALL_PREFIX=$oh -DBUILD_SHARED_LIBS=OFF -DOmega_h_USE_CUDA=OFF -DCMAKE_CXX_COMPILER=g++ -DOmega_h_USE_Kokkos=OFF -DOmega_h_CXX_OPTIMIZE=OFF
 make install -j8 # this takes a few minutes
 ```

@@ -55,7 +55,10 @@ cd EnGPar
 cd -
 mkdir -p $engpar
 cd $_/..
+bk=$MPICH_CXX
+export MPICH_CXX=g++
 cmake ../EnGPar -DCMAKE_INSTALL_PREFIX=$engpar -DCMAKE_C_COMPILER="mpicc" -DCMAKE_CXX_COMPILER="mpicxx" -DCMAKE_CXX_FLAGS="-std=c++11" -DENABLE_PARMETIS=OFF -DENABLE_PUMI=OFF -DIS_TESTING=OFF
+export MPICH_CXX=$bk
 make install -j8
 ```
 Note: Loading the `pumi` module in step one provides all of the dependencies of EnGPar

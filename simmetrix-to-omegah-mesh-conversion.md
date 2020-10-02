@@ -44,7 +44,7 @@ Build Kokkos with the serial and CUDA backends with debugging (bounds checking) 
 Clone the repo, run cmake, then build and install.
 
 ```
-cd ~/develop
+cd $root
 git clone git@github.com:kokkos/kokkos.git
 cd kokkos
 git checkout 2.9.00
@@ -60,7 +60,7 @@ make install -j8
 Clone the repo, run cmake, then build and install.
 
 ```
-cd ~/develop
+cd $root
 git clone git@github.com:SCOREC/omega_h.git
 cd omega_h
 git checkout cws/meshSimReader
@@ -82,7 +82,7 @@ source ~/develop/setup.sh
 ## Download test meshes
 
 ```
-cd ~/develop
+cd $root
 git clone git@github.com:SCOREC/pumi-meshes.git
 ```
 
@@ -91,10 +91,10 @@ git clone git@github.com:SCOREC/pumi-meshes.git
 We will convert a simmetrix `.sms` mesh file to an omega_h `.osh` file.
 
 ```
-cd ~/develop
+cd $root
 mkdir runSimToOsh
 cd !$
-~/develop/omega_h-install/bin/meshsim2osh ~/develop/pumi-meshes/upright/67k.sms ~/develop/pumi-meshes/upright/upright.smd 67k.osh
+$root/omega_h-install/bin/meshsim2osh $root/pumi-meshes/upright/67k.sms $root/pumi-meshes/upright/upright.smd 67k.osh
 ```
 
 If all goes well `wrote mesh 67k.osh` will be written to `stdout` (i.e., the shell).
@@ -104,10 +104,10 @@ If all goes well `wrote mesh 67k.osh` will be written to `stdout` (i.e., the she
 To visualize the mesh we need to convert the omega_h `.osh` file to a format Paraview supports.
 
 ```
-cd ~/develop
+cd $root
 mkdir runSimToOsh
 cd !$
-~/develop/omega_h-install/bin/osh2vtk 67k.osh 67k.vtk
+$root/omega_h-install/bin/osh2vtk 67k.osh 67k.vtk
 ```
 
 Upon success, the directory `67k.vtk` will be created.

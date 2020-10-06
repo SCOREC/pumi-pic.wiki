@@ -21,7 +21,7 @@ Place the following  commands into a script `setup.sh`:
 export root=~/develop # This is the directory containing the kokkos and omega_h repos as subdirs
 module unuse /opt/scorec/spack/lmod/linux-rhel7-x86_64/Core
 module use /opt/scorec/spack/v0132/lmod/linux-rhel7-x86_64/Core
-module load gcc mpich cmake parmetis zoltan gdb simmetrix-simmodsuite/15.0-200714-x7ycno2
+module load gcc mpich cmake simmetrix-simmodsuite/15.0-200714-x7ycno2
 export kk=$root/kokkos-install   # This is where kokkos will be (or is) installed
 export oh=$root/omega_h-install  # This is where omega_h will be (or is) installed
 cuda=/usr/local/cuda-10.1

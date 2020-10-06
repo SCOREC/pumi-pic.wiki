@@ -19,7 +19,9 @@ Place the following  commands into a script `setup.sh`:
 
 ```
 export root=~/develop # This is the directory containing the kokkos and omega_h repos as subdirs
-module load gcc mpich cmake simmetrix-simmodsuite/14.0-190928-snlypqg
+module unuse /opt/scorec/spack/lmod/linux-rhel7-x86_64/Core
+module use /opt/scorec/spack/v0132/lmod/linux-rhel7-x86_64/Core
+module load gcc mpich cmake parmetis zoltan gdb simmetrix-simmodsuite/15.0-200714-x7ycno2
 export kk=$root/kokkos-install   # This is where kokkos will be (or is) installed
 export oh=$root/omega_h-install  # This is where omega_h will be (or is) installed
 cuda=/usr/local/cuda-10.1
@@ -67,7 +69,7 @@ git checkout cws/meshSimReader
 cd -
 mkdir build-omegah-cuda-rhel7
 cd !$
-cmake ../omega_h/ -DCMAKE_INSTALL_PREFIX=$oh -DBUILD_SHARED_LIBS=OFF -DOmega_h_USE_CUDA=on -DOmega_h_CUDA_ARCH=sm_75 -DOmega_h_USE_MPI=on -DCMAKE_CXX_COMPILER=`which mpicxx` -DOmega_h_USE_Kokkos=ON -DOmega_h_USE_SimModSuite=ON -DSIM_MPI=mpich3.3 -DKokkos_PREFIX=$kk/lib/CMake/
+cmake ../omega_h/ -DCMAKE_INSTALL_PREFIX=$oh -DBUILD_SHARED_LIBS=OFF -DOmega_h_USE_CUDA=on -DOmega_h_CUDA_ARCH=sm_75 -DOmega_h_USE_MPI=on -DCMAKE_CXX_COMPILER=`which mpicxx` -DOmega_h_USE_Kokkos=ON -DOmega_h_USE_SimModSuite=ON -DSIM_MPI=mpich3.3.1 -DKokkos_PREFIX=$kk/lib/CMake/
 make install -j8 # this takes a few minutes
 ```
 

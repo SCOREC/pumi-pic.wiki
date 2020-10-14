@@ -1,3 +1,4 @@
+
 For overlapping partitions, there are two zones that matter: 
 1. buffer and 
 1. safe zone.
@@ -20,3 +21,12 @@ When the buffer method is BFS :
 1. If the safe zone is not FULL, then the safeBFSLayers are the layers from the edge of picpart core towards the boundary.
 1. If the safe zone is FULL, then the safeBFSLayers are used as unsafe layers from the boundary.
 
+To call the load balancer
+```
+void rebuild(p::Mesh& picparts, PS* ptcls, o::LOs elem_ids) {
+  // update particle positions
+  ...
+  //load balance call replacing ptcls->migrate(..)
+  p::migrate_lb_ptcls(picparts, ptcls, elem_ids, 1.05);
+}
+```

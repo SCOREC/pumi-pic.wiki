@@ -1,5 +1,7 @@
 The instructions in the 'setup' section should be run once to get the stack of software built.  After that, the instructions in the 'develop' section should be followed to rebuild pumipic after making source code changes.
 
+CUDA flags for the NVIDIA Turing GPUs are included below.  The scorec workstations `cranium` and `blockade` have Turing GPUs.
+
 ## setup
 
 Create a directory to work from.  It will contain all source code and build directories.

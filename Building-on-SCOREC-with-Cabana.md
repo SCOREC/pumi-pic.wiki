@@ -7,7 +7,7 @@ CUDA flags for the NVIDIA Turing GPUs are included below.  The scorec workstatio
 Create a directory to work from.  It will contain all source code and build directories.
 
 ```
-mkdir pumipic_Cabm
+mkdir pumipic_Cabm #this can be any name - just be consistent
 cd pumipic_Cabm
 ```
 
@@ -173,4 +173,37 @@ Errors while running CTest
 
 ## develop
 
-Coming soon!
+To resume work on pumipic run the following commands to setup your environment:
+
+```
+cd pumipic_Cabm
+source envRhel7_turing.sh
+```
+
+Note, `envRhel7_turing.sh` **MUST** be sourced from the top-level work directory (`pumipic_Cabm`).
+
+Assuming changes existing pumipic C++ source/header files were made you can just run make as follows:
+
+```
+cd build-pumipic-*/ #the machine name will be in the directory name
+make
+```
+
+If CMake files were changed (i.e., to add new C++ source files) then you should delete the contents of the build directory (`rm -rf build-pumipic-*`), then rerun cmake, and make:
+
+```
+cd $pumipic/..
+cmake ../pumi-pic/  \
+  -DCMAKE_CXX_COMPILER=mpicxx  \
+  -DIS_TESTING=ON  \
+  -DPS_IS_TESTING=ON  \
+  -DTEST_DATA_DIR=../pumi-pic/pumipic-data  \
+  -DOmega_h_PREFIX=$oh  \
+  -DKokkos_PREFIX=$kk  \
+  -DCabana_PREFIX=$cab  \
+  -DEnGPar_PREFIX=$engpar  \
+  -DENABLE_CABANA=on \
+  -DCMAKE_INSTALL_PREFIX=$PWD/install
+make VERBOSE=1 -j8
+```
+

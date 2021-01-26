@@ -182,12 +182,18 @@ source envRhel7_turing.sh
 
 Note, `envRhel7_turing.sh` **MUST** be sourced from the top-level work directory (`pumipic_Cabm`).
 
+**Always do this before either of the following steps.**
+
+### C++ source changes only
+
 Assuming changes existing pumipic C++ source/header files were made you can just run make as follows:
 
 ```
 cd build-pumipic-*/ #the machine name will be in the directory name
 make
 ```
+
+### CMake changes
 
 If CMake files were changed (i.e., to add new C++ source files) then you should delete the contents of the build directory (`rm -rf build-pumipic-*`), then rerun cmake, and make:
 

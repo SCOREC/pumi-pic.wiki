@@ -1,3 +1,5 @@
+The instructions in the 'setup' section should be run once to get the stack of software built.  After that, the instructions in the 'develop' section should be followed to rebuild pumipic after making source code changes.
+
 ## setup
 
 Create a directory to work from.  It will contain all source code and build directories.
@@ -154,3 +156,7 @@ Run the build script:
 ./buildAll_turing.sh
 ```
 
+
+## develop
+
+Coming soon!

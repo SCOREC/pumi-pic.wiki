@@ -104,7 +104,7 @@ cd omega_h
 git checkout cws/kokkos3
 mkdir -p $oh
 cd $_/..
-cmake ~/develop/omegah \
+cmake ../omega_h \
   -DCMAKE_INSTALL_PREFIX=$oh \
   -DBUILD_SHARED_LIBS=OFF \
   -DOmega_h_USE_Kokkos=ON \

@@ -156,6 +156,18 @@ Run the build script:
 ./buildAll_turing.sh
 ```
 
+Note, the following pumipic ctests are failing:
+
+```
+The following tests FAILED:
+         18 - test_structures_small (Child aborted)
+         19 - test_structures_small_4 (Failed)
+         20 - test_structures_4 (Failed)
+         21 - test_structures_empty (Failed)
+         22 - test_structures_noptcls (Failed)
+Errors while running CTest
+```
+
 
 ## develop
 

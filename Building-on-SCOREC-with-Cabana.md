@@ -182,7 +182,7 @@ source envRhel7_turing.sh
 
 Note, `envRhel7_turing.sh` **MUST** be sourced from the top-level work directory (`pumipic_Cabm`).
 
-**Always do this before either of the following steps.**
+Always do this before either of the following steps.
 
 ### C++ source changes only
 

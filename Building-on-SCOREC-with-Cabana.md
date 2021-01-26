@@ -140,7 +140,7 @@ ctest  # some of the particle structs tests are failing
 Make the script executable:
 
 ```
-chmod +x 
+chmod +x buildAll_turing.sh
 ```
 
 

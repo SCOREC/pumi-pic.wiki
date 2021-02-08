@@ -176,6 +176,7 @@ make
 If CMake files were changed (i.e., to add new C++ source files) then you should delete the contents of the build directory (`rm -rf build-pumipic-*`), then rerun `cmake`, and `make`:
 
 ```
+mkdir $pumipic
 cd $pumipic/..
 cmake ../pumi-pic/  \
   -DCMAKE_CXX_COMPILER=mpicxx  \

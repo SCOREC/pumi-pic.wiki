@@ -14,10 +14,11 @@ export kk=$root/${build}-kokkos/install
 export engpar=$root/${build}-engpar/install
 export oh=$root/${build}-omegah/install
 export pp=$root/${build}-pumipic/install
+export cab=$root/${build}-cabana/install
 cuda=/usr/local/cuda-10.1
 export PATH=$cuda/bin:$PATH
 export LD_LIBRARY_PATH=$cuda/lib64:$LD_LIBRARY_PATH
-export CMAKE_PREFIX_PATH=$kk:$oh:$engpar:$pp:$CMAKE_PREFIX_PATH
+export CMAKE_PREFIX_PATH=$kk:$oh:$engpar:$pp:$cab:$CMAKE_PREFIX_PATH
 export OMPI_CXX=$root/kokkos/bin/nvcc_wrapper
 export OMPI_CC=gcc
 ```
@@ -49,7 +50,7 @@ cd $root
 git clone https://github.com/SCOREC/EnGPar.git
 mkdir -p $engpar
 cd !$/..
-cmake ../EnGPar -DCMAKE_INSTALL_PREFIX=$engpar -DCMAKE_C_COMPILER="mpicc" -DCMAKE_CXX_COMPILER="mpicxx" -DCMAKE_CXX_FLAGS="-std=c++11" -DENABLE_PARMETIS=OFF -DENABLE_PUMI=OFF -DIS_TESTING=OFF
+cmake3 ../EnGPar -DCMAKE_INSTALL_PREFIX=$engpar -DCMAKE_C_COMPILER="mpicc" -DCMAKE_CXX_COMPILER="mpicxx" -DCMAKE_CXX_FLAGS="-std=c++11" -DENABLE_PARMETIS=OFF -DENABLE_PUMI=OFF -DIS_TESTING=OFF
 make install -j8
 ```
 
@@ -72,7 +73,8 @@ cmake3 ../omega_h -DCMAKE_INSTALL_PREFIX=$oh -DBUILD_SHARED_LIBS=OFF \
 make install -j8 # this takes a few minutes
 ```
 
-## PUMIPic
+## PUMIPic Without Cabana
+
 Clone the repo, run cmake, then build.
 
 ```
@@ -89,4 +91,54 @@ cmake3 ../pumi-pic -DCMAKE_CXX_COMPILER=mpicxx -DIS_TESTING=ON \
 make install -j8
 # test the install
 ctest3 # all tests should pass
+```
+
+
+## PUMIPic With Cabana
+
+### Cabana
+
+```
+cd $root
+git clone https://github.com/ECP-copa/Cabana.git cabana
+cd cabana
+git checkout 4d1ed88
+#this version builds with kokkos 2.9.00 and removes the implementation
+# of cabana::isInitialized and cabana::finalize from Cabana_Core.hpp
+mkdir -p $cab
+cd $_/..
+cmake ../cabana \
+  -DCMAKE_BUILD_TYPE="Release" \
+  -DCMAKE_CXX_COMPILER=$root/kokkos/bin/nvcc_wrapper \
+  -DCabana_ENABLE_TESTING=ON \
+  -DCabana_ENABLE_EXAMPLES=ON \
+  -DCabana_ENABLE_Cuda=ON \
+  -DCMAKE_INSTALL_PREFIX=$cab
+make -j 24 install
+ctest
+```
+
+
+### PUMIPic
+
+```
+cd $root
+git clone https://github.com/SCOREC/pumi-pic.git
+cd pumi-pic
+git clone https://github.com/SCOREC/pumipic-data.git
+cd -
+mkdir -p $pp
+cd !$/..
+cmake3 ../pumi-pic \
+-DCMAKE_CXX_COMPILER=mpicxx \
+-DIS_TESTING=ON \
+-DPS_IS_TESTING=ON \
+-DTEST_DATA_DIR=../pumi-pic/pumipic-data \
+-DKokkos_PREFIX=$kk \
+-DOmega_h_PREFIX=$oh \
+-DEnGPar_PREFIX=$engpar \
+-DCabana_INSTALL_DIR=$cab  \
+-DENABLE_CABANA=on \
+-DCMAKE_INSTALL_PREFIX=$pp
+make install -j8
 ```

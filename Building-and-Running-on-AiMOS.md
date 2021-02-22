@@ -126,6 +126,7 @@ ctest
 cd $root
 git clone https://github.com/SCOREC/pumi-pic.git
 cd pumi-pic
+git checkout cabmBuild
 git clone https://github.com/SCOREC/pumipic-data.git
 cd -
 mkdir -p $pp

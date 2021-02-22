@@ -108,7 +108,7 @@ git checkout 4d1ed88
 # of cabana::isInitialized and cabana::finalize from Cabana_Core.hpp
 mkdir -p $cab
 cd $_/..
-cmake ../cabana \
+cmake3 ../cabana \
   -DCMAKE_BUILD_TYPE="Release" \
   -DCMAKE_CXX_COMPILER=$root/kokkos/bin/nvcc_wrapper \
   -DCabana_ENABLE_TESTING=ON \

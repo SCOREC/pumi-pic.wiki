@@ -73,6 +73,7 @@ The moving of particles between mesh elements along with the addition and deleti
 
 ## Examples
 
+Moving/Deleting particles with rebuild:
 ```cpp
 using T0 = int;
 using T1 = double[3];
@@ -95,15 +96,20 @@ ParticleStructure* ps = new particle_structs::CSR<Types, MemSpace>(policy, num_e
 // assign new elements
 // note we use capacity() being that, depending on the ParticleStructure implementation, the total size of the structure will change
 kkLidView new_element("new_element",ps->capacity());
-auto setNewElement = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& active){
-  if (active) // technically unneeded here since inactive particles are ignored
-    new_element(ptcl) = (elm+1)%num_elems; // set all particles to move to next right element
+auto setNewElement = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& active) {
+  if (active) { // technically unneeded here since inactive particles are ignored
+    if (elm == 4)
+      new_element(ptcl) = -1; // remove all particles in element 4
+    else
+      new_element(ptcl) = (elm+1); // set all other particles to move to next right element
+  }
 };
 particle_structs::parallel_for(ps, setNewElement , "setNewElement");
 ps->rebuild(new_element);
 ```
 
-```
+Adding particles with rebuild:
+```cpp
 using T0 = int;
 using T1 = double[3];
 using Types = particle_structs::MemberTypes<T0, T1>;
@@ -125,7 +131,7 @@ ParticleStructure* ps = new particle_structs::CSR<Types, MemSpace>(policy, num_e
 // assign same elements
 // note we use capacity() being that, depending on the ParticleStructure implementation, the total size of the structure will change
 kkLidView new_element("new_element",ps->capacity());
-auto setSameElement = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& active){
+auto setSameElement = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& active) {
   if (active) // technically unneeded here since inactive particles are ignored
     new_element(ptcl) = elm;
 };

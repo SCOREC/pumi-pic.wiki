@@ -63,7 +63,7 @@ particle_structs::parallel_for(ps, setValues, "setValues");
 
 # Data Manipulation
 
-The moving of particles between mesh elements along with the addition and deletion of particles is implemented through the use of the `rebuild` function.
+The moving of particles between mesh elements along with the addition and deletion of particles is implemented through the use of the `rebuild` member function.
 
 ## Parameters
 
@@ -143,6 +143,22 @@ ps->rebuild(new_element, new_particle_elements, new_particle_info);
 ```
 
 # Migration
+
+Particle Migration allows one or more process to share the storage (and associated load) of all particles in a given element. This is implemented through the use of the `migrate` member function using MPI. Note that for migration to be possible, a set of global identification numbers for elements must be set at `ParticleStructure` construction. For ease-of-use `migrate` also calls the `rebuild` function since, through the process of migration, particles are being sent to other `ParticleStructure`s, thus necessitating a rebuild.
+
+## Parameters
+
+- `new_element`: a Kokkos View of `int`s where `new_element(i)` is the element to move the particle at index `i` to. The particle can also be removed by setting this value to `-1`.
+- `new_process`: a Kokkos View of `int`s where `new_process(i)` is the rank (MPI process id) to move the particle at index `i` to. The value is ignored for particle to be removed.
+- `distributor`: [INSERT DISTRIBUTOR DESCRIPTION]
+- `new_particle_elements` [optional]: a Kokkos View of `int`s where `new_particle_elements(i)` is the element to associate particle `i` in `new_particle_info` in.
+- `new_particle_info` [optional]: a `pumipic::ParticleStructure::MTVs`(MemberTypeViews) containing data for new particles
+
+## Examples
+
+```cpp
+// ADD GOOD EXAMPLES (migration with all processes sharing same elements, migration with all processes with own elements, migration using distributor)
+```
 
 # Copying
 

@@ -10,11 +10,11 @@ The following is a detailed breakdown of PUMI-PiC particle structure functionali
 
 - `N`: An integer representing the `N`th member type of particle data.
 
-Note: The `Slice` object contains a form of smart pointer to particle data when used with the `SellCSigma` or `CSR` particle structures. Thus, when adding large numbers of particles to a structure, care must be taken to ensure that these objects go out-of-scope and the previously-allocated particle data is released from memory.
+Note: The `Slice` object contains a form of smart pointer to particle data when used with the `SellCSigma` or `CSR` particle structures. Thus, when adding large numbers of particles to a structure, **care must be taken** to ensure that these objects go out-of-scope and the previously-allocated particle data is released from memory.
 
 ## `parallel_for`
 
-`particle_structs::parallel_for` interfaces with each ParticleStructure implementation to provide a way to loop through particle data. It is best used in conjunction with one or more `get` calls to particle data.
+`pumipic::parallel_for` interfaces with each ParticleStructure implementation to provide a way to loop through particle data. It is best used in conjunction with one or more `get` calls to particle data.
 
 ### Parameters
 
@@ -25,8 +25,6 @@ Note: The `Slice` object contains a form of smart pointer to particle data when 
   - `active identifier`: integer/boolean representing if the current particle is active (1) or padding (0)
 - `string identifier`: string representing parallel loop on GPU
 
-### 
-
 ## Examples
 
 ```cpp
@@ -36,7 +34,7 @@ using Types = particle_structs::MemberTypes<T0, T1>;
 using ExeSpace = Kokkos::DefaultExecutionSpace;
 using MemSpace = ExeSpace::memory_space;
 using ParticleStructure::kkLidView;
-using particle_structs::lid_t;
+using ParticleStructure::lid_t;
 
 lid_t num_elems = 5;
 lid_t num_ptcls = 20;
@@ -60,7 +58,7 @@ auto setValues = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& mas
       doublesSlice(ptcl,i) = elm*ptcl*0.01;
   }
 };
-particle_structs::parallel_for(ps, setValues, "setValues");
+pumipic::parallel_for(ps, setValues, "setValues");
 ```
 
 # Moving / Addition and Deletion of Particle Data

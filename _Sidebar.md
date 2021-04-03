@@ -7,7 +7,7 @@
 ## Programming Guide
 - [ParticleStructure](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide)
   - [Data Access](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide#data-access)
-  - [Data Manipulation](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide#moving--addition-and-deletion-of-particle-data)
+  - [Data Manipulation](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide#data-manipulation)
   - [Migration](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide#migration)
   - [Copying](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide#copying)
   - [Visual Representation](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide#copying)

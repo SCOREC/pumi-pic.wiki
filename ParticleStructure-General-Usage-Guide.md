@@ -33,12 +33,12 @@ using T1 = double[3];
 using Types = particle_structs::MemberTypes<T0, T1>;
 using ExeSpace = Kokkos::DefaultExecutionSpace;
 using MemSpace = ExeSpace::memory_space;
+using pumipic::lid_t;
 using ParticleStructure::kkLidView;
-using ParticleStructure::lid_t;
 
 lid_t num_elems = 5;
 lid_t num_ptcls = 20;
-Kokkos::TeamPolicy<ExeSpace> policy(num_elems,32);
+Kokkos::TeamPolicy<ExeSpace> policy(num_elems,4);
 kkLidView particles_per_element("particles_per_element",5);
 Kokkos::parallel_for(num_elems,
   KOKKOS_LAMBDA(const int& i) {
@@ -51,17 +51,90 @@ auto intSlice = ps->get<0>;
 auto doublesSlice = ps->get<1>;
 
 // iterate through structure, setting values
-auto setValues = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& mask) {
-  if (mask) {
+auto setValues = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& active) {
+  if (active) {
     intSlice(ptcl) = elm;
     for (int i = 0; i < 3; i++)
       doublesSlice(ptcl,i) = elm*ptcl*0.01;
   }
 };
-pumipic::parallel_for(ps, setValues, "setValues");
+particle_structs::parallel_for(ps, setValues, "setValues");
 ```
 
-# Moving / Addition and Deletion of Particle Data
+# Data Manipulation
+
+The moving of particles between mesh elements along with the addition and deletion of particles is implemented through the use of the `rebuild` function.
+
+## Parameters
+
+- `new_element`: a Kokkos View of `int`s where `new_element(i)` is the element to move the particle at index `i` to. The particle can also be removed by setting this value to `-1`.
+- `new_particle_elements` [optional]: a Kokkos View of `int`s where `new_particle_elements(i)` is the element to associate particle `i` in `new_particle_info` in.
+- `new_particle_info` [optional]: a `pumipic::ParticleStructure::MTVs`(MemberTypeViews) containing data for new particles
+
+## Examples
+
+```cpp
+using T0 = int;
+using T1 = double[3];
+using Types = particle_structs::MemberTypes<T0, T1>;
+using ExeSpace = Kokkos::DefaultExecutionSpace;
+using MemSpace = ExeSpace::memory_space;
+using pumipic::lid_t;
+using pumipic::ParticleStructure::kkLidView;
+
+lid_t num_elems = 5;
+lid_t num_ptcls = 20;
+Kokkos::TeamPolicy<ExeSpace> policy(num_elems,4)
+kkLidView particles_per_element("particles_per_element",5);
+Kokkos::parallel_for(num_elems,
+  KOKKOS_LAMBDA(const int& i) {
+    particles_per_element(i) = 4;
+  });
+ParticleStructure* ps = new particle_structs::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, particles_per_element);
+
+// assign new elements
+// note we use capacity() being that, depending on the ParticleStructure implementation, the total size of the structure will change
+kkLidView new_element("new_element",ps->capacity());
+auto setNewElement = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& active){
+  if (active) // technically unneeded here since inactive particles are ignored
+    new_element(ptcl) = (elm+1)%num_elems; // set all particles to move to next right element
+};
+particle_structs::parallel_for(ps, setNewElement , "setNewElement");
+ps->rebuild(new_element);
+```
+
+```
+using T0 = int;
+using T1 = double[3];
+using Types = particle_structs::MemberTypes<T0, T1>;
+using ExeSpace = Kokkos::DefaultExecutionSpace;
+using MemSpace = ExeSpace::memory_space;
+using pumipic::lid_t;
+using pumipic::ParticleStructure::kkLidView;
+
+lid_t num_elems = 5;
+lid_t num_ptcls = 20;
+Kokkos::TeamPolicy<ExeSpace> policy(num_elems,4)
+kkLidView particles_per_element("particles_per_element",5);
+Kokkos::parallel_for(num_elems,
+  KOKKOS_LAMBDA(const int& i) {
+    particles_per_element(i) = 4;
+  });
+ParticleStructure* ps = new particle_structs::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, particles_per_element);
+
+// assign same elements
+// note we use capacity() being that, depending on the ParticleStructure implementation, the total size of the structure will change
+kkLidView new_element("new_element",ps->capacity());
+auto setSameElement = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& active){
+  if (active) // technically unneeded here since inactive particles are ignored
+    new_element(ptcl) = elm;
+};
+particle_structs::parallel_for(ps, setSameElement , "setSameElement ");
+
+// INSERT CODE POPULATING MTV DATA
+
+ps->rebuild(new_element, new_particle_elements, new_particle_info);
+```
 
 # Migration
 

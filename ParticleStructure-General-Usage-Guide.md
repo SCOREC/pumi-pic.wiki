@@ -28,29 +28,33 @@ Note: The `Slice` object contains a form of smart pointer to particle data when 
 ## Examples
 
 ```cpp
+namespace ps = particle_structs;
 using T0 = int;
 using T1 = double[3];
-using Types = particle_structs::MemberTypes<T0, T1>;
+using Types = ps::MemberTypes<T0, T1>;
 using ExeSpace = Kokkos::DefaultExecutionSpace;
 using MemSpace = ExeSpace::memory_space;
+typedef ps::ParticleStructure<Types, MemSpace> PS;
 using pumipic::lid_t;
-using ParticleStructure::kkLidView;
+using PS::kkLidView;
 
+// setup for ParticleStructure
 lid_t num_elems = 5;
 lid_t num_ptcls = 20;
 Kokkos::TeamPolicy<ExeSpace> policy(num_elems,4);
 kkLidView particles_per_element("particles_per_element",5);
 Kokkos::parallel_for(num_elems,
   KOKKOS_LAMBDA(const int& i) {
-    particles_per_element(i) = 4;
+    particles_per_element(i) = 4; // 4 particles per element
   });
-ParticleStructure* ps = new particle_structs::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, particles_per_element);
+// initialize ParticleStructure (CSR)
+PS* csr = new particle_structs::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, particles_per_element);
 
 // get access to T0 and T1
-auto intSlice = ps->get<0>;
-auto doublesSlice = ps->get<1>;
+auto intSlice = csr->get<0>;
+auto doublesSlice = csr->get<1>;
 
-// iterate through structure, setting values
+// loop through structure, setting values
 auto setValues = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& active) {
   if (active) {
     intSlice(ptcl) = elm;
@@ -58,7 +62,7 @@ auto setValues = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& act
       doublesSlice(ptcl,i) = elm*ptcl*0.01;
   }
 };
-particle_structs::parallel_for(ps, setValues, "setValues");
+ps::parallel_for(csr, setValues, "setValues");
 ```
 
 # Data Manipulation
@@ -75,27 +79,31 @@ The moving of particles between mesh elements along with the addition and deleti
 
 Moving/Deleting particles with rebuild:
 ```cpp
+namespace ps = particle_structs;
 using T0 = int;
 using T1 = double[3];
-using Types = particle_structs::MemberTypes<T0, T1>;
+using Types = ps::MemberTypes<T0, T1>;
 using ExeSpace = Kokkos::DefaultExecutionSpace;
 using MemSpace = ExeSpace::memory_space;
+typedef ps::ParticleStructure<Types, MemSpace> PS;
 using pumipic::lid_t;
-using pumipic::ParticleStructure::kkLidView;
+using PS::kkLidView;
 
+// setup for ParticleStructure
 lid_t num_elems = 5;
 lid_t num_ptcls = 20;
 Kokkos::TeamPolicy<ExeSpace> policy(num_elems,4)
 kkLidView particles_per_element("particles_per_element",5);
 Kokkos::parallel_for(num_elems,
   KOKKOS_LAMBDA(const int& i) {
-    particles_per_element(i) = 4;
+    particles_per_element(i) = 4; // 4 particles per element
   });
-ParticleStructure* ps = new particle_structs::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, particles_per_element);
+// initialize ParticleStructure (CSR)
+PS* csr = new particle_structs::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, particles_per_element);
 
 // assign new elements
 // note we use capacity() being that, depending on the ParticleStructure implementation, the total size of the structure will change
-kkLidView new_element("new_element",ps->capacity());
+kkLidView new_element("new_element",csr->capacity());
 auto setNewElement = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& active) {
   if (active) { // technically unneeded here since inactive particles are ignored
     if (elm == 4)
@@ -104,42 +112,67 @@ auto setNewElement = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t&
       new_element(ptcl) = (elm+1); // set all other particles to move to next right element
   }
 };
-particle_structs::parallel_for(ps, setNewElement , "setNewElement");
-ps->rebuild(new_element);
+ps::parallel_for(csr, setNewElement , "setNewElement");
+csr->rebuild(new_element);
 ```
 
 Adding particles with rebuild:
 ```cpp
+namespace ps = particle_structs;
 using T0 = int;
 using T1 = double[3];
-using Types = particle_structs::MemberTypes<T0, T1>;
+using Types = ps::MemberTypes<T0, T1>;
 using ExeSpace = Kokkos::DefaultExecutionSpace;
 using MemSpace = ExeSpace::memory_space;
+typedef ps::ParticleStructure<Types, MemSpace> PS;
 using pumipic::lid_t;
-using pumipic::ParticleStructure::kkLidView;
+using PS::kkLidView;
+using PS::MTVs;
 
+// setup for ParticleStructure
 lid_t num_elems = 5;
 lid_t num_ptcls = 20;
 Kokkos::TeamPolicy<ExeSpace> policy(num_elems,4)
 kkLidView particles_per_element("particles_per_element",5);
 Kokkos::parallel_for(num_elems,
   KOKKOS_LAMBDA(const int& i) {
-    particles_per_element(i) = 4;
+    particles_per_element(i) = 4; // 4 particles per element
   });
-ParticleStructure* ps = new particle_structs::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, particles_per_element);
+// initialize ParticleStructure (CSR)
+PS* csr = new particle_structs::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, particles_per_element);
 
 // assign same elements
 // note we use capacity() being that, depending on the ParticleStructure implementation, the total size of the structure will change
-kkLidView new_element("new_element",ps->capacity());
+kkLidView new_element("new_element",csr->capacity());
 auto setSameElement = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& active) {
   if (active) // technically unneeded here since inactive particles are ignored
     new_element(ptcl) = elm;
 };
-particle_structs::parallel_for(ps, setSameElement , "setSameElement ");
+particle_structs::parallel_for(csr, setSameElement , "setSameElement");
 
-// INSERT CODE POPULATING MTV DATA
+// new particle setup
+lid_t num_new_ptcls = 5;
+kkLidView new_particle_elements("new_particle_elements",num_new_ptcls );
+Kokkos::parallel_for(num_ptcls,
+  KOKKOS_LAMBDA(const int& i) {
+    new_particle_elements(i) = i%num_elems; // 1 new particle per element
+  });
+MTVs new_particle_info = ps::createMemberViews<Types>(num_ptcls); // new particle data
+int* new_ints = new int[num_new_ptcls ];
+double** new_doubles = new double[3][num_new_ptcls];
+for (int i = 0; i < num_new_ptcls; i++) { // assign new particle values
+  new_ints[i] = num_ptcls+i;
+  for (int j = 0; j < 3; j++)
+    new_doubles[i][j] = (num_ptcls+i)*j;
+}
+// copy values into MTVs structure
+ps::hostToDevice(ps::getMemberView<Types, 0>(new_particle_info), new_ints);
+ps::hostToDevice(ps::getMemberView<Types, 1>(new_particle_info), new_doubles);
 
-ps->rebuild(new_element, new_particle_elements, new_particle_info);
+delete [] new_ints;
+delete [] new_doubles;
+
+csr->rebuild(new_element, new_particle_elements, new_particle_info);
 ```
 
 # Migration

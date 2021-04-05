@@ -19,4 +19,3 @@
 - [Load Balancing](https://github.com/SCOREC/pumi-pic/wiki/Load-Balancing-Notes)
 ## Utilities
 - [Simmetrix-to-Omega_h conversion](https://github.com/SCOREC/pumi-pic/wiki/simmetrix-to-omegah-mesh-conversion)
-- 

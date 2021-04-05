@@ -16,3 +16,6 @@
     - Compressed Sparse Row
     - CabanaM
 - [GITRm](https://github.com/SCOREC/pumi-pic/wiki/GITRm-Algorithms)
+## Utilities
+- [Simmetrix-to-Omega_h conversion](https://github.com/SCOREC/pumi-pic/wiki/simmetrix-to-omegah-mesh-conversion)
+- 

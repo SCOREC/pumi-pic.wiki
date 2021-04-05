@@ -37,6 +37,7 @@ using MemSpace = ExeSpace::memory_space;
 typedef ps::ParticleStructure<Types, MemSpace> PS;
 using pumipic::lid_t;
 using PS::kkLidView;
+using PS::kkGidView;
 
 // setup for ParticleStructure
 lid_t num_elems = 5;
@@ -48,7 +49,7 @@ Kokkos::parallel_for(num_elems,
     particles_per_element(i) = 4; // 4 particles per element
   });
 // initialize ParticleStructure (CSR)
-PS* csr = new particle_structs::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, particles_per_element);
+PS* csr = new ps::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, kkGidView(), particles_per_element);
 
 // get access to T0 and T1
 auto intSlice = csr->get<0>;
@@ -88,6 +89,7 @@ using MemSpace = ExeSpace::memory_space;
 typedef ps::ParticleStructure<Types, MemSpace> PS;
 using pumipic::lid_t;
 using PS::kkLidView;
+using PS::kkGidView;
 
 // setup for ParticleStructure
 lid_t num_elems = 5;
@@ -99,7 +101,7 @@ Kokkos::parallel_for(num_elems,
     particles_per_element(i) = 4; // 4 particles per element
   });
 // initialize ParticleStructure (CSR)
-PS* csr = new particle_structs::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, particles_per_element);
+PS* csr = new ps::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, kkGidView, particles_per_element);
 
 // assign new elements
 // note we use capacity() being that, depending on the ParticleStructure implementation, the total size of the structure will change
@@ -127,6 +129,7 @@ using MemSpace = ExeSpace::memory_space;
 typedef ps::ParticleStructure<Types, MemSpace> PS;
 using pumipic::lid_t;
 using PS::kkLidView;
+using PS::kkGidView;
 using PS::MTVs;
 
 // setup for ParticleStructure
@@ -139,7 +142,7 @@ Kokkos::parallel_for(num_elems,
     particles_per_element(i) = 4; // 4 particles per element
   });
 // initialize ParticleStructure (CSR)
-PS* csr = new particle_structs::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, particles_per_element);
+PS* csr = new ps::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, kkGidView(), particles_per_element);
 
 // assign same elements
 // note we use capacity() being that, depending on the ParticleStructure implementation, the total size of the structure will change
@@ -148,7 +151,7 @@ auto setSameElement = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t
   if (active) // technically unneeded here since inactive particles are ignored
     new_element(ptcl) = elm;
 };
-particle_structs::parallel_for(csr, setSameElement , "setSameElement");
+ps::parallel_for(csr, setSameElement , "setSameElement");
 
 // new particle setup
 lid_t num_new_ptcls = 5;
@@ -191,6 +194,52 @@ Particle Migration allows one or more process to share the storage (and associat
 
 ```cpp
 // ADD GOOD EXAMPLES (migration with all processes sharing same elements, migration with all processes with own elements, migration using distributor)
+```
+
+```cpp
+namespace ps = particle_structs;
+using T0 = int;
+using T1 = double[3];
+using Types = ps::MemberTypes<T0, T1>;
+using ExeSpace = Kokkos::DefaultExecutionSpace;
+using MemSpace = ExeSpace::memory_space;
+typedef ps::ParticleStructure<Types, MemSpace> PS;
+using pumipic::lid_t;
+using PS::kkLidView;
+using PS::kkGidView;
+using PS::MTVs;
+
+int comm_rank, comm_size;
+MPI_Comm_rank(MPI_COMM_WORLD, &comm_rank);
+MPI_Comm_size(MPI_COMM_WORLD, &comm_size);
+
+// setup for ParticleStructure
+PS* csr;
+lid_t num_elems = 5;
+lid_t num_ptcls;
+Kokkos::TeamPolicy<ExeSpace> policy(num_elems,4)
+if (comm_rank == 0) {
+  num_ptcls = 20;
+  
+  // initialize ParticleStructure (CSR)
+  csr = new ps::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, element_gids, particles_per_element);
+}
+else {
+  csr = new ps::CSR<Types, MemSpace>(policy, num_elems, 0, 
+}
+
+// set same elements and spread particles across elements
+kkLidView new_element("new_element", csr->capacity());
+kkLidView new_process("new_process", csr->capacity());
+auto setSameElement = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& active) {
+  if (active) {
+    new_element(ptcl) = elm;
+    new_process(ptcl) = ptcl%comm_size;
+  }
+};
+ps::parallel_for(csr, setSameElement , "setSameElement");
+
+
 ```
 
 # Copying

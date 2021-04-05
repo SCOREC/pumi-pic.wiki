@@ -110,7 +110,7 @@ Current kernels are done as inline functions in hpp files.
 The keyword 'inline' is also required if definition and declaration are not
 separate in files, when there is no class or namespace. [EXAMPLE?]
 
-### Mesh element ordering
+## Mesh element ordering
 
 
 ```

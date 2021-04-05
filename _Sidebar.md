@@ -15,7 +15,7 @@
     - Sell-C-Sigma
     - Compressed Sparse Row
     - CabanaM
-- [Omega_h Usage](https://github.com/SCOREC/pumi-pic/wiki/Usage-of-OMEGA_H-and-SCS)
+- [Omega_h Usage](https://github.com/SCOREC/pumi-pic/wiki/Omega_h-Usage)
 - [Load Balancing](https://github.com/SCOREC/pumi-pic/wiki/Load-Balancing-Notes)
 ## Utilities
 - [Simmetrix-to-Omega_h conversion](https://github.com/SCOREC/pumi-pic/wiki/simmetrix-to-omegah-mesh-conversion)

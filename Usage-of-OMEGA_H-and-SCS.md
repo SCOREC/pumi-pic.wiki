@@ -110,8 +110,9 @@ Current kernels are done as inline functions in hpp files.
 The keyword 'inline' is also required if definition and declaration are not
 separate in files, when there is no class or namespace. [EXAMPLE?]
 
-## Mesh element ordering
+## Element Ordering
 
+### Omega_h 
 
 ```
    see description: Omega_h_simplex.hpp, Omega_h_refine_topology.hpp line 26
@@ -138,7 +139,7 @@ compatibilities, we will remember to flip the triangle here to get the right ori
 
 But all the faces in pumi have counter-clockwise vertex ordering when viewed from outside the tet, means outward orientation !
 
-### Ref: PUMI ordering
+### PUMI ordering
 [[ordering_pumi.png]]
 
 
@@ -150,6 +151,7 @@ Face vertices are in counter-clockwise order.
 
 
 ### gmsh
+
 It seems the ordering is different. The face ordering is clockwise.
 
 http://gmsh.info/doc/texinfo/gmsh.html#Node-ordering

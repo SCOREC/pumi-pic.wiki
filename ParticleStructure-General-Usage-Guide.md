@@ -192,9 +192,7 @@ Particle Migration allows one or more process to share the storage (and associat
 
 ## Examples
 
-```cpp
-// ADD GOOD EXAMPLES (migration with all processes sharing same elements, migration with all processes with own elements, migration using distributor)
-```
+Migration to share particles across all processes in shared elements:
 
 ```cpp
 namespace ps = particle_structs;
@@ -217,29 +215,39 @@ MPI_Comm_size(MPI_COMM_WORLD, &comm_size);
 PS* csr;
 lid_t num_elems = 5;
 lid_t num_ptcls;
-Kokkos::TeamPolicy<ExeSpace> policy(num_elems,4)
-if (comm_rank == 0) {
+Kokkos::TeamPolicy<ExeSpace> policy(num_elems,4);
+kkLidView particles_per_element("particles_per_element", num_elems);
+kkGidView element_gids("element_gids", num_elems);
+Kokkos::parallel_for(num_elems,
+  KOKKOS_LAMBDA(const int& i) {
+    particles_per_element(i) = 4; // 4 particles per element
+    element_gids(i) = i;
+  });
+if (comm_rank == 0) { // initialize ParticleStructure (CSR) (20 particles on rank 0)
   num_ptcls = 20;
-  
-  // initialize ParticleStructure (CSR)
   csr = new ps::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, element_gids, particles_per_element);
 }
-else {
-  csr = new ps::CSR<Types, MemSpace>(policy, num_elems, 0, 
+else { // initialize ParticleStructure (CSR) (0 particles on other ranks)
+  num_ptcls = 0;
+  csr = new ps::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, element_gids, kkLidView());
 }
 
-// set same elements and spread particles across elements
+// migration setup
 kkLidView new_element("new_element", csr->capacity());
 kkLidView new_process("new_process", csr->capacity());
 auto setSameElement = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& active) {
   if (active) {
-    new_element(ptcl) = elm;
-    new_process(ptcl) = ptcl%comm_size;
+    new_element(ptcl) = elm; // set same elements
+    new_process(ptcl) = ptcl%comm_size; // spread particles across all processes
   }
 };
 ps::parallel_for(csr, setSameElement , "setSameElement");
 
+csr->migrate(new_element, new_process);
+```
 
+```cpp
+// ADD GOOD EXAMPLES (migration with all processes with own elements, migration using distributor)
 ```
 
 # Copying

@@ -10,7 +10,7 @@
   - [Data Manipulation](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide#data-manipulation)
   - [Migration](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide#migration)
   - [Copying Across Memory Spaces](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide#copying-across-memory-spaces)
-  - (Particle Data Structures](https://github.com/SCOREC/pumi-pic/wiki/Particle-Data-Structures)
+  - [Particle Data Structures](https://github.com/SCOREC/pumi-pic/wiki/Particle-Data-Structures)
     - [Sell-C-Sigma (SCS)](https://github.com/SCOREC/pumi-pic/wiki/Particle-Data-Structures#sell-c-sigma-scs)
     - [Compressed Sparse Row (CSR)](https://github.com/SCOREC/pumi-pic/wiki/Particle-Data-Structures#compressed-sparse-row-csr)
     - [CabanaM (CabM)](https://github.com/SCOREC/pumi-pic/wiki/Particle-Data-Structures#cabanam-cabm)

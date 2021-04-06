@@ -9,8 +9,7 @@
   - [Data Access](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide#data-access)
   - [Data Manipulation](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide#data-manipulation)
   - [Migration](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide#migration)
-  - [Copying](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide#copying)
-  - [Visual Representation](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide#copying)
+  - [Copying Across Memory Spaces](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide#copying-across-memory-spaces)
   - Particle Data Structures
     - Sell-C-Sigma
     - Compressed Sparse Row

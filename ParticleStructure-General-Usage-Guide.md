@@ -297,5 +297,11 @@ ps::parallel_for(csr, setSameElementRightProcess, "setSameElementRightProcess");
 csr->migrate(new_element, new_process);
 ```
 
-# Copying
+# Copying Across Memory Spaces
 
+Copying the `ParticleStructure` to a new memory space is implemented through the use of the `copy` function. This function copies all data from a `ParticleStructure` in a different memory space to this one.
+
+Note that if both the current structure and the structure passed in are on same memory space, data is not duplicated. Instead, only a shallow copy operation takes place. Also note that this is not currently implemented for the `CabM` `ParticleStructure`.
+
+## Parameters
+ - `old ParticleStructure` - a pointer to a ParticleStructure of the same type as this one, in a different memory space.

@@ -235,21 +235,67 @@ else { // initialize ParticleStructure (CSR) (0 particles on other ranks)
 // migration setup
 kkLidView new_element("new_element", csr->capacity());
 kkLidView new_process("new_process", csr->capacity());
-auto setSameElement = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& active) {
+auto setSameElementSpreadProcess = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& active) {
   if (active) {
     new_element(ptcl) = elm; // set same elements
     new_process(ptcl) = ptcl%comm_size; // spread particles across all processes
   }
 };
-ps::parallel_for(csr, setSameElement , "setSameElement");
+ps::parallel_for(csr, setSameElementSpreadProcess, "setSameElementSpreadProcess");
 
 csr->migrate(new_element, new_process);
 ```
 
+Migration to share particles using Distributor
 ```cpp
-// ADD GOOD EXAMPLES (migration with all processes with own elements, migration using distributor)
+namespace ps = particle_structs;
+using T0 = int;
+using T1 = double[3];
+using Types = ps::MemberTypes<T0, T1>;
+using ExeSpace = Kokkos::DefaultExecutionSpace;
+using MemSpace = ExeSpace::memory_space;
+typedef ps::ParticleStructure<Types, MemSpace> PS;
+using pumipic::lid_t;
+using PS::kkLidView;
+using PS::kkGidView;
+using PS::MTVs;
+
+int comm_rank, comm_size;
+MPI_Comm_rank(MPI_COMM_WORLD, &comm_rank);
+MPI_Comm_size(MPI_COMM_WORLD, &comm_size);
+
+// setup for ParticleStructure
+lid_t num_elems = 5;
+lid_t num_ptcls = 20;
+Kokkos::TeamPolicy<ExeSpace> policy(num_elems,4);
+kkLidView particles_per_element("particles_per_element", num_elems);
+kkGidView element_gids("element_gids", num_elems);
+Kokkos::parallel_for(num_elems,
+  KOKKOS_LAMBDA(const int& i) {
+    particles_per_element(i) = 4; // 4 particles per element
+    element_gids(i) = i;
+  });
+PS* csr = new ps::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, element_gids, particles_per_element);
+
+// migration setup
+// make distributor
+int neighbors[3]; // count processes to "left" and "right" as communicable to
+neighbors[0] = comm_rank;
+neighbors[1] = (comm_rank - 1 + comm_size) % comm_size;
+neighbors[2] = (comm_rank + 1) % comm_size;
+ps::Distributor<MemSpace> dist(std::min(comm_size,3), neighbors);
+kkLidView new_element("new_element", csr->capacity());
+kkLidView new_process("new_process", csr->capacity());
+auto setSameElementRightProcess = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& active) {
+  if (active) {
+    new_element(ptcl) = elm; // set same elements
+    new_process(ptcl) = (comm_rank + 1) % comm_size; // move to next "right" process
+  }
+};
+ps::parallel_for(csr, setSameElementRightProcess, "setSameElementRightProcess");
+
+csr->migrate(new_element, new_process);
 ```
 
 # Copying
 
-# Visual Representation

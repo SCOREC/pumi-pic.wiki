@@ -22,7 +22,7 @@ Note: The `Slice` object contains a form of smart pointer to particle data when 
 - `function`: `PS_LAMBDA` function object that takes in 3 parameters:
   - `element id`: integer index of mesh element that current particle resides in
   - `particle position`: integer index of current particle position in overall structure
-  - `active identifier`: integer/boolean representing if the current particle is active (1) or padding (0)
+  - `active identifier`: boolean value representing if the current particle is active (1) or padding (0)
 - `string identifier`: string representing parallel loop on GPU
 
 ## Examples
@@ -56,7 +56,7 @@ auto intSlice = csr->get<0>;
 auto doublesSlice = csr->get<1>;
 
 // loop through structure, setting values
-auto setValues = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& active) {
+auto setValues = PS_LAMBDA(const int& elm, const int& ptcl, const bool& active) {
   if (active) {
     intSlice(ptcl) = elm;
     for (int i = 0; i < 3; i++)
@@ -73,8 +73,8 @@ The moving of particles between mesh elements along with the addition and deleti
 ## Parameters
 
 - `new_element`: a Kokkos View of `int`s where `new_element(i)` is the element to move the particle at index `i` to. The particle can also be removed by setting this value to `-1`.
-- `new_particle_elements` [optional]: a Kokkos View of `int`s where `new_particle_elements(i)` is the element to associate particle `i` in `new_particle_info` in.
-- `new_particle_info` [optional]: a `pumipic::ParticleStructure::MTVs`(MemberTypeViews) containing data for new particles
+- `new_particle_elements`: [OPTIONAL] a Kokkos View of `int`s where `new_particle_elements(i)` is the element to associate particle `i` in `new_particle_info` in.
+- `new_particle_info`: [OPTIONAL] a `pumipic::ParticleStructure::MTVs`(MemberTypeViews) containing data for new particles
 
 ## Examples
 
@@ -106,7 +106,7 @@ PS* csr = new ps::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, kkGidView, 
 // assign new elements
 // note we use capacity() being that, depending on the ParticleStructure implementation, the total size of the structure will change
 kkLidView new_element("new_element",csr->capacity());
-auto setNewElement = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& active) {
+auto setNewElement = PS_LAMBDA(const int& elm, const int& ptcl, const bool& active) {
   if (active) { // technically unneeded here since inactive particles are ignored
     if (elm == 4)
       new_element(ptcl) = -1; // remove all particles in element 4
@@ -147,7 +147,7 @@ PS* csr = new ps::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, kkGidView()
 // assign same elements
 // note we use capacity() being that, depending on the ParticleStructure implementation, the total size of the structure will change
 kkLidView new_element("new_element",csr->capacity());
-auto setSameElement = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& active) {
+auto setSameElement = PS_LAMBDA(const int& elm, const int& ptcl, const bool& active) {
   if (active) // technically unneeded here since inactive particles are ignored
     new_element(ptcl) = elm;
 };
@@ -187,8 +187,8 @@ Particle Migration allows one or more process to share the storage (and associat
 - `new_element`: a Kokkos View of `int`s where `new_element(i)` is the element to move the particle at index `i` to. The particle can also be removed by setting this value to `-1`.
 - `new_process`: a Kokkos View of `int`s where `new_process(i)` is the rank (MPI process id) to move the particle at index `i` to. The value is ignored for particle to be removed.
 - `distributor`: [INSERT DISTRIBUTOR DESCRIPTION]
-- `new_particle_elements` [optional]: a Kokkos View of `int`s where `new_particle_elements(i)` is the element to associate particle `i` in `new_particle_info` in.
-- `new_particle_info` [optional]: a `pumipic::ParticleStructure::MTVs`(MemberTypeViews) containing data for new particles
+- `new_particle_elements`: [OPTIONAL] a Kokkos View of `int`s where `new_particle_elements(i)` is the element to associate particle `i` in `new_particle_info` in.
+- `new_particle_info`: [OPTIONAL] a `pumipic::ParticleStructure::MTVs`(MemberTypeViews) containing data for new particles
 
 ## Examples
 
@@ -235,7 +235,7 @@ else { // initialize ParticleStructure (CSR) (0 particles on other ranks)
 // migration setup
 kkLidView new_element("new_element", csr->capacity());
 kkLidView new_process("new_process", csr->capacity());
-auto setSameElementSpreadProcess = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& active) {
+auto setSameElementSpreadProcess = PS_LAMBDA(const int& elm, const int& ptcl, const bool& active) {
   if (active) {
     new_element(ptcl) = elm; // set same elements
     new_process(ptcl) = ptcl%comm_size; // spread particles across all processes
@@ -286,7 +286,7 @@ neighbors[2] = (comm_rank + 1) % comm_size;
 ps::Distributor<MemSpace> dist(std::min(comm_size,3), neighbors);
 kkLidView new_element("new_element", csr->capacity());
 kkLidView new_process("new_process", csr->capacity());
-auto setSameElementRightProcess = PS_LAMBDA(const lid_t& elm, const lid_t& ptcl, const lid_t& active) {
+auto setSameElementRightProcess = PS_LAMBDA(const int& elm, const int& ptcl, const bool& active) {
   if (active) {
     new_element(ptcl) = elm; // set same elements
     new_process(ptcl) = (comm_rank + 1) % comm_size; // move to next "right" process

@@ -8,12 +8,13 @@ Compressed Sparse Row (CSR) uses the [compressed sparse row format](https://en.w
 
 ## Parameters
 
-- `policy`: 
-- `num_elements`:
-- `num_particles`:
-- `element_gids`:
-- `particle_elements`: [OPTIONAL]
-- `particle_info`: [OPTIONAL]
+- `policy`: `Kokkos::TeamPolicy` where `policy.team_size()` is used to determine the thread team size for `parallel_for` loops
+- `num_elements`: `int` number of mesh elements
+- `num_particles`: `int` total initial number of particles
+- `particles_per_element`: `Kokkos::View<int>` where `particles_per_element(i)` is the initial number of particles in element `i`
+- `element_gids`: `Kokkos::View<long int>` where `element_gids(i)` is the global id of element `i`
+- `new_particle_elements`: [OPTIONAL] `Kokkos::View<int>` where `new_particle_elements(i)` is the index of the element to associate particle `i` in `new_particle_info`
+- `new_particle_info`: [OPTIONAL] a `pumipic::ParticleStructure::MTVs` (MemberTypeViews) containing data for new particles
 
 ## Construction
 
@@ -38,14 +39,15 @@ Sell-C-Sigma (SCS) uses a rotated and sorted CSR-format structure to store parti
 
 ## Parameters
 
-- `policy`: 
+- `policy`: `Kokkos::TeamPolicy`
 - `sigma`:
 - `vertical_size`:
-- `num_elements`:
-- `num_particles`:
-- `element_gids`:
-- `particle_elements`: [OPTIONAL]
-- `particle_info`: [OPTIONAL]
+- `num_elements`: `int` number of mesh elements
+- `num_particles`: `int` total initial number of particles
+- `particles_per_element`: `Kokkos::View<int>` where `particles_per_element(i)` is the initial number of particles in element `i`
+- `element_gids`: `Kokkos::View<long int>` where `element_gids(i)` is the global id of element `i`
+- `new_particle_elements`: [OPTIONAL] `Kokkos::View<int>` where `new_particle_elements(i)` is the index of the element to associate particle `i` in `new_particle_info`
+- `new_particle_info`: [OPTIONAL] a `pumipic::ParticleStructure::MTVs` (MemberTypeViews) containing data for new particles
 
 ## Construction
 
@@ -69,12 +71,13 @@ CabanaM (CabM) uses a [Cabana AoSoA](https://github.com/ECP-copa/Cabana/wiki/AoS
 
 ## Parameters
 
-- `policy`: 
-- `num_elements`:
-- `num_particles`:
-- `element_gids`:
-- `particle_elements`: [OPTIONAL]
-- `particle_info`: [OPTIONAL]
+- `policy`: `Kokkos::TeamPolicy`
+- `num_elements`: `int` number of mesh elements
+- `num_particles`: `int` total initial number of particles
+- `particles_per_element`: `Kokkos::View<int>` where `particles_per_element(i)` is the initial number of particles in element `i`
+- `element_gids`: `Kokkos::View<long int>` where `element_gids(i)` is the global id of element `i`
+- `new_particle_elements`: [OPTIONAL] `Kokkos::View<int>` where `new_particle_elements(i)` is the index of the element to associate particle `i` in `new_particle_info`
+- `new_particle_info`: [OPTIONAL] a `pumipic::ParticleStructure::MTVs` (MemberTypeViews) containing data for new particles
 
 ## Construction
 

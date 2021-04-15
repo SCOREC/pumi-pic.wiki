@@ -52,7 +52,7 @@ PS* csr = new ps::CSR<Types, MemSpace>(policy, num_elems, num_ptcls, element_gid
 
 CSR's initial parameters can also be set indirectly through the use of a separate `CSR_Input` class. This allows for easy copying of parameters to multiple CSR structures and editing of extra padding to be allocated.
 
-```
+```cpp
 [Not currently implemented]
 ```
 
@@ -114,7 +114,7 @@ PS* scs = new ps::SellCSigma<Types, MemSpace>(policy, sigma, V, num_elems, num_p
 
 SCS's initial parameters can also be set indirectly through the use of a separate `SCS_Input` class. This allows for easy copying of parameters to multiple SCS structures and editing of extra padding to be allocated. See [scs_input.hpp](https://github.com/SCOREC/pumi-pic/blob/master/particle_structs/src/scs/scs_input.hpp) for full list of editable variables.
 
-```
+```cpp
 namespace ps = particle_structs;
 using T0 = int;
 using T1 = double[3];

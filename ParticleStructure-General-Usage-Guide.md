@@ -8,7 +8,7 @@ The following is a detailed breakdown of PUMI-PiC particle structure functionali
 
 ### Template Parameters
 
-- `N`: An integer representing the `N`th member type of particle data.
+- `N`: `int` representing the Nth member type of particle data.
 
 Note: The `Slice` object contains a form of smart pointer to particle data when used with the `SellCSigma` or `CSR` particle structures. Thus, when adding large numbers of particles to a structure, **care must be taken** to ensure that these objects go out-of-scope and the previously-allocated particle data is released from memory.
 
@@ -18,12 +18,12 @@ Note: The `Slice` object contains a form of smart pointer to particle data when 
 
 ### Parameters
 
-- `particle structure`: pointer to particle structure to loop through
+- `particle structure`: `ParticleStructure*` to particle structure to loop through
 - `function`: `PS_LAMBDA` function object that takes in 3 parameters:
-  - `element id`: integer index of mesh element that current particle resides in
-  - `particle position`: integer index of current particle position in overall structure
-  - `active identifier`: boolean value representing if the current particle is active (1) or padding (0)
-- `string identifier`: string representing parallel loop on GPU
+  - `element id`: `int` index of mesh element that current particle resides in
+  - `particle position`: `int` index of current particle position in overall structure
+  - `active identifier`: `bool` representing if the current particle is active (1) or padding (0)
+- `string identifier`: `string` representing parallel loop on GPU
 
 ## Examples
 
@@ -72,9 +72,9 @@ The moving of particles between mesh elements along with the addition and deleti
 
 ## Parameters
 
-- `new_element`: a Kokkos View of `int`s where `new_element(i)` is the element to move the particle at index `i` to. The particle can also be removed by setting this value to `-1`.
-- `new_particle_elements`: [OPTIONAL] a Kokkos View of `int`s where `new_particle_elements(i)` is the element to associate particle `i` in `new_particle_info` in.
-- `new_particle_info`: [OPTIONAL] a `pumipic::ParticleStructure::MTVs`(MemberTypeViews) containing data for new particles
+- `new_element`: `Kokkos::View<int>` where `new_element(i)` is the element to move the particle at index `i` to. The particle can also be removed by setting this value to `-1`.
+- `new_particle_elements`: [OPTIONAL] `Kokkos::View<int>` where `new_particle_elements(i)` is the element to associate particle `i` in `new_particle_info` in.
+- `new_particle_info`: [OPTIONAL] `pumipic::ParticleStructure::MTVs`(MemberTypeViews) containing data for new particles
 
 ## Examples
 
@@ -184,11 +184,11 @@ Particle Migration allows one or more process to share the storage (and associat
 
 ## Parameters
 
-- `new_element`: a Kokkos View of `int`s where `new_element(i)` is the element to move the particle at index `i` to. The particle can also be removed by setting this value to `-1`.
-- `new_process`: a Kokkos View of `int`s where `new_process(i)` is the rank (MPI process id) to move the particle at index `i` to. The value is ignored for particle to be removed.
+- `new_element`: `Kokkos::View<int>` where `new_element(i)` is the element to move the particle at index `i` to. The particle can also be removed by setting this value to `-1`.
+- `new_process`: `Kokkos::View<int>` where `new_process(i)` is the rank (MPI process id) to move the particle at index `i` to. The value is ignored for particle to be removed.
 - `distributor`: [INSERT DISTRIBUTOR DESCRIPTION]
-- `new_particle_elements`: [OPTIONAL] a Kokkos View of `int`s where `new_particle_elements(i)` is the element to associate particle `i` in `new_particle_info` in.
-- `new_particle_info`: [OPTIONAL] a `pumipic::ParticleStructure::MTVs`(MemberTypeViews) containing data for new particles
+- `new_particle_elements`: [OPTIONAL] `Kokkos::View<int>` where `new_particle_elements(i)` is the element to associate particle `i` in `new_particle_info` in.
+- `new_particle_info`: [OPTIONAL] `pumipic::ParticleStructure::MTVs` (MemberTypeViews) containing data for new particles
 
 ## Examples
 

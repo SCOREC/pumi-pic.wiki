@@ -65,9 +65,9 @@ Sell-C-Sigma (SCS) uses a rotated and sorted CSR-format structure to store parti
 
 ## Parameters
 
-- `policy`: `Kokkos::TeamPolicy`
-- `sigma`:
-- `vertical_size`:
+- `policy`: `Kokkos::TeamPolicy` where `policy.team_size()` is used to determine the maximum chunk size
+- `sigma`: `int` variable used to determine amount of sorting (1 is NO SORTING, `INT_MAX` is FULL SORTING)
+- `vertical_size`: `int` variable used to split chunks into smaller groups for multiple thread teams per chunk
 - `num_elements`: `int` number of mesh elements
 - `num_particles`: `int` total initial number of particles
 - `particles_per_element`: `Kokkos::View<int>` where `particles_per_element(i)` is the initial number of particles in element `i`

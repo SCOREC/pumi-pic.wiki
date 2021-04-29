@@ -32,7 +32,7 @@ Clone the repo, run cmake, then build and install.
 cd $root
 git clone https://github.com/kokkos/kokkos.git
 cd kokkos
-git checkout 3.1.00
+git checkout 2.9.00
 cd -
 mkdir -p $kk
 cd !$/..

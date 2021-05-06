@@ -1,114 +1,117 @@
 The following instructions apply to the CCI AiMOS system with NVIDIA V100 GPUs.
 
-## Setup the environment
+## initial setup
 
-For simplicity, the instructions assume that the repos and build directories
-are in your `~/barn` directory.  Change the setting of `root` below if you prefer to
-use a different directory.
+Create a working directory to contain the build script, environment script,
+the source code, and build directories.
+
+If code will be developed on CCI without frequent pushes to a remote repo, then I suggest using `~/barn`.
+If code development will be done on another system, or code developed on CCI will be pushed frequently
+to a remote repo, then `~/scratch` is also a valid choice.
 
 ```
-export root=~/barn
-module load gcc/7.4.0/1 spectrum-mpi/10.3 cmake
+mkdir ~/barn/pumipicDev
+cd $_
+```
+
+## environment script
+
+Create a script `envAimosKokkos3.sh` with the following contents:
+
+```
+module use /gpfs/u/software/dcs-spack-install/v0133gccSpectrum/lmod/linux-rhel7-ppc64le/gcc/7.4.0-1/
+module load spectrum-mpi/10.3-doq6u5y
+module load gcc/7.4.0/1
+module load cmake/3.20.2
+module load cuda/10.2
+
+export root=$PWD
+export OMPI_CXX=$root/kokkos/bin/nvcc_wrapper
+export OMPI_CC=gcc
+```
+
+## build script
+
+Create a script named `buildAllAimosKokkos3.sh` with the following contents:
+
+```
+#!/bin/bash -e
+
+[ "$root" != "$PWD" ] && exit 1
 build=build-dcs-gcc74
 export kk=$root/${build}-kokkos/install
 export engpar=$root/${build}-engpar/install
 export oh=$root/${build}-omegah/install
 export pp=$root/${build}-pumipic/install
 export cab=$root/${build}-cabana/install
-cuda=/usr/local/cuda-10.1
-export PATH=$cuda/bin:$PATH
-export LD_LIBRARY_PATH=$cuda/lib64:$LD_LIBRARY_PATH
 export CMAKE_PREFIX_PATH=$kk:$oh:$engpar:$pp:$cab:$CMAKE_PREFIX_PATH
-export OMPI_CXX=$root/kokkos/bin/nvcc_wrapper
-export OMPI_CC=gcc
-```
 
-## Kokkos
-Build Kokkos with the serial and CUDA backends with debugging (bounds checking) and profiling (integration with kokkos-tools) enabled.
-
-Clone the repo, run cmake, then build and install.
-
-```
+#kokkos
 cd $root
 git clone https://github.com/kokkos/kokkos.git
 cd kokkos
-git checkout 2.9.00
+git checkout 3.1.00
 cd -
+[ -d $kk ] && rm -rf ${kk%%install}
 mkdir -p $kk
-cd !$/..
-cmake3 ../kokkos -DCMAKE_CXX_COMPILER=$root/kokkos/bin/nvcc_wrapper \
--DKOKKOS_ARCH=Volta70 -DKOKKOS_ENABLE_SERIAL=ON \
--DKOKKOS_ENABLE_OPENMP=off -DKOKKOS_ENABLE_CUDA=on \
--DKOKKOS_ENABLE_CUDA_LAMBDA=on -DKOKKOS_ENABLE_DEBUG=on \
--DKOKKOS_ENABLE_PROFILING=on -DCMAKE_INSTALL_PREFIX=$kk
-make install -j8
-```
+cd ${kk%%install}
+cmake ../kokkos \
+  -DCMAKE_CXX_COMPILER=$root/kokkos/bin/nvcc_wrapper \
+  -DKokkos_ARCH_VOLTA70=ON \
+  -DKokkos_ENABLE_SERIAL=ON \
+  -DKokkos_ENABLE_OPENMP=off \
+  -DKokkos_ENABLE_CUDA=on \
+  -DKokkos_ENABLE_CUDA_LAMBDA=on \
+  -DKokkos_ENABLE_DEBUG=on \
+  -DKokkos_ENABLE_PROFILING=on \
+  -DCMAKE_INSTALL_PREFIX=$kk
+make -j 24 install
 
-## EnGPar
-
-```
+#engpar
 cd $root
 git clone https://github.com/SCOREC/EnGPar.git
+[ -d $engpar ] && rm -rf ${engpar%%install}
 mkdir -p $engpar
-cd !$/..
-cmake3 ../EnGPar -DCMAKE_INSTALL_PREFIX=$engpar -DCMAKE_C_COMPILER="mpicc" -DCMAKE_CXX_COMPILER="mpicxx" -DCMAKE_CXX_FLAGS="-std=c++11" -DENABLE_PARMETIS=OFF -DENABLE_PUMI=OFF -DIS_TESTING=OFF
-make install -j8
-```
+cd ${engpar%%install}
+cmake ../EnGPar \
+  -DCMAKE_INSTALL_PREFIX=$engpar \
+  -DCMAKE_C_COMPILER="mpicc" \
+  -DCMAKE_CXX_COMPILER="mpicxx" \
+  -DCMAKE_CXX_FLAGS="-std=c++11" \
+  -DENABLE_PARMETIS=OFF \
+  -DENABLE_PUMI=OFF \
+  -DIS_TESTING=OFF
+make install -j8 
 
-## Omega_h
-
-Clone the repo, run cmake, then build and install.
-
-```
+# Omega_h
 cd $root
-git clone https://github.com/SNLComputation/omega_h.git
-cd omega_h
-git checkout v9.29.2
-cd -
-mkdir -p $oh
-cd !$/..
-cmake3 ../omega_h -DCMAKE_INSTALL_PREFIX=$oh -DBUILD_SHARED_LIBS=OFF \
--DOmega_h_USE_CUDA=on -DOmega_h_CUDA_ARCH=sm_70 -DOmega_h_USE_MPI=on \
--DCMAKE_CXX_COMPILER=`which mpicxx` -DOmega_h_USE_Kokkos=ON \
--DKokkos_PREFIX=$kk/lib/CMake/
-make install -j8 # this takes a few minutes
-```
+git clone https://github.com/SCOREC/omega_h.git
+[ -d $oh ] && rm -rf ${oh%%install}
+mkdir -p $oh 
+cd ${oh%%install}
+cmake ../omega_h \
+  -DCMAKE_INSTALL_PREFIX=$oh \
+  -DBUILD_SHARED_LIBS=OFF \
+  -DOmega_h_USE_Kokkos=ON \
+  -DOmega_h_USE_CUDA=on \
+  -DOmega_h_CUDA_ARCH=70 \
+  -DOmega_h_USE_MPI=on  \
+  -DBUILD_TESTING=on  \
+  -DCMAKE_CXX_COMPILER=`which mpicxx` \
+  -DMPIEXEC_EXECUTABLE=`which mpiexec` \
+  -DKokkos_PREFIX=$kk/lib64/cmake
+make VERBOSE=1 -j8 install
+ctest -E warp_test_parallel # see https://github.com/SCOREC/pumi-pic/pull/65#issuecomment-824335130
 
-## PUMIPic Without Cabana
-
-Clone the repo, run cmake, then build.
-
-```
-cd $root
-git clone https://github.com/SCOREC/pumi-pic.git
-cd pumi-pic
-git clone https://github.com/SCOREC/pumipic-data.git
-cd -
-mkdir -p $pp
-cd !$/..
-cmake3 ../pumi-pic -DCMAKE_CXX_COMPILER=mpicxx -DIS_TESTING=ON \
--DPS_IS_TESTING=ON -DTEST_DATA_DIR=../pumi-pic/pumipic-data \
--DOmega_h_PREFIX=$oh -DEnGPar_PREFIX=$engpar -DCMAKE_INSTALL_PREFIX=$pp
-make install -j8
-# test the install
-ctest3 # all tests should pass
-```
-
-
-## PUMIPic With Cabana
-
-### Cabana
-
-```
+#Cabana
 cd $root
 git clone https://github.com/ECP-copa/Cabana.git cabana
 cd cabana
-git checkout 4d1ed88
-#this version builds with kokkos 2.9.00 and removes the implementation
-# of cabana::isInitialized and cabana::finalize from Cabana_Core.hpp
+git checkout 0.3.0
+[ -d $cab ] && rm -rf ${cab%%install}
 mkdir -p $cab
-cd $_/..
-cmake3 ../cabana \
+cd ${cab%%install}
+cmake ../cabana \
   -DCMAKE_BUILD_TYPE="Release" \
   -DCMAKE_CXX_COMPILER=$root/kokkos/bin/nvcc_wrapper \
   -DCabana_ENABLE_TESTING=ON \
@@ -117,30 +120,45 @@ cmake3 ../cabana \
   -DCMAKE_INSTALL_PREFIX=$cab
 make -j 24 install
 ctest
-```
 
-
-### PUMIPic
-
-```
+#PUMIPic
 cd $root
 git clone https://github.com/SCOREC/pumi-pic.git
 cd pumi-pic
-git checkout cabmBuild
-git clone https://github.com/SCOREC/pumipic-data.git
+sed -i -e 's!git@github.com:!https://github.com/!g' .gitmodules #use https
+git submodule init 
+git submodule update # download test data
 cd -
+[ -d $pp ] && rm -rf ${pp%%install}
 mkdir -p $pp
-cd !$/..
-cmake3 ../pumi-pic \
--DCMAKE_CXX_COMPILER=mpicxx \
--DIS_TESTING=ON \
--DPS_IS_TESTING=ON \
--DTEST_DATA_DIR=../pumi-pic/pumipic-data \
--DKokkos_PREFIX=$kk \
--DOmega_h_PREFIX=$oh \
--DEnGPar_PREFIX=$engpar \
--DCabana_INSTALL_DIR=$cab  \
--DENABLE_CABANA=on \
--DCMAKE_INSTALL_PREFIX=$pp
-make install -j8
+cd ${pp%%install}
+echo $CMAKE_PREFIX_PATH
+cmake ../pumi-pic/  \
+  -DCMAKE_CXX_COMPILER=mpicxx  \
+  -DIS_TESTING=ON  \
+  -DPS_IS_TESTING=ON  \
+  -DTEST_DATA_DIR=../pumi-pic/pumipic-data  \
+  -DOmega_h_PREFIX=$oh  \
+  -DKokkos_PREFIX=$kk  \
+  -DEnGPar_PREFIX=$engpar  \
+  -DCabana_INSTALL_DIR=$cab  \
+  -DENABLE_CABANA=on \
+  -DCMAKE_INSTALL_PREFIX=$pp
+make -j8 install
+ctest -E destroy_test
+```
+
+Make the script executable:
+
+```
+chmod +x buildAllAimosKokkos3.sh
+```
+
+## build
+
+Source the environment file, and run the build script:
+
+```
+source envAimosKokkos3.sh
+./buildAllAimosKokkos3.sh
 ```

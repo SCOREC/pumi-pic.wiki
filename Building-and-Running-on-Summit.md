@@ -12,7 +12,7 @@ mkdir $PROJ/pumipicDev
 cd $_
 ```
 
-## Setup
+## environment script
 
 Create a file `envGnu74.sh` with the following contents:
 

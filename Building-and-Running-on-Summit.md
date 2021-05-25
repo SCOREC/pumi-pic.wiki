@@ -97,7 +97,6 @@ cmake ../omega_h \
   -DMPIEXEC_EXECUTABLE=`which mpiexec` \
   -DKokkos_PREFIX=$kk/lib64/cmake
 make VERBOSE=1 -j8 install
-#ctest -E warp_test_parallel # this needs to be run on an interactive node allocation using jsrun instead of mpirun
 
 #Cabana
 cd $root
@@ -141,7 +140,6 @@ cmake ../pumi-pic/  \
   -DENABLE_CABANA=on \
   -DCMAKE_INSTALL_PREFIX=$pp
 make -j8 install
-ctest -E destroy_test
 ```
 
 Make the script executable:
@@ -158,53 +156,3 @@ Source the environment file, and run the build script:
 source envGnu74.sh
 ./buildAllSummit.sh
 ```
-
-
-## Run
-
-`cd` to a work directory that is writeable from the compute nodes:
-
-```
-cd /gpfs/alpine/scratch/<your user name>/<project id>
-```
-
-Create a submission script named 'submitPPS.sh` with the following contents:
-
-```
-#!/bin/bash
-bsub -J pps -P phy122 -W 10 -nnodes $1 -env "all, MY_NODES=$1" -q batch < runPPS.sh
-```
-Make it executable:
-
-```
-chmod +x submitPPS.sh
-```
-
-Create a run script named 'runPPS.sh' with the following contents:
-
-```#!/bin/bash
-
-bin=/path/to/build-pumipic-gcc74/test/pseudoPushAndSearch
-meshdir=/path/to/pumipic-data
-
-module swap xl gcc/7.4.0
-module load cuda/10.1.168
-
-tasks=$((MY_NODES*1))
-jsrArgs="--tasks_per_rs 1 --nrs ${tasks} --gpu_per_rs 1 --cpu_per_rs 1"
-set -x
-jsrun $jsrArgs $bin \
-    --kokkos-threads=1 \
-    ${meshdir}/pisces/gitr.msh ignored 200 5 -0.5 0.8 0 \
-    &> pps_n${MY_NODES}t${tasks}.${LSB_JOBID}.out
-set +x
-```
-
-Submit the job to run on one node with one process using one GPU:
-
-```
-./submitPPS.sh 1
-```
-
-
-

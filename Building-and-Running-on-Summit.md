@@ -97,7 +97,7 @@ cmake ../omega_h \
   -DMPIEXEC_EXECUTABLE=`which mpiexec` \
   -DKokkos_PREFIX=$kk/lib64/cmake
 make VERBOSE=1 -j8 install
-#ctest -E warp_test_parallel # this needs to be run on an interactive node allocation
+#ctest -E warp_test_parallel # this needs to be run on an interactive node allocation using jsrun instead of mpirun
 
 #Cabana
 cd $root

@@ -1,6 +1,7 @@
 # [Home](https://github.com/SCOREC/pumi-pic/wiki)
 ## Build Instructions
  - [AiMOS](https://github.com/SCOREC/pumi-pic/wiki/Building-and-Running-on-AiMOS)
+ - [AiMOS RedHat 8](https://github.com/SCOREC/pumi-pic/wiki/Building-and-Running-on-AiMOS-RedHat-8)
  - [SCOREC RHEL7](https://github.com/SCOREC/pumi-pic/wiki/Building-and-Running-on-SCOREC-RHEL7)
  - [Summit](https://github.com/SCOREC/pumi-pic/wiki/Building-and-Running-on-Summit)
  - [SCOREC With Cabana](https://github.com/SCOREC/pumi-pic/wiki/Building-on-SCOREC-with-Cabana)

@@ -1,4 +1,4 @@
-Failing see: https://github.com/SCOREC/omega_h/issues/14
+Failing.  See https://github.com/SCOREC/omega_h/issues/14
 
 <!---
 

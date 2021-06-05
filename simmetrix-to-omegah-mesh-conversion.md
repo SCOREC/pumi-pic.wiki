@@ -22,11 +22,9 @@ export root=~/develop # This is the directory containing the kokkos and omega_h 
 module unuse /opt/scorec/spack/lmod/linux-rhel7-x86_64/Core
 module use /opt/scorec/spack/v0132/lmod/linux-rhel7-x86_64/Core
 module load gcc mpich cmake simmetrix-simmodsuite/15.0-200714-x7ycno2
+module load cuda/10.2
 export kk=$root/kokkos-install   # This is where kokkos will be (or is) installed
 export oh=$root/omega_h-install  # This is where omega_h will be (or is) installed
-cuda=/usr/local/cuda-10.1
-export PATH=$cuda/bin:$PATH
-export LD_LIBRARY_PATH=$cuda/lib64:$LD_LIBRARY_PATH
 export CMAKE_PREFIX_PATH=$kk:$oh:$CMAKE_PREFIX_PATH
 export MPICH_CXX=$root/kokkos/bin/nvcc_wrapper
 ```

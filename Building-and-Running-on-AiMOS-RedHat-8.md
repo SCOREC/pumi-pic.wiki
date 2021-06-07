@@ -144,7 +144,7 @@ cmake ../pumi-pic/  \
   -DENABLE_CABANA=on \
   -DCMAKE_INSTALL_PREFIX=$pp
 make -j8 install
-ctest -E destroy_test # the 'view_test' is failing
+ctest -E destroy_test # the 'view_test' is failing, https://github.com/SCOREC/pumi-pic/issues/73
 ```
 
 Make the script executable:

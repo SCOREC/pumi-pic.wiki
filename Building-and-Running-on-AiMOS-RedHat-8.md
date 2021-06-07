@@ -4,6 +4,8 @@ Failing.  See https://github.com/SCOREC/omega_h/issues/14
 
 The following instructions apply to the CCI AiMOS system with NVIDIA V100 GPUs and the RedHat 8 (rhel8) operating system.
 
+`dcs217` is the current front-end node for testing rhel8.
+
 ## initial setup
 
 Create a working directory to contain the build script, environment script,
@@ -25,7 +27,7 @@ Create a script `envAimosKokkos3.sh` with the following contents:
 ```
 module load spectrum-mpi/10.4
 module load cmake/3.20.0
-module load cuda/11.2
+module load cuda/11.1
 
 export root=$PWD
 export OMPI_CXX=$root/kokkos/bin/nvcc_wrapper
@@ -40,7 +42,7 @@ Create a script named `buildAllAimosKokkos3.sh` with the following contents:
 #!/bin/bash -e
 
 [ "$root" != "$PWD" ] && exit 1
-build=build-dcs-gcc74
+build=build-dcsRhel8-gcc74
 export kk=$root/${build}-kokkos/install
 export engpar=$root/${build}-engpar/install
 export oh=$root/${build}-omegah/install
@@ -99,8 +101,7 @@ cmake ../omega_h \
   -DOmega_h_CUDA_ARCH=70 \
   -DOmega_h_USE_MPI=on  \
   -DBUILD_TESTING=on  \
-  -DCMAKE_CXX_COMPILER=`which mpicxx` \
-  -DMPIEXEC_EXECUTABLE=`which mpiexec` \
+  -DCMAKE_CXX_COMPILER=g++ \
   -DKokkos_PREFIX=$kk/lib64/cmake
 make VERBOSE=1 -j8 install
 ctest -E warp_test_parallel # see https://github.com/SCOREC/pumi-pic/pull/65#issuecomment-824335130
@@ -147,7 +148,7 @@ cmake ../pumi-pic/  \
   -DENABLE_CABANA=on \
   -DCMAKE_INSTALL_PREFIX=$pp
 make -j8 install
-ctest -E destroy_test
+ctest -E destroy_test # the 'view_test' is failing
 ```
 
 Make the script executable:

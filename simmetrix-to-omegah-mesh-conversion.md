@@ -62,9 +62,6 @@ Clone the repo, run cmake, then build and install.
 ```
 cd $root
 git clone git@github.com:SCOREC/omega_h.git
-cd omega_h
-git checkout cws/meshSimReader
-cd -
 mkdir build-omegah-cuda-rhel7
 cd !$
 cmake ../omega_h/ -DCMAKE_INSTALL_PREFIX=$oh -DBUILD_SHARED_LIBS=OFF -DOmega_h_USE_CUDA=on -DOmega_h_CUDA_ARCH=sm_75 -DOmega_h_USE_MPI=on -DCMAKE_CXX_COMPILER=`which mpicxx` -DOmega_h_USE_Kokkos=ON -DOmega_h_USE_SimModSuite=ON -DSIM_MPI=mpich3.3.1 -DKokkos_PREFIX=$kk/lib/CMake/

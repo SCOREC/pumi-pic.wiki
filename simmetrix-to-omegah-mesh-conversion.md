@@ -18,15 +18,12 @@ cd !$
 Place the following  commands into a script `setup.sh`:
 
 ```
-export root=~/develop # This is the directory containing the kokkos and omega_h repos as subdirs
+export root=$PWD # This is the directory containing the kokkos and omega_h repos as subdirs
 module unuse /opt/scorec/spack/lmod/linux-rhel7-x86_64/Core
-module use /opt/scorec/spack/v0132/lmod/linux-rhel7-x86_64/Core
-module load gcc mpich cmake simmetrix-simmodsuite/15.0-200714-x7ycno2
-module load cuda/10.2
-export kk=$root/kokkos-install   # This is where kokkos will be (or is) installed
+module use /opt/scorec/spack/v0154_2/lmod/linux-rhel7-x86_64/Core
+module load gcc mpich cmake simmetrix-simmodsuite/16.0-210606dev
 export oh=$root/omega_h-install  # This is where omega_h will be (or is) installed
-export CMAKE_PREFIX_PATH=$kk:$oh:$CMAKE_PREFIX_PATH
-export MPICH_CXX=$root/kokkos/bin/nvcc_wrapper
+export CMAKE_PREFIX_PATH=$oh:$CMAKE_PREFIX_PATH
 ```
 
 `source` the `setup.sh` script to apply the enviroment changes to the current shell
@@ -36,25 +33,6 @@ source setup.sh
 ```
 
 **Run this command every time you create a new shell on `blockade` (i.e., you logged in) and will use that shell for compiling.**
-
-## Kokkos
-
-Build Kokkos with the serial and CUDA backends with debugging (bounds checking) and profiling (integration with kokkos-tools) enabled.
-
-Clone the repo, run cmake, then build and install.
-
-```
-cd $root
-git clone git@github.com:kokkos/kokkos.git
-cd kokkos
-git checkout 2.9.00
-cd -
-mkdir build-kokkos-cuda-debug-profile-rhel7
-cd !$
-cmake ../kokkos -DCMAKE_CXX_COMPILER=$root/kokkos/bin/nvcc_wrapper -DCMAKE_CXX_FLAGS= -DKOKKOS_ARCH=Turing75 -DKOKKOS_ENABLE_SERIAL=ON -DKOKKOS_ENABLE_OPENMP=off -DKOKKOS_ENABLE_CUDA=on -DKOKKOS_ENABLE_CUDA_LAMBDA=on -DKOKKOS_ENABLE_DEBUG=on -DKOKKOS_ENABLE_PROFILING=on -DCMAKE_INSTALL_PREFIX=$kk 
-make install -j8
-```
-
 ## Omega_h
 
 Clone the repo, run cmake, then build and install.
@@ -62,10 +40,19 @@ Clone the repo, run cmake, then build and install.
 ```
 cd $root
 git clone git@github.com:SCOREC/omega_h.git
-mkdir build-omegah-cuda-rhel7
-cd !$
-cmake ../omega_h/ -DCMAKE_INSTALL_PREFIX=$oh -DBUILD_SHARED_LIBS=OFF -DOmega_h_USE_CUDA=on -DOmega_h_CUDA_ARCH=sm_75 -DOmega_h_USE_MPI=on -DCMAKE_CXX_COMPILER=`which mpicxx` -DOmega_h_USE_Kokkos=ON -DOmega_h_USE_SimModSuite=ON -DSIM_MPI=mpich3.3.1 -DKokkos_PREFIX=$kk/lib/CMake/
-make install -j8 # this takes a few minutes
+bdir=$root/build-omegah-kokkosOff-cudaOff-simOn
+mkdir -p $bdir 
+cd $bdir
+cmake ../omega_h \
+  -DCMAKE_INSTALL_PREFIX=$oh \
+  -DBUILD_SHARED_LIBS=ON \
+  -DOmega_h_USE_CUDA=OFF \
+  -DOmega_h_USE_MPI=on \
+  -DBUILD_TESTING=on \
+  -DOmega_h_USE_SimModSuite=on \
+  -DSIM_MPI=mpich3.3.2
+make -j8 install
+ctest --output-on-failure
 ```
 
 # Simmetrix Conversion to Omega_h

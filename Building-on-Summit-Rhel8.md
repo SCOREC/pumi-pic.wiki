@@ -17,9 +17,9 @@ cd $_
 Create a file `envGnu74.sh` with the following contents:
 
 ```
-module swap xl gcc/7.4.0
-module load cuda/10.2.89
+module swap xl gcc/9.1.0
 module load cmake/3.20.2
+module load cuda/11.0.3
 
 export root=$PWD
 export OMPI_CXX=$root/kokkos/bin/nvcc_wrapper #spectrum is based on openmpi

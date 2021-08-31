@@ -34,7 +34,7 @@ Create a script named `buildAllSummit.sh` with the following contents:
 #!/bin/bash -e
 
 [ "$root" != "$PWD" ] && exit 1
-build=build-summit-gcc74
+build=build-summit-gcc910
 export kk=$root/${build}-kokkos/install
 export engpar=$root/${build}-engpar/install
 export oh=$root/${build}-omegah/install

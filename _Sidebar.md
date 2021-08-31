@@ -3,7 +3,7 @@
  - [AiMOS](https://github.com/SCOREC/pumi-pic/wiki/Building-and-Running-on-AiMOS)
  - [AiMOS RedHat 8](https://github.com/SCOREC/pumi-pic/wiki/Building-and-Running-on-AiMOS-RedHat-8)
  - [SCOREC RHEL7](https://github.com/SCOREC/pumi-pic/wiki/Building-and-Running-on-SCOREC-RHEL7)
- - [Summit](https://github.com/SCOREC/pumi-pic/wiki/Building-and-Running-on-Summit)
+ - [Summit RedHat 8](https://github.com/SCOREC/pumi-pic/wiki/Building-on-Summit-Rhel8)
  - [SCOREC With Cabana](https://github.com/SCOREC/pumi-pic/wiki/Building-on-SCOREC-with-Cabana)
 ## Programming Guide
 - [ParticleStructure](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide)

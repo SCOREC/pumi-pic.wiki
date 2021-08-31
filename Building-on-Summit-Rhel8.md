@@ -14,7 +14,7 @@ cd $_
 
 ## environment script
 
-Create a file `envGnu74.sh` with the following contents:
+Create a file `envGnu910.sh` with the following contents:
 
 ```
 module swap xl gcc/9.1.0
@@ -153,6 +153,6 @@ chmod +x buildAllSummit.sh
 Source the environment file, and run the build script:
 
 ```
-source envGnu74.sh
+source envGnu910.sh
 ./buildAllSummit.sh
 ```

@@ -1,7 +1,5 @@
 The following instructions apply to the CCI AiMOS system with NVIDIA V100 GPUs and the RedHat 8 (rhel8) operating system.
 
-`dcs217` is the current front-end node for testing rhel8.
-
 ## initial setup
 
 Create a working directory to contain the build script, environment script,

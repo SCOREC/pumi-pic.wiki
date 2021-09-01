@@ -16,21 +16,22 @@ cd $_
 
 ## environment script
 
-Create a script `envAimosKokkos3.sh` with the following contents:
+Create a script `envAimosRhel8.sh` with the following contents:
 
 ```
-module load spectrum-mpi/10.4
-module load cmake/3.20.0
-module load cuda/11.1
+module use /gpfs/u/software/dcs-rhel8-spack-install/v0162gccSpectrum/lmod/linux-rhel8-ppc64le/Core/
+module load spectrum-mpi/10.4-2ycgnlq
+module load cmake/3.20.0/1
+module load netcdf-cxx4/4.3.1-gdysz4t
+module load cuda/11.1-3vj4c72
 
-export root=$PWD
 export OMPI_CXX=$root/kokkos/bin/nvcc_wrapper
 export OMPI_CC=gcc
 ```
 
 ## build script
 
-Create a script named `buildAllAimosKokkos3.sh` with the following contents:
+Create a script named `buildAllAimosRhel8.sh` with the following contents:
 
 ```
 #!/bin/bash -e
@@ -60,7 +61,7 @@ cmake ../kokkos \
   -DKokkos_ENABLE_OPENMP=off \
   -DKokkos_ENABLE_CUDA=on \
   -DKokkos_ENABLE_CUDA_LAMBDA=on \
-  -DKokkos_ENABLE_DEBUG=on \
+  -DKokkos_ENABLE_DEBUG=off \
   -DKokkos_ENABLE_PROFILING=on \
   -DCMAKE_INSTALL_PREFIX=$kk
 make -j 24 install
@@ -148,7 +149,7 @@ ctest -E destroy_test # the 'view_test' is failing, https://github.com/SCOREC/pu
 Make the script executable:
 
 ```
-chmod +x buildAllAimosKokkos3.sh
+chmod +x buildAllAimosRhel8.sh
 ```
 
 ## build
@@ -156,6 +157,6 @@ chmod +x buildAllAimosKokkos3.sh
 Source the environment file, and run the build script:
 
 ```
-source envAimosKokkos3.sh
-./buildAllAimosKokkos3.sh
+source envAimosRhel8.sh
+./buildAllAimosRhel8.sh
 ```

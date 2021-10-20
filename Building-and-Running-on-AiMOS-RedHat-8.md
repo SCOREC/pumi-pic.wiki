@@ -27,6 +27,8 @@ module load cuda/11.1-3vj4c72
 
 export OMPI_CXX=$root/kokkos/bin/nvcc_wrapper
 export OMPI_CC=gcc
+
+export root=$PWD
 ```
 
 ## build script

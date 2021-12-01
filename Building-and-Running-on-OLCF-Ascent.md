@@ -1,4 +1,4 @@
-The following instructions apply to the OLCF Summit system with NVIDIA V100 GPUs.
+The following instructions apply to the OLCF Ascent system with NVIDIA V100 GPUs.
 
 ## initial setup
 
@@ -34,7 +34,7 @@ Create a script named `buildAllAscent.sh` with the following contents:
 #!/bin/bash -e
 
 [ "$root" != "$PWD" ] && exit 1
-build=build-summit-gcc811
+build=build-ascent-gcc811
 export kk=$root/${build}-kokkos/install
 export engpar=$root/${build}-engpar/install
 export oh=$root/${build}-omegah/install

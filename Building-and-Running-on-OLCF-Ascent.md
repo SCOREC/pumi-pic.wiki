@@ -44,10 +44,7 @@ export CMAKE_PREFIX_PATH=$kk:$oh:$engpar:$pp:$cab:$CMAKE_PREFIX_PATH
 
 #kokkos
 cd $root
-git clone https://github.com/kokkos/kokkos.git
-cd kokkos
-git checkout 3.1.00
-cd -
+git clone -b 3.4.01 https://github.com/kokkos/kokkos.git
 [ -d $kk ] && rm -rf ${kk%%install}
 mkdir -p $kk
 cd ${kk%%install}

@@ -2,7 +2,7 @@ The following instructions apply to the SCOREC RedHat 7 systems with NVIDIA Turi
 
 ## Setup the environment
 
-Create a file named `envGcc11.sh` with the following contents:
+Create a file named `envGcc10.sh` with the following contents:
 
 ```
 export root=$PWD # This is the directory containing the kokkos and omega_h repos as subdirs

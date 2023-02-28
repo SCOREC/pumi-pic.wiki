@@ -8,9 +8,9 @@ Create a file named `envGcc11.sh` with the following contents:
 export root=$PWD # This is the directory containing the kokkos and omega_h repos as subdirs
 
 module unuse /opt/scorec/spack/lmod/linux-rhel7-x86_64/Core 
-module use /opt/scorec/spack/v0181_1/lmod/linux-rhel7-x86_64/Core 
-module load gcc/11.2.0 mpich/4.0.2
-module load cuda cmake
+module use /opt/scorec/spack/v0154_2/lmod/linux-rhel7-x86_64/Core 
+module load gcc/10.1.0 mpich
+module load cuda/11.4 cmake
 
 function getname() {
   name=$1

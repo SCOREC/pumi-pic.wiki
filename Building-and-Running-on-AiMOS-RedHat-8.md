@@ -39,7 +39,7 @@ Create a script named `buildAllAimosRhel8.sh` with the following contents:
 #!/bin/bash -e
 
 [ "$root" != "$PWD" ] && exit 1
-build=build-dcsRhel8-gcc74
+build=build-dcsRhel8-gcc841
 export kk=$root/${build}-kokkos/install
 export engpar=$root/${build}-engpar/install
 export oh=$root/${build}-omegah/install
@@ -49,14 +49,10 @@ export CMAKE_PREFIX_PATH=$kk:$oh:$engpar:$pp:$cab:$CMAKE_PREFIX_PATH
 
 #kokkos
 cd $root
-git clone https://github.com/kokkos/kokkos.git
-cd kokkos
-git checkout 3.1.00
-cd -
+git clone -b 3.7.01 https://github.com/kokkos/kokkos.git
 [ -d $kk ] && rm -rf ${kk%%install}
 mkdir -p $kk
-cd ${kk%%install}
-cmake ../kokkos \
+cmake -S kokkos -B ${kk%%install} \
   -DCMAKE_CXX_COMPILER=$root/kokkos/bin/nvcc_wrapper \
   -DKokkos_ARCH_VOLTA70=ON \
   -DKokkos_ENABLE_SERIAL=ON \
@@ -66,15 +62,14 @@ cmake ../kokkos \
   -DKokkos_ENABLE_DEBUG=off \
   -DKokkos_ENABLE_PROFILING=on \
   -DCMAKE_INSTALL_PREFIX=$kk
-make -j 24 install
+cmake --build ${kk%%install} -j8 --target install
 
 #engpar
 cd $root
 git clone https://github.com/SCOREC/EnGPar.git
 [ -d $engpar ] && rm -rf ${engpar%%install}
 mkdir -p $engpar
-cd ${engpar%%install}
-cmake ../EnGPar \
+cmake -S EnGPar -B ${engpar%%install} \
   -DCMAKE_INSTALL_PREFIX=$engpar \
   -DCMAKE_C_COMPILER="mpicc" \
   -DCMAKE_CXX_COMPILER="mpicxx" \
@@ -82,15 +77,14 @@ cmake ../EnGPar \
   -DENABLE_PARMETIS=OFF \
   -DENABLE_PUMI=OFF \
   -DIS_TESTING=OFF
-make install -j8 
+cmake --build ${engpar%%install} -j8 --target install
 
 # Omega_h
 cd $root
 git clone https://github.com/SCOREC/omega_h.git
 [ -d $oh ] && rm -rf ${oh%%install}
 mkdir -p $oh 
-cd ${oh%%install}
-cmake ../omega_h \
+cmake -S omega_h -B ${oh%%install} \
   -DCMAKE_INSTALL_PREFIX=$oh \
   -DBUILD_SHARED_LIBS=OFF \
   -DOmega_h_USE_Kokkos=ON \
@@ -100,30 +94,23 @@ cmake ../omega_h \
   -DBUILD_TESTING=on  \
   -DCMAKE_CXX_COMPILER=g++ \
   -DKokkos_PREFIX=$kk/lib64/cmake
-make VERBOSE=1 -j8 install
-ctest -E warp_test_parallel # see https://github.com/SCOREC/pumi-pic/pull/65#issuecomment-824335130
+cmake --build ${oh%%install} -j8 --target install
 
 #Cabana
 cd $root
 git clone https://github.com/ECP-copa/Cabana.git cabana
-cd cabana
-git checkout 0.3.0
 [ -d $cab ] && rm -rf ${cab%%install}
 mkdir -p $cab
-cd ${cab%%install}
-cmake ../cabana \
+cmake -S cabana -B ${cab%%install} \
   -DCMAKE_BUILD_TYPE="Release" \
   -DCMAKE_CXX_COMPILER=$root/kokkos/bin/nvcc_wrapper \
-  -DCabana_ENABLE_TESTING=ON \
-  -DCabana_ENABLE_EXAMPLES=ON \
   -DCabana_ENABLE_Cuda=ON \
   -DCMAKE_INSTALL_PREFIX=$cab
-make -j 24 install
-ctest
+cmake --build ${cab%%install} -j8 --target install
 
 #PUMIPic
 cd $root
-git clone https://github.com/SCOREC/pumi-pic.git
+git clone -b cws/dpsTesting https://github.com/SCOREC/pumi-pic.git
 cd pumi-pic
 sed -i -e 's!git@github.com:!https://github.com/!g' .gitmodules #use https
 git submodule init 
@@ -131,21 +118,18 @@ git submodule update # download test data
 cd -
 [ -d $pp ] && rm -rf ${pp%%install}
 mkdir -p $pp
-cd ${pp%%install}
-echo $CMAKE_PREFIX_PATH
-cmake ../pumi-pic/  \
+cmake -S pumi-pic -B ${pp%%install} \
   -DCMAKE_CXX_COMPILER=mpicxx  \
   -DIS_TESTING=ON  \
   -DPS_IS_TESTING=ON  \
-  -DTEST_DATA_DIR=../pumi-pic/pumipic-data  \
+  -DTEST_DATA_DIR=$root/pumi-pic/pumipic-data  \
   -DOmega_h_PREFIX=$oh  \
   -DKokkos_PREFIX=$kk  \
   -DEnGPar_PREFIX=$engpar  \
   -DCabana_INSTALL_DIR=$cab  \
   -DENABLE_CABANA=on \
   -DCMAKE_INSTALL_PREFIX=$pp
-make -j8 install
-ctest -E destroy_test # the 'view_test' is failing, https://github.com/SCOREC/pumi-pic/issues/73
+cmake --build ${pp%%install} -j8 --target install
 ```
 
 Make the script executable:

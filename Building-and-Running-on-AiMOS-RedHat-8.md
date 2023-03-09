@@ -186,7 +186,7 @@ chmod +x submitAimos.sh runAimos.sh
 Submit the job to SLURM:
 
 ```
-./submit.sh
+./submitAimos.sh
 ```
 
 Note, to run on the GPUs with 32GB of memory use the following script `submitAimos32G.sh`:

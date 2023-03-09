@@ -146,3 +146,44 @@ Source the environment file, and run the build script:
 source envAimosRhel8.sh
 ./buildAllAimosRhel8.sh
 ```
+
+## running ps_combo test
+
+Create a script named `submitAimos.sh` with the following content:
+
+```
+sbatch -N 1 -n 1 -t 10 -p el8-rpi --gres=gpu:16g:4 ./runAimos.sh
+```
+
+Create another script named `runAimos.sh` with the following content:
+
+```
+#!/bin/bash
+
+module use /gpfs/u/software/dcs-rhel8-spack-install/v0162gccSpectrum/lmod/linux-rhel8-ppc64le/Core/
+module load spectrum-mpi/10.4-2ycgnlq
+module load cuda/11.1-3vj4c72
+
+bin=/path/to/build-dcsRhel8-gcc841-pumipic/performance_tests/ #EDIT THIS PATH
+elements=$((1024*1024))
+particles=$((elements*5))
+distribution=0 #even
+structure=3 #dps
+set -x
+mpirun --bind-to core -np $SLURM_NPROCS \
+  $bin/ps_combo --kokkos-map-device-id-by=mpi_rank $elements $particles $distribution $structure
+set +x
+```
+
+Make the scripts executable:
+
+```
+chmod +x submitAimos.sh runAimos.sh
+```
+
+Submit the job to SLURM:
+
+```
+./submit.sh
+```
+

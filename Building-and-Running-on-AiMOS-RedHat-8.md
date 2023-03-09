@@ -189,3 +189,9 @@ Submit the job to SLURM:
 ./submit.sh
 ```
 
+Note, to run on the GPUs with 32GB of memory use the following script `submitAimos32G.sh`:
+
+```
+sbatch -N 1 -n 1 -t 10 --gres=gpu:32g:6 ./runAimos.sh
+```
+

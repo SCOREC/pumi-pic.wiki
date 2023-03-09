@@ -175,6 +175,8 @@ mpirun --bind-to core -np $SLURM_NPROCS \
 set +x
 ```
 
+_**Be sure to edit the path to the directory containing the `ps_combo` executable.**_
+
 Make the scripts executable:
 
 ```

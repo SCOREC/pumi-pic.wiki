@@ -44,7 +44,7 @@ cd kokkos-tools/profiling/nvprof-connector
 make 
 ```
 
-## Create SLURM scripts
+## Create SLURM Scripts
 
 Create a file named `submitAimos.sh` with the following contents.
 
@@ -52,7 +52,9 @@ Create a file named `submitAimos.sh` with the following contents.
 sbatch -N 1 -n 1 -t 10 -p el8-rpi --gres=gpu:16g:4 ./runAimos.sh
 ```
 
-Create a file named `runAimos.sh` with the following contents.  Note, this is setup to collect memory and compute performance information on the `pseudo_push` kernel of the `ps_combo` test application defined in 
+Create a file named `runAimos.sh` with the following contents.  Note, this is setup to collect memory and compute performance information on the `pseudo push` kernel (**the trailing forward slash is required**) of the `ps_combo` test application defined in the pumipic `cws/dpsTesting` branch (as of 7a71080).
+
+**The path to `kp_nvprof_connector.so` and `ps_combo` must be changed before running.**
 
 ```
 #!/bin/bash
@@ -63,7 +65,7 @@ module load cuda/11.1-3vj4c72
 
 export KOKKOS_TOOLS_LIBS=$HOME/kokkos-tools/profiling/nvprof-connector/kp_nvprof_connector.so #EDIT THIS PATH
 
-bin=~/barn/pumipicDps/build-dcsRhel8-gcc841-pumipic/performance_tests/ #EDIT THIS PATH
+bin=~/barn/pumipicDps/build-dcsRhel8-gcc841-pumipic/performance_tests/ps_combo #EDIT THIS PATH
 elements=$((1024*1024))
 particleFactor=5
 particles=$((elements*particleFactor))
@@ -71,11 +73,11 @@ distribution=0 #even
 structure=3 #dps
 set -x
 mpirun --bind-to core -np $SLURM_NPROCS \
-  ncu --nvtx --nvtx-include "pseudo_push/" \
+  ncu --nvtx --nvtx-include "pseudo push/" \
   --section MemoryWorkloadAnalysis \
   --section SpeedOfLight \
   -o push_SOL_Mem_${particleFactor} \
-  $bin/ps_combo --kokkos-map-device-id-by=mpi_rank $elements $particles $distribution $structure
+  $bin --kokkos-map-device-id-by=mpi_rank $elements $particles $distribution $structure
 ```
 
 Make the scripts executable:
@@ -84,11 +86,15 @@ Make the scripts executable:
 chmod +x *Aimos.sh
 ```
 
-## Submit the job
+## Submit the Job
 
 ```
 ./submitAimos.sh
 ```
 
-## Load files into NSight Compute GUI
+## Load Report Files into NSight Compute GUI
+
+Install NSight Compute on your local system (a GPU is **not** required) and run it.  On gnu/linux, it can be launched by running `ncu-ci` on the command line.
+
+
 

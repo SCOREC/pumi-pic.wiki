@@ -16,12 +16,79 @@ Guided Analysis Video: https://www.youtube.com/watch?v=04dJ-aePYpE
 NERSC Tutorial on Perlmutter: https://www.nersc.gov/users/training/events/nsight-systems-and-nsight-compute-profiling-workshop-aug2022/
 - Note, sections of this tutorial provide Perlmutter specific instructions that will not apply to AiMOS
 
+## Setup Environment
+
+Copied from https://github.com/SCOREC/pumi-pic/wiki/Building-and-Running-on-AiMOS-RedHat-8#environment-script
+
+```
+module use /gpfs/u/software/dcs-rhel8-spack-install/v0162gccSpectrum/lmod/linux-rhel8-ppc64le/Core/
+module load spectrum-mpi/10.4-2ycgnlq
+module load cmake/3.20.0/1
+module load netcdf-cxx4/4.3.1-gdysz4t
+module load cuda/11.1-3vj4c72
+
+export root=$PWD
+
+export OMPI_CXX=$root/kokkos/bin/nvcc_wrapper
+export OMPI_CC=gcc
+```
 
 ## Build Kokkos-Tools
 
+The `nvprof-connector` is required to provide readable names of kernels being profiled.
+
+```
+cd $root
+git clone -b master https://github.com/kokkos/kokkos-tools
+cd kokkos-tools/profiling/nvprof-connector
+make 
+```
+
 ## Create SLURM scripts
 
-## Run job
+Create a file named `submitAimos.sh` with the following contents.
+
+```
+sbatch -N 1 -n 1 -t 10 -p el8-rpi --gres=gpu:16g:4 ./runAimos.sh
+```
+
+Create a file named `runAimos.sh` with the following contents.  Note, this is setup to collect memory and compute performance information on the `pseudo_push` kernel of the `ps_combo` test application defined in 
+
+```
+#!/bin/bash
+
+module use /gpfs/u/software/dcs-rhel8-spack-install/v0162gccSpectrum/lmod/linux-rhel8-ppc64le/Core/
+module load spectrum-mpi/10.4-2ycgnlq
+module load cuda/11.1-3vj4c72
+
+export KOKKOS_TOOLS_LIBS=$HOME/kokkos-tools/profiling/nvprof-connector/kp_nvprof_connector.so #EDIT THIS PATH
+
+bin=~/barn/pumipicDps/build-dcsRhel8-gcc841-pumipic/performance_tests/ #EDIT THIS PATH
+elements=$((1024*1024))
+particleFactor=5
+particles=$((elements*particleFactor))
+distribution=0 #even
+structure=3 #dps
+set -x
+mpirun --bind-to core -np $SLURM_NPROCS \
+  ncu --nvtx --nvtx-include "pseudo_push/" \
+  --section MemoryWorkloadAnalysis \
+  --section SpeedOfLight \
+  -o push_SOL_Mem_${particleFactor} \
+  $bin/ps_combo --kokkos-map-device-id-by=mpi_rank $elements $particles $distribution $structure
+```
+
+Make the scripts executable:
+
+```
+chmod +x *Aimos.sh
+```
+
+## Submit the job
+
+```
+./submitAimos.sh
+```
 
 ## Load files into NSight Compute GUI
 

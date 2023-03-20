@@ -6,6 +6,9 @@ NSight Compute has a graphical interface, `ncu-ui`, which runs on your local sys
 
 ## Documentation
 
+Kokkos Lecture on Tools: https://raw.githubusercontent.com/kokkos/kokkos-tutorials/main/LectureSeries/KokkosTutorial_07_Tools.pdf
+- skip to slide 27 
+
 Manual: https://docs.nvidia.com/nsight-compute/NsightCompute/index.html
 - list of available metrics to collect: https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#sections-and-rules
 - command line interface documentation: https://docs.nvidia.com/nsight-compute/NsightComputeCli/index.html

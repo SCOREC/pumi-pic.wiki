@@ -8,8 +8,11 @@ Documentation: https://docs.nvidia.com/nsight-compute/NsightCompute/index.html
 - list of available metrics to collect: https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#sections-and-rules
 - command line interface documentation: https://docs.nvidia.com/nsight-compute/NsightComputeCli/index.html
 
-NERSC Tutorial on Perlmutter: 
+Nvidia Videos: https://developer.nvidia.com/nsight-compute-videos
+- Guided Analysis: https://www.youtube.com/watch?v=04dJ-aePYpE
 
+NERSC Tutorial on Perlmutter: https://www.nersc.gov/users/training/events/nsight-systems-and-nsight-compute-profiling-workshop-aug2022/
+- Note, sections of this tutorial provide Perlmutter specific instructions that will not apply to AiMOS
 
 
 ## Build Kokkos-Tools

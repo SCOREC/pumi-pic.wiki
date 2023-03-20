@@ -12,6 +12,8 @@ Kokkos Lecture on Tools: https://raw.githubusercontent.com/kokkos/kokkos-tutoria
 Manual: https://docs.nvidia.com/nsight-compute/NsightCompute/index.html
 - list of available metrics to collect: https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#sections-and-rules
 - command line interface documentation: https://docs.nvidia.com/nsight-compute/NsightComputeCli/index.html
+- hardware model: https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#metrics-hw-model
+  - useful for understanding what the metrics are measuring
 
 Guided Analysis Video: https://www.youtube.com/watch?v=04dJ-aePYpE
 - Other videos are available here: https://developer.nvidia.com/nsight-compute-videos

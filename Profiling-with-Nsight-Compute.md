@@ -1,4 +1,6 @@
-These instructions describe how to run the Nvidia NSight Compute profiling tool on AiMOS.
+These instructions describe how to run the Nvidia NSight Compute profiling tool on AiMOS.  
+
+**Unless otherwise noted, all commands were executed on an AiMOS front end node.**
 
 In the description below `application` refers to the code that is being run under NSight Compute to understand its performance.
 
@@ -95,9 +97,46 @@ chmod +x *Aimos.sh
 ./submitAimos.sh
 ```
 
+If all went well, the `slurm-####.out` file should contain output similar to the following.
+
+
+```
++ mpirun --bind-to core -np 1 ncu --nvtx --nvtx-include 'pseudo push/' --section MemoryWorkloadAnalysis --section SpeedOfLight -o push_SOL_Mem_5 /gpfs/u/home/MPMS/MPMSsmth/barn/pumipicDps/build-dcsRhel8-gcc841-pumipic/performance_tests//ps_combo --kokkos-map-device-id-by=mpi_rank 1048576 5242880 0 3
+==PROF== Connected to process 31855 (/gpfs/u/barn/MPMS/MPMSsmth/pumipicDps/build-dcsRhel8-gcc841-pumipic/performance_tests/ps_combo)
+-----------------------------------------------------------
+KokkosP: NVTX Analyzer Connector (sequence is 0, version: 20211015)
+-----------------------------------------------------------
+Test Command:
+ /gpfs/u/home/MPMS/MPMSsmth/barn/pumipicDps/build-dcsRhel8-gcc841-pumipic/performance_tests//ps_combo 1048576 5242880 0 3 
+Per particle user data size (B): 160 
+Generating particle distribution with strategy: Evenly
+building DPS 
+Performing 1 iterations of push on each structure
+Beginning push on structure 
+==PROF== Profiling "cuda_parallel_launch_local_me..." - 1: 0%....50%....100% - 20 passes
+Performing 1 iterations of migrate/rebuild on each structure
+Beginning migrate on structure 
+Timing Summary 0
+Operation                                Total Time   Call Count   Average Time
+ pseudo-push                                   2.11484            1        2.11484
+DPS add particles                             4.08e-07            1       4.08e-07
+DPS copy particles                            5.14e-07            1       5.14e-07
+DPS count/move/delete active particles      0.00167106            1     0.00167106
+DPS particle migration                       1.376e-06            1      1.376e-06  Total Prebarrier=2.748e-06
+DPS rebuild                                 0.00168286            1     0.00168286
+redistribute                                 0.0307217            1      0.0307217
+redistribute processes                     0.000939054            1    0.000939054
+
+-----------------------------------------------------------
+KokkosP: Finalization of NVTX Connector. Complete.
+-----------------------------------------------------------
+==PROF== Disconnected from process 31855
+==PROF== Report: /gpfs/u/barn/MPMS/MPMSsmth/pumipicDps/push_SOL_Mem_5.ncu-rep
+```
+
 ## Load Report Files into NSight Compute GUI
 
-Install NSight Compute on your local system (a GPU is **not** required) and run it.  On gnu/linux, it can be launched by running `ncu-ci` on the command line.
+Install NSight Compute on your **local system** (a GPU is **not** required) and run it.  On gnu/linux, it can be launched by running `ncu-ci` on the command line.
 
 Once the GUI is open select the menu item "File->Open File..." and select the `push_SOL_Mem_5.ncu-rep` file.
 

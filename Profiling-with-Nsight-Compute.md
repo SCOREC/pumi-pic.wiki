@@ -136,7 +136,7 @@ KokkosP: Finalization of NVTX Connector. Complete.
 
 ## Load Report Files into NSight Compute GUI
 
-Install NSight Compute on your **local system** (a GPU is **not** required) and run it.  On gnu/linux, it can be launched by running `ncu-ci` on the command line.
+Install NSight Compute on your **local system** (a GPU is **not** required) and run it.  On gnu/linux, it can be launched by running `ncu-ui` on the command line.
 
 Once the GUI is open select the menu item "File->Open File..." and select the `push_SOL_Mem_5.ncu-rep` file.
 

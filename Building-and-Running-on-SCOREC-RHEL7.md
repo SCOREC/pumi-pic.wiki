@@ -123,7 +123,7 @@ cmake -S pumi-pic -B ${pumipic%%install} \
   -DCMAKE_CXX_COMPILER=mpicxx  \
   -DIS_TESTING=ON  \
   -DPS_IS_TESTING=ON  \
-  -DTEST_DATA_DIR=$PWD/pumi-pic/pumipic-data  \
+  -DTEST_DATA_DIR=$root/pumi-pic/pumipic-data  \
   -DOmega_h_PREFIX=$oh  \
   -DKokkos_PREFIX=$kk  \
   -DEnGPar_PREFIX=$engpar  \

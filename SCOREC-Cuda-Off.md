@@ -16,7 +16,7 @@ function getname() {
   name=$1
   host=`hostname -s`
   buildSuffix=${host}-serial
-  echo "${name}-${buildSuffix}"
+  echo "build-${name}-${buildSuffix}"
 }
 export engpar=$root/`getname engpar`/install # This is where engpar will be (or is) installed
 export kk=$root/`getname kokkos`/install   # This is where kokkos will be (or is) installed

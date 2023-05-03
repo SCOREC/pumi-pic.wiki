@@ -129,6 +129,7 @@ cmake -S pumi-pic -B ${pumipic%%install} \
   -DEnGPar_PREFIX=$engpar  \
   -DCMAKE_INSTALL_PREFIX=$pumipic
 cmake --build ${pumipic%%install} --target install -j8
+ctest --test-dir ${pumipic%%install}
 ```
 
 ### Note:

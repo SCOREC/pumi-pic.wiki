@@ -5,6 +5,7 @@
  - [Summit RedHat 8](https://github.com/SCOREC/pumi-pic/wiki/Building-on-Summit-Rhel8)
  - [Ascent RedHat 7](https://github.com/SCOREC/pumi-pic/wiki/Building-and-Running-on-OLCF-Ascent)
  - [SCOREC With Cabana](https://github.com/SCOREC/pumi-pic/wiki/Building-on-SCOREC-with-Cabana)
+ - [SCOREC CUDA OFF](https://github.com/SCOREC/pumi-pic/wiki/SCOREC-Cuda-Off)
 ## Programming Guide
 - [ParticleStructure](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide)
   - [Data Access](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide#data-access)

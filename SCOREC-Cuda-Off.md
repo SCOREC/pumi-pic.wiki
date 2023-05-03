@@ -15,15 +15,15 @@ module load cuda/11.4 cmake
 function getname() {
   name=$1
   host=`hostname -s`
-  buildSuffix=${host}-cuda
-  echo "build-${name}-${buildSuffix}"
+  buildSuffix=${host}-serial
+  echo "${name}-${buildSuffix}"
 }
 export engpar=$root/`getname engpar`/install # This is where engpar will be (or is) installed
 export kk=$root/`getname kokkos`/install   # This is where kokkos will be (or is) installed
 export oh=$root/`getname omegah`/install  # This is where omega_h will be (or is) installed
 export pumipic=$root/`getname pumipic`/install # This is where PumiPIC will be (or is) installed
 export CMAKE_PREFIX_PATH=$engpar:$kk:$oh:$CMAKE_PREFIX_PATH
-export MPICH_CXX=$root/kokkos/bin/nvcc_wrapper
+export MPICH_CXX=`which g++`
 ```
 
 `source` the script to setup your environment in the current shell:
@@ -46,15 +46,15 @@ cd $root
 [[ ! -d kokkos ]] && git clone git@github.com:kokkos/kokkos.git
 mkdir -p $kk
 cmake -S kokkos -B ${kk%%install} \
-  -DCMAKE_CXX_COMPILER=$root/kokkos/bin/nvcc_wrapper \
-  -DKokkos_ARCH_TURING75=ON \
+  -DCMAKE_CXX_COMPILER=$MPICH_CXX \
+  -DKokkos_ARCH_PASCAL61=ON \
   -DKokkos_ENABLE_SERIAL=ON \
   -DKokkos_ENABLE_OPENMP=off \
-  -DKokkos_ENABLE_CUDA=on \
-  -DKokkos_ENABLE_CUDA_LAMBDA=on \
+  -DKokkos_ENABLE_CUDA=off \
+  -DKokkos_ENABLE_CUDA_LAMBDA=off \
   -DKokkos_ENABLE_DEBUG=on \
   -DCMAKE_INSTALL_PREFIX=${kk}
-cmake --build ${kk%%install} -j 24 --target install
+cmake --build ${kk%%install} -j24 --target install
 ```
 
 ### Note:
@@ -98,7 +98,7 @@ cmake -S omega_h -B ${oh%%install} \
   -DCMAKE_INSTALL_PREFIX=$oh \
   -DBUILD_SHARED_LIBS=OFF \
   -DOmega_h_USE_Kokkos=ON \
-  -DOmega_h_USE_CUDA=on \
+  -DOmega_h_USE_CUDA=off \
   -DOmega_h_CUDA_ARCH=61 \
   -DOmega_h_USE_MPI=on  \
   -DBUILD_TESTING=on  \
@@ -129,7 +129,6 @@ cmake -S pumi-pic -B ${pumipic%%install} \
   -DEnGPar_PREFIX=$engpar  \
   -DCMAKE_INSTALL_PREFIX=$pumipic
 cmake --build ${pumipic%%install} --target install -j8
-ctest --test-dir ${pumipic%%install}
 ```
 
 ### Note:

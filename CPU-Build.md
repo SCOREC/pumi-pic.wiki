@@ -1,5 +1,3 @@
-The following instructions apply to the SCOREC RedHat 7 systems with NVIDIA Turing GPUs.  Specific instructions are given for cards with the Turing (e.g., in the `blockade` system), Pascal (e.g., `pachisi`, `scrabble`) and Maxwell architectures.
-
 ## Setup the environment
 
 Create a file named `envGcc10.sh` with the following contents:
@@ -35,8 +33,6 @@ envGcc11.sh
 
 ## Kokkos
 
-** Check your GPU's architecture before running this command! (See note below) **
-
 Build Kokkos with the serial and CUDA backends with debugging (bounds checking) and profiling (integration with kokkos-tools) enabled.
 
 Clone the repo, run cmake, then build and install.
@@ -47,7 +43,6 @@ cd $root
 mkdir -p $kk
 cmake -S kokkos -B ${kk%%install} \
   -DCMAKE_CXX_COMPILER=$MPICH_CXX \
-  -DKokkos_ARCH_PASCAL61=ON \
   -DKokkos_ENABLE_SERIAL=ON \
   -DKokkos_ENABLE_OPENMP=off \
   -DKokkos_ENABLE_CUDA=off \
@@ -56,12 +51,6 @@ cmake -S kokkos -B ${kk%%install} \
   -DCMAKE_INSTALL_PREFIX=${kk}
 cmake --build ${kk%%install} -j24 --target install
 ```
-
-### Note:
-For desktop with other types of GPU, the `cmake` flag, `-DKokkos_ARCH_TURING75=ON`, could be changed to accommodate the specific GPU architecture.
-* Check the GPU type, using `nvidia-smi` command; the output contains the GPU type. 
-* Find the corresponding GPU architecture according to this [nvidia web page](https://developer.nvidia.com/cuda-gpus#compute), or the article [`Matching SM architectures (CUDA arch and CUDA gencode) for various NVIDIA cards`](https://arnon.dk/matching-sm-architectures-arch-and-gencode-for-various-nvidia-cards/).
-* Refer to kokkos [Architecture Keywords](https://github.com/kokkos/kokkos/blob/1fb0c284d458c75370094921d9f202c287502325/BUILD.md#architecture-keywords), to set the corresponding `cmake` flag. For example, GTX970 has a Maxwell architecture with compute capability `5.2`, the cmake flag is set as `-DKokkos_ARCH_MAXWELL52=ON`. Likewise, Quadro P4000, P1000 (`scrabble`) and the GTX1080ti (Pascal) should be set to `-DKokkos_ARCH_PASCAL61=ON`.
 
 ## EnGPar
 
@@ -86,8 +75,6 @@ Note: Loading the `pumi` module in step one provides all of the dependencies of 
 
 Setup the environment - the following assumes that the kokkos build environment was setup
 
-** Check your GPU's architecture before running this command! (See note below) **
-
 Clone the repo, run cmake, then build and install.
 
 ```
@@ -99,7 +86,6 @@ cmake -S omega_h -B ${oh%%install} \
   -DBUILD_SHARED_LIBS=OFF \
   -DOmega_h_USE_Kokkos=ON \
   -DOmega_h_USE_CUDA=off \
-  -DOmega_h_CUDA_ARCH=61 \
   -DOmega_h_USE_MPI=on  \
   -DBUILD_TESTING=on  \
   -DCMAKE_CXX_COMPILER=`which mpicxx` \
@@ -107,9 +93,6 @@ cmake -S omega_h -B ${oh%%install} \
   -DKokkos_PREFIX=$kk/lib64/cmake
 cmake --build ${oh%%install} --target install -j8
 ```
-
-### Note:
-As explained in `Kokkos` build section, change the `SM` cmake flag, `-DOmega_h_CUDA_ARCH=75`, according to the GPU type if different from above build instruction. You should be able to find the `sm` flag for the specific GPU in this [nvidia web page](https://developer.nvidia.com/cuda-gpus#compute) , where the `sm` number is the same as `compute capability`. For example, GTX970 (Maxwell) has a `compute capability` of `5.2`, hence the cmake flag should be set as `-DOmega_h_CUDA_ARCH=52`.  Likewise, Quadro P4000, P1000 and the GTX1080ti (Pascal) should be set to `61`.  This flag is setting the CMake [`CUDA_ARCHITECTURES` property](https://cmake.org/cmake/help/latest/prop_tgt/CUDA_ARCHITECTURES.html).
 
 ## PUMIPic
 Clone the repo, run cmake, then build.

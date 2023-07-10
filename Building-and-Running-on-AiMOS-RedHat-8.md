@@ -29,6 +29,14 @@ export root=$PWD
 
 export OMPI_CXX=$root/kokkos/bin/nvcc_wrapper
 export OMPI_CC=gcc
+
+export build=build-dcsRhel8-gcc841
+export kk=$root/${build}-kokkos/install
+export engpar=$root/${build}-engpar/install
+export oh=$root/${build}-omegah/install
+export pp=$root/${build}-pumipic/install
+export cab=$root/${build}-cabana/install
+export CMAKE_PREFIX_PATH=$kk:$oh:$engpar:$pp:$cab:$CMAKE_PREFIX_PATH
 ```
 
 ## build script
@@ -36,21 +44,11 @@ export OMPI_CC=gcc
 Create a script named `buildAllAimosRhel8.sh` with the following contents:
 
 ```
-#!/bin/bash -e
-
-[ "$root" != "$PWD" ] && exit 1
-build=build-dcsRhel8-gcc841
-export kk=$root/${build}-kokkos/install
-export engpar=$root/${build}-engpar/install
-export oh=$root/${build}-omegah/install
-export pp=$root/${build}-pumipic/install
-export cab=$root/${build}-cabana/install
-export CMAKE_PREFIX_PATH=$kk:$oh:$engpar:$pp:$cab:$CMAKE_PREFIX_PATH
+#!/bin/bash
 
 #kokkos
 cd $root
 git clone -b 3.7.01 https://github.com/kokkos/kokkos.git
-[ -d $kk ] && rm -rf ${kk%%install}
 mkdir -p $kk
 cmake -S kokkos -B ${kk%%install} \
   -DCMAKE_CXX_COMPILER=$root/kokkos/bin/nvcc_wrapper \
@@ -59,15 +57,13 @@ cmake -S kokkos -B ${kk%%install} \
   -DKokkos_ENABLE_OPENMP=off \
   -DKokkos_ENABLE_CUDA=on \
   -DKokkos_ENABLE_CUDA_LAMBDA=on \
-  -DKokkos_ENABLE_DEBUG=off \
-  -DKokkos_ENABLE_PROFILING=on \
-  -DCMAKE_INSTALL_PREFIX=$kk
+  -DKokkos_ENABLE_DEBUG=on \
+  -DCMAKE_INSTALL_PREFIX=${kk}
 cmake --build ${kk%%install} -j8 --target install
 
 #engpar
 cd $root
 git clone https://github.com/SCOREC/EnGPar.git
-[ -d $engpar ] && rm -rf ${engpar%%install}
 mkdir -p $engpar
 cmake -S EnGPar -B ${engpar%%install} \
   -DCMAKE_INSTALL_PREFIX=$engpar \
@@ -82,8 +78,7 @@ cmake --build ${engpar%%install} -j8 --target install
 # Omega_h
 cd $root
 git clone https://github.com/SCOREC/omega_h.git
-[ -d $oh ] && rm -rf ${oh%%install}
-mkdir -p $oh 
+mkdir -p $oh
 cmake -S omega_h -B ${oh%%install} \
   -DCMAKE_INSTALL_PREFIX=$oh \
   -DBUILD_SHARED_LIBS=OFF \
@@ -92,7 +87,8 @@ cmake -S omega_h -B ${oh%%install} \
   -DOmega_h_CUDA_ARCH=70 \
   -DOmega_h_USE_MPI=on  \
   -DBUILD_TESTING=on  \
-  -DCMAKE_CXX_COMPILER=g++ \
+  -DCMAKE_CXX_COMPILER=`which mpicxx` \
+  -DCMAKE_C_COMPILER=`which mpicc` \
   -DKokkos_PREFIX=$kk/lib64/cmake
 cmake --build ${oh%%install} -j8 --target install
 
@@ -110,7 +106,7 @@ cmake --build ${cab%%install} -j8 --target install
 
 #PUMIPic
 cd $root
-git clone -b cws/dpsTesting https://github.com/SCOREC/pumi-pic.git
+git clone https://github.com/SCOREC/pumi-pic.git
 cd pumi-pic
 sed -i -e 's!git@github.com:!https://github.com/!g' .gitmodules #use https
 git submodule init 

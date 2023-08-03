@@ -43,7 +43,7 @@ cmake -S kokkos -B $bdir \
  -DCMAKE_INSTALL_PREFIX=$bdir/install
 cmake --build $bdir -j8 --target install
 
-#Engpar
+#Omega_h
 git clone -b reducedThrust git@github.com:SCOREC/omega_h.git
 bdir=$PWD/buildOmegahVega90a
 rm $bdir -rf

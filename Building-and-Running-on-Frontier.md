@@ -124,6 +124,6 @@ source env.sh
 
 ```
 cd buildPumiPicVega90a
-salloc -A PHY122 -t 00:10:00 -q debug -N 1 -n 1 -c1 --gpus-per-task=1
+salloc -A PHY122 -t 00:10:00 -N 1
 ctest
 ```

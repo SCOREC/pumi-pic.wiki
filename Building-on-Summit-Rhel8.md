@@ -14,7 +14,7 @@ cd $_
 
 ## environment script
 
-Create a file `envGnu910.sh` with the following contents:
+Create a file `env.sh` with the following contents:
 
 ```
 module load gcc/11.2.0
@@ -132,6 +132,6 @@ chmod +x buildAllSummit.sh
 Source the environment file, and run the build script:
 
 ```
-source envGnu910.sh
+source env.sh
 ./buildAllSummit.sh
 ```

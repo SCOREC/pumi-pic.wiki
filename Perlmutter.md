@@ -1,4 +1,4 @@
-## Build using the Cray compiler wrappers using GCC base compiler
+## Build for GPUs using the Cray compiler wrappers using GCC base compiler
 
 ```
 export root=$PWD

@@ -1,5 +1,6 @@
 # [Home](https://github.com/SCOREC/pumi-pic/wiki)
 ## Build Instructions
+ - [SCOREC RHEL9 Remus](https://github.com/SCOREC/pumi-pic/wiki/SCOREC-RHEL9-Remus)
  - [Frontier Cray 2.4](https://github.com/SCOREC/pumi-pic/wiki/Building-and-Running-on-Frontier)
  - [Perlmutter](https://github.com/SCOREC/pumi-pic/wiki/Perlmutter)
  - [AiMOS RedHat 8](https://github.com/SCOREC/pumi-pic/wiki/Building-and-Running-on-AiMOS-RedHat-8)

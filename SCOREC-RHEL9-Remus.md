@@ -32,7 +32,7 @@ $root/build-kokkos/install:\
 $root/build-omegah/install:\
 $root/build-cabana/install:\
 $root/build-engpar/install:\
-$root/build-pumi-pic/install
+$root/build-pumipic/install
 
 #kokkos
 rm kokkos -rf

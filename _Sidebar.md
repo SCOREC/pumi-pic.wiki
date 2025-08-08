@@ -9,6 +9,7 @@
  - [Ascent RedHat 7](https://github.com/SCOREC/pumi-pic/wiki/Building-and-Running-on-OLCF-Ascent)
  - [SCOREC RHEL7 With Cabana](https://github.com/SCOREC/pumi-pic/wiki/Building-on-SCOREC-RHEL7-with-Cabana)
  - [SCOREC CPU](https://github.com/SCOREC/pumi-pic/wiki/CPU-Build)
+ - [Aurora](https://github.com/SCOREC/pumi-pic/wiki/Building-and-Running-on-Aurora)
 ## Programming Guide
 - [ParticleStructure](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide)
   - [Data Access](https://github.com/SCOREC/pumi-pic/wiki/ParticleStructure-General-Usage-Guide#data-access)

@@ -26,7 +26,7 @@ $root/build-cabana/install:\
 $root/build-engpar/install:\
 $root/build-pumipic/install
 
-# #kokkos
+# kokkos
 # git clone -b 4.5.00 https://github.com/kokkos/kokkos.git
 cmake -S kokkos -B build-kokkos \
   -DCMAKE_INSTALL_PREFIX=build-kokkos/install \
@@ -39,7 +39,7 @@ cmake -S kokkos -B build-kokkos \
   -DKokkos_ENABLE_DEBUG=off
 cmake --build build-kokkos -j 24 --target install
 
-# #omegah
+# omegah
 # git clone https://github.com/SCOREC/omega_h.git
 cmake -S omega_h -B build-omegah \
   -DCMAKE_INSTALL_PREFIX=build-omegah/install \
@@ -51,7 +51,7 @@ cmake -S omega_h -B build-omegah \
   -DBUILD_TESTING=off
 cmake --build build-omegah -j 24 --target install
 
-# # #engpar
+# engpar
 # git clone https://github.com/SCOREC/EnGPar.git
 unset MPICH_CXX #don't want nvcc_wrapper for engpar
 cmake -S EnGPar -B build-engpar \
@@ -66,7 +66,7 @@ cmake -S EnGPar -B build-engpar \
 cmake --build build-engpar -j 24 --target install
 export MPICH_CXX=$root/kokkos/bin/nvcc_wrapper #restore use of nvcc_wrapper
 
-# #cabana
+# cabana
 # git clone -b 0.6.1 https://github.com/ECP-copa/Cabana.git cabana
 cmake -S cabana -B build-cabana \
   -DCMAKE_INSTALL_PREFIX=build-cabana/install \

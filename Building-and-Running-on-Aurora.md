@@ -31,6 +31,7 @@ $root/build-pumipic/install
 cmake -S kokkos -B build-kokkos \
   -DCMAKE_INSTALL_PREFIX=build-kokkos/install \
   -DCMAKE_CXX_COMPILER=$cxx_compiler \
+  -DCMAKE_CXX_FLAGS="-fno-strict-aliasing" \
   -DCMAKE_CXX_STANDARD=17 \
   -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
   -DKokkos_ARCH_INTEL_PVC=ON \
@@ -44,6 +45,7 @@ cmake --build build-kokkos -j 24 --target install
 cmake -S omega_h -B build-omegah \
   -DCMAKE_INSTALL_PREFIX=build-omegah/install \
   -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_CXX_FLAGS="-fno-strict-aliasing" \
   -DOmega_h_USE_Kokkos=ON \
   -DOmega_h_USE_SYCL=ON \
   -DOmega_h_USE_MPI=on  \
@@ -59,7 +61,7 @@ cmake -S EnGPar -B build-engpar \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_C_COMPILER=mpicc \
   -DCMAKE_CXX_COMPILER=mpic++ \
-  -DCMAKE_CXX_FLAGS="-std=c++11" \
+  -DCMAKE_CXX_FLAGS="-std=c++11 -fno-strict-aliasing" \
   -DENABLE_PARMETIS=OFF \
   -DENABLE_PUMI=OFF \
   -DIS_TESTING=OFF
@@ -72,6 +74,7 @@ cmake -S cabana -B build-cabana \
   -DCMAKE_INSTALL_PREFIX=build-cabana/install \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_CXX_COMPILER=$cxx_compiler \
+  -DCMAKE_CXX_FLAGS="-fno-strict-aliasing" \
   -DCabana_REQUIRE_HDF5=OFF \
   -DCabana_ENABLE_TESTING=OFF \
   -DCabana_ENABLE_EXAMPLES=OFF
@@ -84,6 +87,7 @@ cmake -S pumi-pic -B build-pumipic \
   -DCMAKE_BUILD_TYPE=Debug \
   -DCMAKE_CXX_COMPILER=$cxx_compiler \
   -DCMAKE_C_COMPILER=$c_compiler \
+  -DCMAKE_CXX_FLAGS="-fno-strict-aliasing" \
   -DENABLE_CABANA=ON \
   -DTEST_DATA_DIR=$root/pumi-pic/pumipic-data \
   -DIS_TESTING=on \
